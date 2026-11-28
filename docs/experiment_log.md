@@ -29,3 +29,17 @@ Config: `configs/data_pilot_old_dhaka.yaml`. Script: `scripts/build_area.py`. Ou
 - Label class shares over valid pixels (100% valid): tree 10.2%, building 32.7%, impervious/bare 35.7%, water/low vegetation 21.4%. Thresholds still the pilot placeholders (presence >= 0.5, canopy >= 3 m, NDVI >= 0.3).
 - Visual check (`data/pilot_old_dhaka/quicklook.png`): building footprints and the river match the Sentinel-2 image; tree cover concentrates in the northern campus and park areas, as expected; Old Dhaka's dense core is mostly building and impervious.
 - Open issues: (1) canopy imagery is 2020, Sentinel-2 and buildings are 2023, so trees cut since 2020 appear as label noise; (2) class 3 merges water with low vegetation, which have very different heat behaviour, as planned but worth revisiting; (3) thresholds not yet checked against hand-inspected tiles.
+
+## 2026-11-29: Shade-routing pilot, Old Dhaka (local CPU; no model training)
+Config `configs/route_pilot_old_dhaka.yaml`, script `scripts/route_pilot.py`. Date 2023-04-15, weather fixed at w = 1 (geometry only), aversion a = 2, 50 random OD pairs (800 to 2,500 m, seed 0). Tree transmissivity 0.03 (SOLWEIG default per UMEP docs, Konarska et al. 2013; citation still to verify). Walk graph 6,721 nodes, 18,144 edges. Runtime about 20 s. **Pilot numbers are pipeline checks, not paper results; nothing is tuned on them.**
+- Sun check: 12:00 elevation 76.0 deg, azimuth 181.5 deg. Expected from latitude 23.7 N and mid-April declination: about 76 deg. OK.
+- Open-ground shade share: 09:00 0.35, 12:00 0.19, 15:00 0.34, 17:30 0.67.
+- **Bias found: narrow lanes inside building footprints.** In run `20261128T194842Z_seed0`, 23.0% of street sample points fell on building pixels and 10.3% had no open ground within 6 m, so they were scored as roof (shaded). Fix: `network.street_mask` carves 3 m street corridors out of the building layer before shadow casting (21.0% of corridor pixels had been building). Tree canopy over streets is kept. Street width 3 m is an assumption.
+- Results (median sunlit-distance reduction / median detour) before -> after carving:
+  - 09:00: 9.9% / 2.2% -> 8.5% / 1.5%
+  - 12:00: 3.7% / 0.9% -> 3.1% / 0.5%
+  - 15:00: 14.6% / 2.2% -> 11.6% / 2.1%
+  - 17:30: 24.7% / 1.7% -> 23.6% / 1.6%
+  - Shade-aware route at 09:00 vs 15:00, edge Jaccard < 0.7: 52% -> 54% of pairs.
+- Reading (pilot only): gains are small at noon (high sun, short shadows) and grow as the sun gets lower. The same pattern is expected physically. The final test of H3/H4 uses new OD pairs in the 4 study zones with real weather.
+- Run folders: `results/route_pilot_old_dhaka/20261128T194842Z_seed0` (no carving), `.../20261128T194955Z_seed0` (carving, current).

@@ -62,12 +62,19 @@ def path_metrics(
 
 
 def sample_sunlit_fraction(
-    line_rc: np.ndarray, shade: np.ndarray, spacing_px: float, buffer_px: int = 1
+    line_rc: np.ndarray,
+    shade: np.ndarray,
+    spacing_px: float,
+    buffer_px: int = 1,
+    open_ground: np.ndarray | None = None,
 ) -> float:
     """Mean sunlit value (1 - shade) along a polyline in raster (row, col) coordinates.
 
     Points are placed every `spacing_px` along the line; each point averages a
     (2*buffer_px+1)^2 window so a street is not judged by one pixel.
+    If `open_ground` (bool) is given, only those pixels are averaged: a roof next
+    to the street is "shaded" at head height but nobody walks there. A window with
+    no open ground falls back to its centre pixel.
     """
     line_rc = np.asarray(line_rc, dtype=float)
     seg = np.diff(line_rc, axis=0)
@@ -85,5 +92,12 @@ def sample_sunlit_fraction(
         r0, r1 = max(0, r - buffer_px), min(h, r + buffer_px + 1)
         c0, c1 = max(0, c - buffer_px), min(w, c + buffer_px + 1)
         if r0 < r1 and c0 < c1:
-            vals.append(1.0 - float(shade[r0:r1, c0:c1].mean()))
+            win = shade[r0:r1, c0:c1]
+            if open_ground is not None:
+                ok = open_ground[r0:r1, c0:c1]
+                if ok.any():
+                    win = win[ok]
+                elif 0 <= r < h and 0 <= c < w:
+                    win = shade[r, c]
+            vals.append(1.0 - float(np.mean(win)))
     return float(np.mean(vals)) if vals else 1.0

@@ -36,7 +36,8 @@ geo = [
   "osmium>=4.0",
 ]
 figures = ["matplotlib>=3.9"]
-dev = ["pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7"]
+# kaggle 2.2.5 imports six without declaring it, so six is listed explicitly
+dev = ["pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7", "kaggle>=2.2", "six"]
 
 [project.scripts]
 ssr = "solar_shade_router.cli:main"
