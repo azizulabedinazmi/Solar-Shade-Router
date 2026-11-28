@@ -6,10 +6,14 @@ run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "-e", str(CODE)]
 run([sys.executable, "-m", "pip", "install", "-q", "pvlib", "python-dotenv"])
 
 data_root = find("norm_stats.json").parent
-untar(find("tiles.tar"), W)  # -> /kaggle/working/tiles/*.npz
+if find_all("tiles.tar"):
+    untar(find("tiles.tar"), W)  # -> /kaggle/working/tiles/*.npz
+    tile_dir = W / "tiles"
+else:  # Kaggle may have unpacked the archive already
+    tile_dir = find("tiles/*.npz").parent
 cfg = yaml.safe_load((CODE / SPEC["config"]).read_text())
 cfg["data"] = {
-    "tile_dir": str(W / "tiles"),
+    "tile_dir": str(tile_dir),
     "train_split": str(data_root / "train.txt"),
     "val_split": str(data_root / "val.txt"),
     "norm_stats": str(data_root / "norm_stats.json"),

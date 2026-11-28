@@ -61,3 +61,8 @@ Config `configs/tiles_dhaka_division.yaml`; scripts `scripts/prepare_division.py
 - The local Dhaka Division tile build started before this decision is kept running as a cross-check for the Kaggle build (same config, same code).
 - Repo layout: configs split into `configs/data`, `configs/train`, `configs/routing`; Kaggle notebook sources in `kaggle/notebooks/{data_tiles,train}` with a shared `kaggle/bootstrap.py`; `scripts/kaggle_run.py` stages and pushes datasets and notebooks; small inputs (boundary, zone geocodes) committed in `resources/`. The exact OSM snapshot will be mirrored as private Kaggle dataset `ssr-osm-bangladesh-261127` (Geofabrik does not keep dated files forever).
 - Kaggle CLI note: `kaggle datasets create -r skip` drops sub-folders, so all Kaggle datasets and outputs are flat (tar archives for tiles and code).
+
+## 2026-11-29: Kaggle data notebook, attempt 1 failed (setup)
+- Uploaded private datasets `ssr-osm-bangladesh-261127` (OSM snapshot, MD5 checked) and `ssr-code` (commit 65db3f0).
+- `ssr-data-tiles` v1 (Kaggle CPU, Python 3.13) stopped after about 1 minute: `ssr_code.tar not found under /kaggle/input`. Cause: **Kaggle unpacks uploaded .tar datasets into folders** (`kaggle datasets files` lists `ssr/...`). Fix: bootstrap accepts either a tar or the unpacked `ssr/` folder (found via `CODE_VERSION.txt`) and copies it to writable `/kaggle/working/ssr`; the training notebook likewise accepts `tiles.tar` or an unpacked `tiles/` folder. Checked locally by simulating an unpacked input folder.
+- Local cross-check tile build was stopped from outside at 112+ of 430 tiles (resumable).
