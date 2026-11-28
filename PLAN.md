@@ -1,0 +1,166 @@
+# PLAN: ThermoWalk / solar-shade-router (Framing A)
+
+Status: **approved at Checkpoint 2 on 2026-11-29**, with thresholds, zones, 6-week timeline and the Google comparison as written. Hypotheses and thresholds are now frozen. Numbers marked (est.) are estimates, not results.
+
+## 1. Problem statement
+
+Heat-aware routing tools exist (CoolWalks, CoolPath, HeiGIT, Da et al.), but each one depends on LiDAR, national surface models, 3D city models or commercial high-resolution imagery. Dhaka Division has none of these openly. We ask:
+
+> **RQ.** Using only globally open data, can we build hourly shade maps for Dhaka Division that make walking routes measurably less sun-exposed, at an acceptable detour, and does a segmentation model trained on Sentinel-2 with automatic labels add anything beyond the existing open layers?
+
+## 2. Hypotheses (falsifiable)
+
+Thresholds are proposals. The author fixes them at Checkpoint 2, before any results exist, and they are not changed afterwards.
+
+- **H1 (segmentation).** SegFormer trained on Sentinel-2 with automatic labels achieves higher mIoU on spatially held-out blocks than Dynamic World and ESA WorldCover remapped to our classes. Falsified if its 3-seed mean mIoU is not higher than both.
+- **H2 (temporal update).** Trained only on 2016-2021 imagery and labels, the model predicts 2023 building cover (from Open Buildings 2023) better than simply reusing the 2021 building layer. Falsified if building IoU on 2023 is not higher than the "copy 2021" baseline. This is the CV model's real job: keeping the map current.
+- **H3 (routing gain).** At sun-aversion setting a = 2, shade-aware routes reduce median sunlit walking distance by at least 10% versus the shortest path, with median detour at most 10%, at 12:00 and 15:00 on hot-season days.
+- **H4 (time of day).** For at least 20% of origin-destination (OD) pairs, the shade-optimal route at 09:00 differs from the one at 15:00 (edge-set Jaccard similarity below 0.7).
+- **H5 (morphology).** Gains are smaller in planned grid zones (e.g. Uttara sectors) than in irregular zones (e.g. Old Dhaka), testing the CoolWalks grid finding in a new city.
+- **H6 (trees matter).** Adding tree shadows changes the shade gain by at least 25% relative to buildings-only shadows (ablation).
+- **H7 (Google alternatives).** Choosing the shadiest of Google's walking alternatives captures less than half of the sunlit-distance reduction achieved by OSM shade routing.
+
+## 3. Method
+
+```mermaid
+flowchart LR
+  subgraph Open data
+    S2[Sentinel-2 L2A<br/>10 m]
+    OB[Open Buildings 2.5D<br/>footprints + heights]
+    CHM[Meta/WRI 1 m<br/>canopy height]
+    OSM[OpenStreetMap<br/>walk graph, water]
+    OM[Open-Meteo<br/>hourly weather]
+  end
+  OB & CHM & OSM & S2 --> L[Automatic labels<br/>4 classes, soft fractions]
+  S2 --> SEG[SegFormer-B2<br/>multispectral input]
+  L --> SEG
+  SEG --> LC[Current land cover<br/>+ new buildings]
+  OB & CHM & LC --> H[Height surface<br/>nDSM 2 m]
+  SUN[pvlib sun position] --> SH[Hourly shadow casting]
+  H --> SH
+  SH --> E[Edge sunlit fraction<br/>per hour]
+  OSM --> G[Walk graph]
+  E --> G
+  OM --> W[Weather multiplier]
+  W --> R[Shade-aware Dijkstra]
+  G --> R
+  GR[Google Routes<br/>comparison only] --> X[Exposure scoring]
+  R --> X
+```
+
+### 3.1 Study zones
+Dhaka Division is about 20,000 km², mostly rural. We train segmentation on urban and peri-urban tiles across the division, and run routing in 4 zones with different morphology: Old Dhaka (irregular, dense), Uttara (planned sectors), Gulshan/Banani (planned, greener), Gazipur or Narayanganj city centre (secondary city). The author confirms the zones.
+
+### 3.2 Automatic labels (4 classes)
+Per 10 m pixel, computed from 1 to 4 m sources, stored as **class fractions** (soft labels) because most 10 m urban pixels are mixed:
+- 0 Tree canopy: Meta CHM height >= 3 m
+- 1 Building: Open Buildings presence (and Microsoft footprints as a cross-check)
+- 2 Impervious / bare: neither tree, building, water nor vegetated (NDVI below a threshold tuned on a few hand-checked tiles)
+- 3 Water / low vegetation: OSM water polygons, or NDVI above the threshold and not tree
+
+Known label noise: Meta CHM imagery is from 2016 and Google flags inconsistent building positions in Dhaka. We report label agreement between sources as a noise estimate.
+
+### 3.3 Segmentation model
+- SegFormer-B2 from Hugging Face `transformers`, ImageNet/ADE-pretrained. Input: 10 Sentinel-2 bands + NDVI. The first patch-embedding layer is widened from 3 to 11 channels, with the new channels initialised from the mean RGB weights.
+- Loss: soft cross-entropy on fractions + Dice. Explanation: Dice stops the small tree class being drowned out by impervious pixels.
+- Hot-season cloud-free median composites (March to May) per year.
+- Training on Kaggle 2x T4 with `torchrun` DDP and fp16.
+
+### 3.4 Shadow model
+- Height surface at 2 m: max(building height from Open Buildings, canopy height from CHM). Buildings that the segmentation finds but Open Buildings lacks get the zone's median height (a stated assumption).
+- Sun elevation and azimuth from `pvlib` for each hour and date.
+- Shadow casting: march along the sun direction over the height raster. A pixel is shaded if any pixel toward the sun rises above the sun ray. Trees let some light through via a transmissivity parameter (value taken from the SOLWEIG literature, verified before use). Implemented in PyTorch so it runs on GPU.
+- Unit tests check sun position against a published reference value, and shadow length against the analytic H / tan(elevation) for a single box building.
+
+### 3.5 Exposure and routing
+- Each OSM walk edge is sampled every 5 m. Sunlit fraction s_e(t) is the mean unshaded value in a 3 m buffer.
+- Edge cost: c_e(t) = length_e x (1 + (a - 1) x w(t) x s_e(t)), where a >= 1 is the sun-aversion factor (a = 1 gives the shortest path; similar in spirit to CoolWalks), and w(t) in [0, 1] is a weather multiplier from heat index and cloud cover (Open-Meteo). Heat index: NWS Rothfusz procedure (verified 2026-11-29). (Corrected during Phase 3: the earlier draft "a x w - 1" made sunny edges cheaper than shaded ones when w < 1/a.)
+- Dijkstra per OD pair per hour.
+- Outputs: sunlit distance (m), detour (%), and a simple heat dose (sunlit distance x weather multiplier). UTCI via `pythermalcomfort` is an optional secondary metric, only if time allows.
+
+### 3.6 Google comparison (Demo Key, ToS-constrained)
+- One Compute Routes call per OD pair (`travelMode: WALK`, `computeAlternativeRoutes: true`).
+- Each Google route is scored with the same exposure function. Only scalar metrics are saved.
+- ToS rules we follow (Service Specific Terms s.20, read 2026-11-29):
+  - Google route coordinates are deleted within 30 days (s.20.3).
+  - Google routes are **never drawn on our map or any non-Google map** (s.20.2). Figures show OSM routes only.
+  - The demo key is for "evaluation and testing" and production use is prohibited, so the public tool never ships with Google enabled by default. Users who want it bring their own key.
+- Open question for the author: s.20.2 does not clearly say whether numeric scoring of a Google route against our own raster counts as "use in conjunction with a non-Google map". If the author is unsure, we drop H7 and run without Google. The paper still stands without it.
+
+## 4. Data, splits, leakage control
+- Segmentation split: 2 km grid blocks across Dhaka Division, assigned 70/15/15 train/val/test by block, so neighbouring pixels never cross splits. The 4 routing zones go entirely into the test split.
+- Temporal split for H2: train on 2016-2021, test on 2023.
+- OD pairs: 50 per zone (200 total), random street nodes, 800 m to 2.5 km straight-line distance, fixed seed.
+- Dates: Open-Meteo hourly data for the 10 hottest days of the 2024 and 2025 hot seasons at a Dhaka grid point. Hours: 09:00, 12:00, 15:00, 17:30 local time.
+
+## 5. Baselines and ablations
+
+| Type | Baselines |
+|---|---|
+| Segmentation | Dynamic World remapped, ESA WorldCover remapped, U-Net (ResNet-34), DeepLabV3+ (ResNet-50), SegFormer-B2 (ours) |
+| Temporal | "Copy last year's layer" |
+| Routing | Shortest path; Google default route; shadiest Google alternative; buildings-only shadows; static canopy only (no sun geometry); ours |
+
+Ablations: trees off; segmentation update off; weather multiplier off; sun-aversion a in {1, 1.5, 2, 3, 5} (Pareto curve); 10 m vs 2 m shadow raster.
+
+## 6. Metrics and statistics
+- Segmentation: mIoU, per-class IoU, tree F1, building IoU on the 2023 holdout. 3 seeds, mean +/- std.
+- Routing: median and IQR of sunlit-distance reduction and detour. Paired Wilcoxon signed-rank test (ours vs shortest) per zone and hour. Bootstrap 95% CIs over OD pairs. Holm correction across tests.
+
+## 7. Compute estimate (est.)
+
+| Item | GPU hours (2x T4) |
+|---|---|
+| Pilot (1 model, 1 seed, small subset) | 1 |
+| 4 trained models x 3 seeds | 7 |
+| Temporal model (H2), 3 seeds | 2 |
+| Inference over the division + shadow casting | 2 |
+| Reserve for reruns | 5 |
+| **Total** | **17 of 20** |
+
+Data download and label building run on CPU (Kaggle CPU sessions or a laptop). These are guesses until the pilot measures real time per epoch.
+
+**Kaggle session limit (author, 2026-11-29): one notebook session runs at most 11 hours.** Rules that follow:
+- One training run (one model, one seed) per session, sized to finish in at most 8 hours, leaving a 3-hour margin.
+- Checkpoints are saved to `/kaggle/working` every epoch and at a wall-clock limit, and training resumes from the last checkpoint (`--resume`), so a killed session loses at most one epoch.
+- Each finished session's outputs (metrics JSON, run log, best checkpoint) are saved as a Kaggle Dataset version, so later sessions and `make figures` can read them.
+- The training script stops itself cleanly at a configurable `max_wall_hours` (default 10).
+
+## 8. Risks and fallbacks
+
+| Risk | Fallback |
+|---|---|
+| Meta CHM or Open Buildings tiles missing or poor in Dhaka | Use CHMv2 or Microsoft footprints; report coverage |
+| Labels too noisy, segmentation fails H1 | Report the negative result; paper becomes routing-first with the CV results as an honest finding |
+| No ground-truth shadows in Dhaka | Analytic unit tests plus cross-source consistency; clearly stated limitation; optional small phone-photo check by the author |
+| Demo key limit or ToS doubt | Drop the Google comparison (H7) |
+| GPU budget overrun | SegFormer-B0 and fewer seeds; pilot measures cost first |
+| Planetary Computer access issues | Copernicus Data Space as a second Sentinel-2 source |
+
+## 9. The tool (repo deliverable)
+- `ssr` CLI and Python API: `ssr route --from LAT,LON --to LAT,LON --time 2025-04-20T15:00 --zone old_dhaka`
+- OSM-only mode with no key needed (default)
+- Optional `--google` comparison, using the user's own key from `.env`
+- Proposed extras: "best time to leave" sweep across hours; Gradio demo on Hugging Face Spaces (OSM basemap, our routes only)
+
+## 10. Timeline (proposed: 6 weeks, author to confirm)
+
+| Week | Milestone |
+|---|---|
+| 1 | Scaffold, data download, label pipeline, Checkpoint 3 |
+| 2 | Shadow model + routing with tests; pilot segmentation |
+| 3 | Full segmentation runs and temporal test |
+| 4 | Routing experiments, Google comparison, ablations, Checkpoint 4 |
+| 5 | Figures, README, paper draft |
+| 6 | Paper revision, arXiv package, GitHub release |
+
+## 11. Paper outline
+1. **Introduction**: heat risk for pedestrians in Dhaka; existing tools need data the Global South lacks; contributions.
+2. **Related work**: shade routing; urban land-cover segmentation; urban radiation models.
+3. **Data**: open layers, automatic labels, label-noise analysis.
+4. **Method**: segmentation, height surface, shadow casting, weather-weighted routing.
+5. **Experimental setup**: zones, OD pairs, dates, baselines, statistics.
+6. **Results**: H1-H7.
+7. **Ablations and analysis**: trees, weather, aversion Pareto curve, morphology.
+8. **Limitations**: no ground-truth shade, label noise, 2016 canopy imagery, simplified heat metric, ToS limits on Google data.
+9. **Conclusion**, AI-use disclosure, code and data availability.
