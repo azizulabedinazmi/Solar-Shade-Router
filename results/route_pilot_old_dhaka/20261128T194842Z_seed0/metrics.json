@@ -1,0 +1,95 @@
+{
+  "note": "PILOT ONLY, not paper results",
+  "graph_nodes": 6721,
+  "graph_edges": 18144,
+  "n_pairs": 50,
+  "aversion": 2.0,
+  "weather_w": 1.0,
+  "per_time": {
+    "sun_0900": {
+      "median_sun_reduction_pct": 9.925989829588172,
+      "iqr_sun_reduction_pct": [
+        5.738162445887126,
+        17.276822797635504
+      ],
+      "median_detour_pct": 2.230871282021585,
+      "median_short_sunlit_share": 0.6807796190125608
+    },
+    "sun_1200": {
+      "median_sun_reduction_pct": 3.6847341430323812,
+      "iqr_sun_reduction_pct": [
+        0.7878064553472952,
+        9.441142331388164
+      ],
+      "median_detour_pct": 0.9011809269700799,
+      "median_short_sunlit_share": 0.863691734862576
+    },
+    "sun_1500": {
+      "median_sun_reduction_pct": 14.583744525380983,
+      "iqr_sun_reduction_pct": [
+        6.147753506194375,
+        20.807461432297927
+      ],
+      "median_detour_pct": 2.152172289640575,
+      "median_short_sunlit_share": 0.7043229267389056
+    },
+    "sun_1730": {
+      "median_sun_reduction_pct": 24.731236518045172,
+      "iqr_sun_reduction_pct": [
+        8.184434375086964,
+        44.214359580703416
+      ],
+      "median_detour_pct": 1.6604329649373306,
+      "median_short_sunlit_share": 0.33345632428602934
+    }
+  },
+  "route_change_0900_vs_1500": {
+    "median_jaccard": 0.6182072829131653,
+    "share_pairs_jaccard_below_0.7": 0.52
+  },
+  "pareto_1500": [
+    {
+      "aversion": 1.0,
+      "median_sun_reduction_pct": 0.0,
+      "median_detour_pct": 0.0
+    },
+    {
+      "aversion": 1.5,
+      "median_sun_reduction_pct": 11.30571116303448,
+      "median_detour_pct": 1.317164444230523
+    },
+    {
+      "aversion": 2.0,
+      "median_sun_reduction_pct": 14.583744525380983,
+      "median_detour_pct": 2.152172289640575
+    },
+    {
+      "aversion": 3.0,
+      "median_sun_reduction_pct": 20.033438574655094,
+      "median_detour_pct": 7.534867307619109
+    },
+    {
+      "aversion": 5.0,
+      "median_sun_reduction_pct": 20.907883420293764,
+      "median_detour_pct": 8.439292770279007
+    }
+  ],
+  "sun": {
+    "sun_0900": {
+      "elevation": 45.21240048278627,
+      "azimuth": 100.53798569474839
+    },
+    "sun_1200": {
+      "elevation": 75.96294317514278,
+      "azimuth": 181.4768973441071
+    },
+    "sun_1500": {
+      "elevation": 44.594306313329874,
+      "azimuth": 259.9881807902332
+    },
+    "sun_1730": {
+      "elevation": 10.460397308876862,
+      "azimuth": 276.1941605663808
+    }
+  }
+}

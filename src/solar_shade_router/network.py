@@ -33,6 +33,37 @@ def xy_to_rc(xy: np.ndarray, grid: Grid) -> np.ndarray:
     return np.stack([row, col], axis=1)
 
 
+def street_mask(G: nx.MultiDiGraph, grid: Grid, width_m: float = 3.0) -> np.ndarray:
+    """Boolean raster of walkable street corridors (edges buffered to width_m).
+
+    Building data has about 4 m effective resolution, so narrow lanes in dense
+    areas can fall inside building footprints. Carving these corridors out of the
+    building layer before shadow casting keeps lanes as open ground, shaded by
+    the buildings beside them instead of counted as roof. width_m is an assumption
+    (OSM rarely tags street width in Dhaka) and is reported as such.
+    """
+    from rasterio.features import rasterize
+    from shapely.geometry import LineString
+
+    shapes = []
+    seen = set()
+    for u, v, d in G.edges(data=True):
+        key = (min(u, v), max(u, v)) if not isinstance(u, tuple) else (u, v)
+        if key in seen:
+            continue
+        seen.add(key)
+        shapes.append((LineString(_edge_xy(G, u, v, d)).buffer(width_m / 2, cap_style="flat"), 1))
+    m = rasterize(
+        shapes,
+        out_shape=(grid.height, grid.width),
+        transform=grid.transform,
+        fill=0,
+        dtype="uint8",
+        all_touched=False,
+    )
+    return m.astype(bool)
+
+
 def attach_sunlit(
     G: nx.MultiDiGraph,
     shade: np.ndarray,
@@ -40,6 +71,7 @@ def attach_sunlit(
     attr: str,
     spacing_m: float = 5.0,
     buffer_m: float = 3.0,
+    open_ground: np.ndarray | None = None,
 ) -> None:
     """Set edge attribute `attr` = mean sunlit fraction (1 - shade) along the edge.
 
@@ -50,4 +82,4 @@ def attach_sunlit(
     buffer_px = max(0, int(round(buffer_m / grid.res)))
     for u, v, d in G.edges(data=True):
         rc = xy_to_rc(_edge_xy(G, u, v, d), grid)
-        d[attr] = sample_sunlit_fraction(rc, shade, spacing_px, buffer_px)
+        d[attr] = sample_sunlit_fraction(rc, shade, spacing_px, buffer_px, open_ground)

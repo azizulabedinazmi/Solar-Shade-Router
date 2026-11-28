@@ -78,3 +78,21 @@ def test_attach_sunlit_on_toy_multigraph():
     attach_sunlit(G, shade, g, "s12", buffer_m=0.0)
     assert G.edges[1, 2, 0]["s12"] == pytest.approx(1.0)
     assert G.edges[3, 4, 0]["s12"] == pytest.approx(0.0)
+
+
+def test_street_mask_marks_corridor_only():
+    import networkx as nx
+
+    from solar_shade_router.network import street_mask
+
+    g = Grid("EPSG:32646", left=0.0, top=40.0, res=2.0, width=20, height=20)
+    G = nx.MultiDiGraph()
+    G.add_node(1, x=0.0, y=21.0)
+    G.add_node(2, x=40.0, y=21.0)  # horizontal street at y = 21 m
+    G.add_edge(1, 2)
+    G.add_edge(2, 1)
+    m = street_mask(G, g, width_m=3.0)
+    rows = np.where(m.any(axis=1))[0]
+    assert 1 <= len(rows) <= 2  # a 3 m corridor covers 1-2 rows of 2 m pixels
+    assert m[rows[0]].all()  # spans the full width
+    assert m.sum() <= 2 * 20

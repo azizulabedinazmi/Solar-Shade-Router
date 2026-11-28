@@ -59,3 +59,13 @@ def test_sample_sunlit_fraction():
     shade[:, 5:] = 1.0  # right half shaded
     line = np.array([[5, 0], [5, 9]])
     assert sample_sunlit_fraction(line, shade, spacing_px=1, buffer_px=0) == pytest.approx(0.5)
+
+
+def test_sample_ignores_roof_pixels_when_open_ground_given():
+    shade = np.zeros((5, 5))
+    shade[:, 3:] = 1.0  # roof columns: "shaded" at head height
+    open_ground = np.ones((5, 5), bool)
+    open_ground[:, 3:] = False
+    line = np.array([[2, 2], [2, 2]])  # a point next to the roof
+    assert sample_sunlit_fraction(line, shade, 1, buffer_px=1) == pytest.approx(2 / 3)
+    assert sample_sunlit_fraction(line, shade, 1, 1, open_ground) == pytest.approx(1.0)
