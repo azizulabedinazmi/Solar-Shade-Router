@@ -14,7 +14,7 @@ Access paths and formats were checked on 2026-11-29 (see docs/experiment_log.md)
   defective, 3 cloud shadow, 8 cloud medium probability, 9 cloud high probability,
   10 thin cirrus, 11 snow. Class 2 (dark area / topographic shadow) is kept on
   purpose, because in a city it is mostly building shadow, not bad data.
-- OpenStreetMap water polygons via osmnx.features_from_bbox (ODbL).
+- OpenStreetMap: read offline from a Geofabrik extract, see osm.py.
 """
 
 from __future__ import annotations
@@ -26,7 +26,6 @@ import numpy as np
 import rasterio
 import requests
 from pyproj import Transformer
-from rasterio.features import rasterize
 from rasterio.warp import Resampling, reproject, transform_bounds
 from rasterio.windows import Window, from_bounds
 from shapely.geometry import box, shape
@@ -246,32 +245,3 @@ def ndvi(reflectance: np.ndarray) -> np.ndarray:
     red, nir = reflectance[S2_BANDS.index("B04")], reflectance[S2_BANDS.index("B08")]
     with np.errstate(all="ignore"):
         return (nir - red) / (nir + red)
-
-
-# ---------------------------------------------------------------- OSM water
-WATER_TAGS = {
-    "natural": ["water"],
-    "water": True,
-    "waterway": ["riverbank"],
-    "landuse": ["reservoir", "basin"],
-}
-
-
-def read_osm_water(grid: Grid) -> np.ndarray:
-    import osmnx as ox
-
-    aoi = _grid_lonlat_box(grid)
-    try:
-        gdf = ox.features_from_bbox(aoi.bounds, WATER_TAGS)
-    except ox._errors.InsufficientResponseError:
-        return np.zeros((grid.height, grid.width), np.float32)
-    gdf = gdf[gdf.geom_type.isin(["Polygon", "MultiPolygon"])].to_crs(grid.crs)
-    if gdf.empty:
-        return np.zeros((grid.height, grid.width), np.float32)
-    return rasterize(
-        ((g, 1) for g in gdf.geometry),
-        out_shape=(grid.height, grid.width),
-        transform=grid.transform,
-        fill=0,
-        dtype="uint8",
-    ).astype(np.float32)

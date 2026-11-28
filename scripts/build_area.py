@@ -22,12 +22,12 @@ import yaml
 
 from solar_shade_router.geo import Grid, write_geotiff
 from solar_shade_router.labels import CLASSES, make_soft_labels
+from solar_shade_router.osm import clip_extract, water_mask_from_xml
 from solar_shade_router.sources import (
     S2_BANDS,
     ndvi,
     read_canopy_height,
     read_open_buildings,
-    read_osm_water,
     read_sentinel2_composite,
 )
 
@@ -104,7 +104,19 @@ def main() -> None:
     )
     ob = cached("open_buildings", lambda: read_open_buildings(g2, cfg["year"], cache))
     chm = cached("canopy", lambda: read_canopy_height(g2, cache))
-    water = cached("osm_water", lambda: {"water": read_osm_water(g2)})["water"]
+    osm_xml = out / "osm_clip.osm"
+
+    def osm_water():
+        counts = {}
+        if not osm_xml.exists():
+            counts = clip_extract(cfg["osm_pbf"], tuple(cfg["bbox"]), osm_xml)
+        return {
+            "water": water_mask_from_xml(osm_xml, g2),
+            "clip_counts": counts,
+            "osm_pbf": cfg["osm_pbf"],
+        }
+
+    water = cached("osm_water", osm_water)["water"]
 
     nd = ndvi(s2["reflectance"])
     labels, valid = make_soft_labels(

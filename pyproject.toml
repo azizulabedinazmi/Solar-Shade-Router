@@ -33,6 +33,7 @@ geo = [
   "pyproj>=3.6",
   "pystac-client>=0.8",
   "planetary-computer>=1.0",
+  "osmium>=4.0",
 ]
 figures = ["matplotlib>=3.9"]
 dev = ["pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7"]
