@@ -1,0 +1,19 @@
+# Kaggle PILOT run (ask before launching): measures time per epoch, GPU memory and
+# whether loss falls, before committing GPU hours to the full runs. Not a paper result.
+# Data paths are written by kaggle/run_train_kaggle.py.
+name: segformer_b2_pilot
+seed: 0
+expected_gpus: 2
+model:
+  channels: 11
+  classes: 4
+  pretrained: nvidia/mit-b2
+train:
+  epochs: 3
+  batch_size_per_gpu: 8      # x 2 GPUs = 16, as in the SegFormer paper
+  lr: 0.00006                # SegFormer paper, sec. 4.1
+  poly_power: 1.0
+  weight_decay: 0.01         # our choice (not stated in the paper)
+  num_workers: 4
+  amp: true
+  max_wall_hours: 1.0        # hard stop for the pilot

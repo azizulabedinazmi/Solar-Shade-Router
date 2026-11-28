@@ -44,9 +44,10 @@ def make_datasets(cfg: dict):
             SyntheticTiles(s["n_train"], m["channels"], m["classes"], s["size"], seed=1),
             SyntheticTiles(s["n_val"], m["channels"], m["classes"], s["size"], seed=2),
         )
+    stats = d.get("norm_stats")
     return (
-        TileDataset(d["tile_dir"], d["train_split"]),
-        TileDataset(d["tile_dir"], d["val_split"]),
+        TileDataset(d["tile_dir"], d["train_split"], stats, augment=True),
+        TileDataset(d["tile_dir"], d["val_split"], stats, augment=False),
     )
 
 
@@ -114,6 +115,13 @@ def main() -> None:
     )
     train_dl = DataLoader(train_ds, sampler=train_sampler, drop_last=True, **loader_kw)
     val_dl = DataLoader(val_ds, sampler=val_sampler, **loader_kw)
+    # "poly" LR schedule with factor 1.0, as in SegFormer (Xie et al. 2021, section 4.1):
+    # lr_t = lr_0 * (1 - t / T) ** power, T = total optimizer steps
+    total_steps = max(1, tc["epochs"] * len(train_dl))
+    power = tc.get("poly_power", 1.0)
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda step: max(0.0, 1.0 - step / total_steps) ** power
+    )
 
     start_epoch, best_miou = 0, -1.0
     last = ckpt_dir / "last.pt"
@@ -124,6 +132,7 @@ def main() -> None:
         core.load_state_dict(state["model"])
         opt.load_state_dict(state["optimizer"])
         scaler.load_state_dict(state["scaler"])
+        sched.load_state_dict(state["scheduler"])
         start_epoch, best_miou = state["epoch"] + 1, state["best_miou"]
 
     k = m["classes"]
@@ -144,6 +153,7 @@ def main() -> None:
             scaler.scale(loss).backward()
             scaler.step(opt)
             scaler.update()
+            sched.step()
             seen += image.shape[0]
             loss_sum += float(loss.detach()) * image.shape[0]
             if stop_requested(start, max_hours, info):
@@ -178,6 +188,7 @@ def main() -> None:
             logger.log(
                 epoch=epoch,
                 train_loss=train_loss,
+                lr=sched.get_last_lr()[0],
                 val_miou=val["miou"],
                 val_per_class_iou=val["per_class_iou"],
                 samples_per_rank=per_rank_samples,
@@ -194,6 +205,7 @@ def main() -> None:
                 "model": core.state_dict(),
                 "optimizer": opt.state_dict(),
                 "scaler": scaler.state_dict(),
+                "scheduler": sched.state_dict(),
                 # An epoch cut short by the wall clock is not complete, so resume redoes it
                 "epoch": epoch - 1 if stopped_early else epoch,
                 "best_miou": max(best_miou, val["miou"]),
