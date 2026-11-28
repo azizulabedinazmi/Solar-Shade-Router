@@ -9,11 +9,11 @@ pbf = find(Path(cfg["osm_pbf"]).name)
 got = md5(pbf)
 if got != cfg["osm_pbf_md5"]:
     raise SystemExit(f"OSM snapshot MD5 mismatch: {got} != {cfg['osm_pbf_md5']}")
-out = W / "division"
+out = TMP / "division"  # scratch; only the flat results below go to W
 cfg.update(
     osm_pbf=str(pbf),
     out_dir=str(out),
-    cache_dir=str(W / "cache"),
+    cache_dir=str(TMP / "cache"),
     boundary_file=str(CODE / cfg["boundary_file"]),
     zones_file=str(CODE / cfg["zones_file"]),
 )
@@ -40,6 +40,6 @@ for f in list((out / "splits").glob("*.txt")) + [
     if f.exists():
         shutil.copy2(f, W / f.name)
 shutil.rmtree(out)
-shutil.rmtree(W / "cache", ignore_errors=True)
+shutil.rmtree(TMP / "cache", ignore_errors=True)
 shutil.rmtree(CODE)
 print(sorted(p.name for p in W.iterdir()), flush=True)
