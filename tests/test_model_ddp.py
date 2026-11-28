@@ -78,7 +78,7 @@ def test_two_process_training_splits_work(tmp_path):
     ranks processed samples in every epoch."""
     import json
 
-    cfg = (ROOT / "configs" / "smoke_train.yaml").read_text()
+    cfg = (ROOT / "configs" / "train" / "smoke.yaml").read_text()
     cfg = cfg.replace("results_dir: results", f"results_dir: {tmp_path.as_posix()}/results")
     cfg = cfg.replace("checkpoint_dir: checkpoints", f"checkpoint_dir: {tmp_path.as_posix()}/ckpt")
     cfg_path = tmp_path / "cfg.yaml"
@@ -124,7 +124,7 @@ def test_two_process_training_splits_work(tmp_path):
 def test_wall_limit_stop_then_resume_redoes_epoch(tmp_path):
     import json
 
-    cfg = (ROOT / "configs" / "smoke_train.yaml").read_text()
+    cfg = (ROOT / "configs" / "train" / "smoke.yaml").read_text()
     cfg = cfg.replace("results_dir: results", f"results_dir: {tmp_path.as_posix()}/results")
     cfg = cfg.replace("checkpoint_dir: checkpoints", f"checkpoint_dir: {tmp_path.as_posix()}/ckpt")
     cfg_path = tmp_path / "cfg.yaml"

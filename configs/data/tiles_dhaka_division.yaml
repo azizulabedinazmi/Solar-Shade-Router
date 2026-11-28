@@ -1,9 +1,12 @@
-# Training tiles for Dhaka Division (2023 epoch). Built locally (data preparation).
+# Training tiles for Dhaka Division (2023 epoch). Reported build runs on Kaggle CPU
+# (kaggle/notebooks/data_tiles); paths below are the local-debug defaults and are
+# rewritten by the notebook.
 seed: 0
 division_name: Dhaka
-boundary_file: data/boundaries/geoBoundaries-BGD-ADM1.geojson   # geoBoundaries gbOpen ADM1, CC0
-zones_file: configs/zones.yaml
+boundary_file: resources/boundaries/geoBoundaries-BGD-ADM1.geojson   # geoBoundaries gbOpen ADM1, CC0
+zones_file: configs/data/zones.yaml
 osm_pbf: data/osm/bangladesh-261127.osm.pbf
+osm_pbf_md5: 1a7db75c841aa865a455865a6d88d84b   # Geofabrik snapshot 2026-11-27
 out_dir: data/division
 cache_dir: data/cache
 res_m: 10

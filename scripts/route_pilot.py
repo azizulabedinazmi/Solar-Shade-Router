@@ -1,6 +1,6 @@
 """Shade-routing pilot: real heights + real OSM walk network for one area.
 
-    python scripts/route_pilot.py --config configs/route_pilot_old_dhaka.yaml
+    python scripts/route_pilot.py --config configs/routing/pilot_old_dhaka.yaml
 
 Steps
 1. Building obstacles = Open Buildings height where presence >= threshold.

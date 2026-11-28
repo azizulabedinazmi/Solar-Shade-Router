@@ -1,6 +1,6 @@
 """Tile grid, urban score, water polygons, tile selection and splits for Dhaka Division.
 
-    python scripts/prepare_division.py --config configs/tiles_dhaka_division.yaml
+    python scripts/prepare_division.py --config configs/data/tiles_dhaka_division.yaml
 
 1. Grid of 2.56 km tiles (256 x 256 px at 10 m, UTM 46N) whose centre lies in
    Dhaka Division (geoBoundaries ADM1, CC0).

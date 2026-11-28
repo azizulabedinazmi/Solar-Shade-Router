@@ -1,6 +1,6 @@
 """Build training tiles for the tiles selected by prepare_division.py.
 
-    python scripts/build_tiles.py --config configs/tiles_dhaka_division.yaml
+    python scripts/build_tiles.py --config configs/data/tiles_dhaka_division.yaml
         [--limit N] [--workers 3]
 
 Per tile (resumable: finished tiles are skipped):
