@@ -96,3 +96,25 @@ def test_street_mask_marks_corridor_only():
     assert 1 <= len(rows) <= 2  # a 3 m corridor covers 1-2 rows of 2 m pixels
     assert m[rows[0]].all()  # spans the full width
     assert m.sum() <= 2 * 20
+
+
+def test_tile_dataset_normalises_and_augments(tmp_path):
+    torch = pytest.importorskip("torch")
+    import json
+
+    from solar_shade_router.data import TileDataset
+
+    img = np.full((11, 8, 8), 2.0, np.float16)
+    tgt = np.zeros((4, 8, 8), np.float16)
+    tgt[0, :, :4] = 1
+    tgt[2, :, 4:] = 1
+    valid = np.ones((8, 8), bool)
+    valid[0, 0] = False
+    np.savez_compressed(tmp_path / "a.npz", image=img, target=tgt, valid=valid)
+    (tmp_path / "s.json").write_text(json.dumps({"mean": [1.0] * 11, "std": [0.5] * 11}))
+    x, y, v = TileDataset(tmp_path, norm_stats=tmp_path / "s.json")[0]
+    assert x.dtype == torch.float32 and float(x[0, 1, 1]) == pytest.approx(2.0)
+    assert float(x[0, 0, 0]) == 0.0  # invalid pixel zeroed
+    x2, y2, v2 = TileDataset(tmp_path, augment=True)[0]
+    assert torch.allclose(y2.sum(0), torch.ones(8, 8))  # labels stay consistent
+    assert int(v2.sum()) == 63

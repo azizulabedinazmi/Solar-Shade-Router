@@ -38,6 +38,9 @@ OB_LIST = f"https://storage.googleapis.com/storage/v1/b/{OB_BUCKET}/o"
 CHM_HTTP = "https://dataforgood-fb-data.s3.amazonaws.com/forests/v1/alsgedi_global_v6_float/"
 PC_STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 
+OB_EPSG_ZONES = ("32645", "32646")
+_MANIFESTS: dict[str, dict] = {}  # parsed manifests, kept in memory per process
+
 S2_BANDS = ["B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B11", "B12"]
 SCL_BAD = (0, 1, 3, 8, 9, 10, 11)
 
@@ -80,16 +83,18 @@ def open_buildings_urls(grid: Grid, year: int, cache_dir: Path) -> list[str]:
                 break
         listing.parent.mkdir(parents=True, exist_ok=True)
         listing.write_text(json.dumps(names))
-    epsg = grid.crs.split(":")[1]
-    wanted = [n for n in names if f"_EPSG_{epsg}_{year}_06_30" in n]
-    x0, y0, x1, y1 = grid.bounds
+    # Dhaka Division straddles UTM zones 45N (west of 90 E) and 46N, and Open
+    # Buildings stores tiles in their local zone, so scan both zones' manifests and
+    # test overlap in each manifest's own CRS.
+    wanted = [n for n in names if any(f"_EPSG_{e}_{year}_06_30" in n for e in OB_EPSG_ZONES)]
     urls = []
     for name in wanted:
-        m = _cached_json(OB_HTTP + name, cache_dir / Path(name).name)
+        m = _MANIFESTS.get(name)
+        if m is None:
+            m = _MANIFESTS[name] = _cached_json(OB_HTTP + name, cache_dir / Path(name).name)
         prefix = m["uriPrefix"].replace(f"gs://{OB_BUCKET}/", OB_HTTP)
         for ts in m["tilesets"]:
-            if ts["crs"] != grid.crs:
-                continue
+            x0, y0, x1, y1 = transform_bounds(grid.crs, ts["crs"], *grid.bounds)
             for s in ts["sources"]:
                 a, dim = s["affineTransform"], s["dimensions"]
                 xa, ya = a["translateX"], a["translateY"]
@@ -181,7 +186,12 @@ def read_canopy_height(grid: Grid, cache_dir: Path) -> dict[str, np.ndarray]:
 
 # ---------------------------------------------------------------- Sentinel-2
 def read_sentinel2_composite(
-    grid: Grid, start: str, end: str, max_scene_cloud: float = 30.0, min_clear: int = 3
+    grid: Grid,
+    start: str,
+    end: str,
+    max_scene_cloud: float = 30.0,
+    min_clear: int = 3,
+    max_scenes: int | None = None,
 ) -> dict:
     """Per-pixel median of clear observations, reflectance in [0, ~1], shape (10, H, W).
 
@@ -202,6 +212,10 @@ def read_sentinel2_composite(
     )
     if not items:
         raise RuntimeError("No Sentinel-2 scenes found")
+    n_found = len(items)
+    if max_scenes is not None and len(items) > max_scenes:
+        # Keep the least cloudy scenes (ties broken by id for determinism).
+        items = sorted(items, key=lambda it: (it.properties["eo:cloud_cover"], it.id))[:max_scenes]
     from concurrent.futures import ThreadPoolExecutor
 
     def one_scene(it):
@@ -237,7 +251,7 @@ def read_sentinel2_composite(
         "reflectance": med,
         "clear_count": clear.astype(np.int16),
         "scenes": used,
-        "scenes_found": len(items),
+        "scenes_found": n_found,
     }
 
 

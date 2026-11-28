@@ -8,6 +8,7 @@ Real tiles (built in Phase 4) are .npz files with:
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,20 @@ from torch.utils.data import Dataset
 
 
 class TileDataset(Dataset):
-    def __init__(self, tile_dir: str | Path, split_file: str | Path | None = None) -> None:
+    """Tiles from build_tiles.py.
+
+    norm_stats: json with per-channel mean/std computed on TRAIN tiles only.
+    augment: random flips and 90-degree rotations (land cover has no preferred
+    orientation at 10 m), used for training only.
+    """
+
+    def __init__(
+        self,
+        tile_dir: str | Path,
+        split_file: str | Path | None = None,
+        norm_stats: str | Path | None = None,
+        augment: bool = False,
+    ) -> None:
         tile_dir = Path(tile_dir)
         if split_file is not None:
             names = Path(split_file).read_text().split()
@@ -25,17 +39,33 @@ class TileDataset(Dataset):
             self.files = sorted(tile_dir.glob("*.npz"))
         if not self.files:
             raise FileNotFoundError(f"No tiles found in {tile_dir}")
+        self.mean = self.std = None
+        if norm_stats is not None:
+            st = json.loads(Path(norm_stats).read_text())
+            self.mean = torch.tensor(st["mean"], dtype=torch.float32)[:, None, None]
+            self.std = torch.tensor(st["std"], dtype=torch.float32)[:, None, None]
+        self.augment = augment
 
     def __len__(self) -> int:
         return len(self.files)
 
     def __getitem__(self, i: int):
         z = np.load(self.files[i])
-        return (
-            torch.from_numpy(z["image"]),
-            torch.from_numpy(z["target"]),
-            torch.from_numpy(z["valid"]),
-        )
+        image = torch.from_numpy(z["image"].astype(np.float32))
+        target = torch.from_numpy(z["target"].astype(np.float32))
+        valid = torch.from_numpy(z["valid"])
+        if self.mean is not None:
+            image = (image - self.mean) / self.std
+        image = image * valid  # invalid pixels -> 0 after normalisation
+        if self.augment:
+            # torch RNG: seeded differently per DataLoader worker and per DDP rank
+            k = int(torch.randint(4, (1,)))
+            image, target, valid = (
+                torch.rot90(t, k, dims=(-2, -1)) for t in (image, target, valid)
+            )
+            if bool(torch.rand(1) < 0.5):
+                image, target, valid = (torch.flip(t, dims=(-1,)) for t in (image, target, valid))
+        return image.contiguous(), target.contiguous(), valid.contiguous()
 
 
 class SyntheticTiles(Dataset):

@@ -43,3 +43,15 @@ Config `configs/route_pilot_old_dhaka.yaml`, script `scripts/route_pilot.py`. Da
   - Shade-aware route at 09:00 vs 15:00, edge Jaccard < 0.7: 52% -> 54% of pairs.
 - Reading (pilot only): gains are small at noon (high sun, short shadows) and grow as the sun gets lower. The same pattern is expected physically. The final test of H3/H4 uses new OD pairs in the 4 study zones with real weather.
 - Run folders: `results/route_pilot_old_dhaka/20261128T194842Z_seed0` (no carving), `.../20261128T194955Z_seed0` (carving, current).
+
+## 2026-11-29: Dhaka Division tiles (data preparation, local CPU)
+Config `configs/tiles_dhaka_division.yaml`; scripts `scripts/prepare_division.py`, `scripts/build_tiles.py`.
+- Boundary: geoBoundaries gbOpen BGD ADM1 (CC0, year represented 2015), Dhaka = 20,950 km2 (post-2015, without Mymensingh).
+- Routing zones (`configs/zones.yaml`): 4 x 4 km boxes around Nominatim geocodes (2026-11-29): Old Dhaka (pilot box), Uttara, Gulshan/Banani, Gazipur (Joydebpur). Gazipur chosen over Narayanganj for contrast (Narayanganj is dense like Old Dhaka).
+- Grid: 3,194 tiles of 2.56 km (256 px at 10 m, UTM 46N) with centre in the division. One OSM pass: 2,733 tiles have walkable streets; 131,634 water areas, 0 broken geometries. Median walkable street length per tile: 10.3 km (all), 33.3 km (selected).
+- Selection: 430 tiles = 30 zone tiles + 300 most urban + 100 random others (seed 0).
+- **Split problem found and fixed.** First version sent whole 10 km super-blocks touching zones to test: train 243 / val 36 / test 151 (57/8/35%), starving training of the dense core. Fix: only zone tiles plus a one-tile (2.56 km) buffer ring are forced to test; remaining super-blocks are assigned greedily to the split furthest below its share of selected tiles. Result: train 299 / val 64 / test 67 (70/15/16%). Trade-off: the test split is entirely zone + buffer tiles, i.e. urban only; rural performance is not measured by the test split.
+- Open Buildings lookup now scans UTM 45N and 46N manifests (the division crosses 90 E).
+- Sentinel-2 per tile capped at the 20 least-cloudy scenes (timing test: up to 77 scenes found where MGRS footprints overlap; about 53 s per tile with 3 workers uncapped). Full build: 6 workers, about 16 s per tile effective.
+- Training changes: SegFormer schedule verified in the paper (arXiv:2105.15203 sec. 4.1: AdamW, lr 6e-5, poly power 1.0, batch 16) and implemented (`train.py` LambdaLR, saved in checkpoints). Batch 8 per GPU x 2 GPUs = 16. Weight decay 0.01 is our choice. Train-only per-channel normalisation; flips/rot90 augmentation with torch RNG (per worker and rank).
+- Kaggle (read-only check): GPU quota 26.4 h left of 30 h per week, refresh 2026-12-05. Upload and notebook files are staged by `scripts/kaggle_stage.py`; nothing uploaded yet.
