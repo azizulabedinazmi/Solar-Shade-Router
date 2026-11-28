@@ -1,0 +1,40 @@
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Data and model weights (large, downloaded or regenerated)
+data/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.tif
+*.tiff
+*.zarr/
+
+# Google Maps Platform content must not be committed (ToS s.20.3 caching limit)
+cache/google/
+
+# Results: keep metrics and logs, not big arrays
+results/**/*.npy
+results/**/*.npz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.ipynb_checkpoints/
