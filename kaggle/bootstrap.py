@@ -17,11 +17,15 @@ W = Path("/kaggle/working")
 CODE = W / "ssr"
 
 
+def find_all(pattern: str) -> list[Path]:
+    return [Path(p) for p in sorted(glob.glob(f"/kaggle/input/**/{pattern}", recursive=True))]
+
+
 def find(name: str) -> Path:
-    hits = sorted(glob.glob(f"/kaggle/input/**/{name}", recursive=True))
+    hits = find_all(name)
     if not hits:
         raise FileNotFoundError(f"{name} not found under /kaggle/input")
-    return Path(hits[0])
+    return hits[0]
 
 
 def untar(archive: Path, dest: Path) -> None:
@@ -46,6 +50,13 @@ def md5(path: Path) -> str:
     return h.hexdigest()
 
 
-untar(find("ssr_code.tar"), W)
+print("inputs:", [str(p) for p in Path("/kaggle/input").iterdir()], flush=True)
+# Kaggle unpacks uploaded .tar datasets into folders (seen 2026-11-29: ssr_code.tar
+# arrived as ssr/...), and /kaggle/input is read-only. Accept either form and put a
+# writable copy in /kaggle/working/ssr.
+if find_all("ssr_code.tar"):
+    untar(find("ssr_code.tar"), W)
+else:
+    shutil.copytree(find("ssr/CODE_VERSION.txt").parent, CODE, dirs_exist_ok=True)
 print("code snapshot:", (CODE / "CODE_VERSION.txt").read_text().strip(), flush=True)
 # ---- end bootstrap ---------------------------------------------------------
