@@ -30,7 +30,7 @@ def test_train_notebook_targets_both_t4_gpus(kr):
     script = d / meta["code_file"]
     py_compile.compile(str(script), doraise=True)
     text = script.read_text()
-    assert '"config": "configs/train/segformer_b2_pilot.yaml"' in text
+    assert "configs/train/segformer_b2_pilot.yaml" in text
     assert "--nproc_per_node=2" in text and "check_gpus.py" in text
 
 
@@ -40,6 +40,18 @@ def test_data_notebook_is_cpu_only(kr):
     assert meta["enable_gpu"] is False and "machine_shape" not in meta
     assert f"{kr.USER}/ssr-osm-bangladesh-261127" in meta["dataset_sources"]
     py_compile.compile(str(d / meta["code_file"]), doraise=True)
+
+
+@pytest.mark.parametrize("resume", [None, "20260101T000000Z_seed0"])
+def test_spec_line_executes_as_python(kr, resume):
+    """Compiling is not enough: v2 on Kaggle failed with NameError 'null'."""
+    d = kr.stage_notebook("train", "configs/train/segformer_b2_pilot.yaml", resume)
+    text = (d / "ssr-train-segformer-b2-pilot.py").read_text()
+    (line,) = [ln for ln in text.splitlines() if ln.startswith("SPEC = ")]
+    ns: dict = {}
+    exec(line, {}, ns)
+    assert ns["SPEC"]["resume"] == resume
+    assert ns["SPEC"]["config"] == "configs/train/segformer_b2_pilot.yaml"
 
 
 def test_code_snapshot_contains_package_and_version(kr):

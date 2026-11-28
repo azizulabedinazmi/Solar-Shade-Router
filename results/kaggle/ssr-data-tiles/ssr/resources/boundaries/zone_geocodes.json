@@ -1,0 +1,37 @@
+{
+ "Uttara, Dhaka, Bangladesh": [
+  23.8693275,
+  90.3926893,
+  "suburb",
+  "node",
+  141466267
+ ],
+ "Gulshan, Dhaka, Bangladesh": [
+  23.7921765,
+  90.4155528,
+  "suburb",
+  "way",
+  532916425
+ ],
+ "Banani, Dhaka, Bangladesh": [
+  23.790321,
+  90.4076959,
+  "suburb",
+  "node",
+  5166963838
+ ],
+ "Joydebpur, Gazipur, Bangladesh": [
+  24.0001226,
+  90.4235314,
+  "suburb",
+  "node",
+  13592133792
+ ],
+ "Narayanganj, Bangladesh": [
+  23.6236732,
+  90.4988075,
+  "city",
+  "node",
+  339167585
+ ]
+}
