@@ -1,7 +1,0 @@
-# Kaggle GPU notebook: trains a segmentation model on both T4 GPUs.
-slug: ssr-train              # the config file stem is appended, e.g. ssr-train-segformer-b2-pilot
-accelerator: NvidiaTeslaT4   # = "GPU T4 x2" (kaggle CLI 2.2.5 help text)
-internet: true               # pretrained nvidia/mit-b2 weights
-datasets: [ssr-code]
-kernels: [ssr-data-tiles]    # tiles come from the data notebook's output
-default_config: configs/train/segformer_b2_pilot.yaml

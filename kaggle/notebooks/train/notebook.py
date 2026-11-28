@@ -7,8 +7,8 @@ run([sys.executable, "-m", "pip", "install", "-q", "pvlib", "python-dotenv"])
 
 data_root = find("norm_stats.json").parent
 if find_all("tiles.tar"):
-    untar(find("tiles.tar"), W)  # -> /kaggle/working/tiles/*.npz
-    tile_dir = W / "tiles"
+    untar(find("tiles.tar"), TMP)  # -> /tmp/tiles/*.npz
+    tile_dir = TMP / "tiles"
 else:  # Kaggle may have unpacked the archive already
     tile_dir = find("tiles/*.npz").parent
 cfg = yaml.safe_load((CODE / SPEC["config"]).read_text())
@@ -31,5 +31,5 @@ args = tr + ["scripts/train.py", "--config", run_cfg]
 if SPEC.get("resume"):
     args += ["--resume", SPEC["resume"]]
 run(args, cwd=CODE)
-shutil.rmtree(W / "tiles", ignore_errors=True)  # do not keep unpacked inputs as output
+shutil.rmtree(TMP / "tiles", ignore_errors=True)
 shutil.rmtree(CODE)
