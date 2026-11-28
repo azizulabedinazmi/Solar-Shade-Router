@@ -1,0 +1,80 @@
+import numpy as np
+import pytest
+
+pytest.importorskip("rasterio")
+
+from solar_shade_router.geo import Grid, block_mean  # noqa: E402
+from solar_shade_router.labels import make_soft_labels  # noqa: E402
+
+
+def test_grid_snaps_and_scales():
+    g = Grid.from_lonlat_bbox((90.38, 23.70, 90.42, 23.74), res=10.0)
+    assert g.left % 10 == 0 and g.top % 10 == 0
+    g2 = g.scaled(2.0)
+    assert (g2.width, g2.height) == (g.width * 5, g.height * 5)
+    assert g2.bounds == g.bounds
+    # about 4 km wide at this latitude
+    assert 3500 < g.width * g.res < 4500
+
+
+def test_block_mean_ignores_nan():
+    a = np.array([[1.0, np.nan], [3.0, 5.0]])
+    assert block_mean(a, 2)[0, 0] == pytest.approx(3.0)
+
+
+def test_soft_labels_sum_to_one_and_follow_rules():
+    f = 5
+    pres = np.zeros((10, 10), np.float32)
+    chm = np.zeros((10, 10), np.float32)
+    water = np.zeros((10, 10), np.float32)
+    pres[:5, :5] = 0.9  # top-left 10 m pixel: all building
+    chm[:5, 5:] = 10.0  # top-right: all tree
+    water[5:, :5] = 1  # bottom-left: all water
+    nd = np.array([[0.1, 0.1], [0.1, 0.1]], np.float32)  # bottom-right: bare
+    lab, valid = make_soft_labels(pres, chm, water, nd, factor=f)
+    assert valid.all()
+    np.testing.assert_allclose(lab.sum(0), 1.0, atol=1e-6)
+    assert lab[:, 0, 0].argmax() == 1  # building
+    assert lab[:, 0, 1].argmax() == 0  # tree
+    assert lab[:, 1, 0].argmax() == 3  # water
+    assert lab[:, 1, 1].argmax() == 2  # impervious / bare
+
+
+def test_green_leftover_goes_to_low_vegetation_and_nan_is_invalid():
+    pres = np.zeros((5, 5), np.float32)
+    chm = np.zeros((5, 5), np.float32)
+    lab, valid = make_soft_labels(pres, chm, np.zeros((5, 5)), np.array([[0.6]]), factor=5)
+    assert lab[3, 0, 0] == pytest.approx(1.0)
+    chm[0, 0] = np.nan
+    _, valid = make_soft_labels(pres, chm, np.zeros((5, 5)), np.array([[0.6]]), factor=5)
+    assert not valid[0, 0]
+
+
+def test_building_wins_over_tree_and_water():
+    pres = np.full((5, 5), 0.9, np.float32)
+    chm = np.full((5, 5), 12.0, np.float32)
+    water = np.ones((5, 5), np.float32)
+    lab, _ = make_soft_labels(pres, chm, water, np.array([[0.5]]), factor=5)
+    assert lab[1, 0, 0] == pytest.approx(1.0)
+
+
+def test_attach_sunlit_on_toy_multigraph():
+    import networkx as nx
+
+    from solar_shade_router.network import attach_sunlit, xy_to_rc
+
+    g = Grid("EPSG:32646", left=0.0, top=100.0, res=2.0, width=50, height=50)
+    rc = xy_to_rc(np.array([[1.0, 99.0]]), g)
+    np.testing.assert_allclose(rc, [[0.5, 0.5]])
+    shade = np.zeros((50, 50), np.float32)
+    shade[:, 25:] = 1.0  # east half shaded
+    G = nx.MultiDiGraph()
+    G.add_node(1, x=10.0, y=50.0)
+    G.add_node(2, x=40.0, y=50.0)  # west half, sunny
+    G.add_node(3, x=70.0, y=50.0)
+    G.add_node(4, x=95.0, y=50.0)  # east half, shaded
+    G.add_edge(1, 2, length=30.0)
+    G.add_edge(3, 4, length=25.0)
+    attach_sunlit(G, shade, g, "s12", buffer_m=0.0)
+    assert G.edges[1, 2, 0]["s12"] == pytest.approx(1.0)
+    assert G.edges[3, 4, 0]["s12"] == pytest.approx(0.0)
