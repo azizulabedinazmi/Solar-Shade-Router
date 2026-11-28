@@ -1,5 +1,5 @@
 # Routing study zones, 4 x 4 km boxes (west, south, east, north) around centre points
-# geocoded with Nominatim on 2026-11-29 (raw answers in data/boundaries/zone_geocodes.json).
+# geocoded with Nominatim on 2026-11-29 (raw answers in resources/boundaries/zone_geocodes.json).
 # All tiles touching a zone are forced into the test split.
 old_dhaka:      {bbox: [90.38, 23.70, 90.42, 23.74], morphology: irregular dense core, centre_source: pilot bbox}
 uttara:         {bbox: [90.373, 23.849, 90.413, 23.889], morphology: planned sectors, centre_source: "OSM node 141466267 (23.8693, 90.3927)"}

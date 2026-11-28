@@ -1,13 +1,14 @@
 """Train SegFormer on land-cover tiles with both Kaggle T4 GPUs.
 
 Kaggle (Accelerator = GPU T4 x2):
-    torchrun --standalone --nproc_per_node=2 scripts/train.py --config configs/segformer_b2.yaml
+    torchrun --standalone --nproc_per_node=2 scripts/train.py --config \
+        configs/train/segformer_b2.yaml
 
 Resume after a session ended (same run folder, continues from last epoch):
     torchrun --standalone --nproc_per_node=2 scripts/train.py --config ... --resume RUN_ID
 
 Local CPU test (no GPU):
-    python scripts/train.py --config configs/smoke_train.yaml --allow-fewer-gpus
+    python scripts/train.py --config configs/train/smoke.yaml --allow-fewer-gpus
 
 How both GPUs share the work: torchrun starts 2 processes, one per GPU.
 DistributedSampler gives each process a different half of every epoch, and DDP

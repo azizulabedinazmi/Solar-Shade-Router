@@ -55,3 +55,9 @@ Config `configs/tiles_dhaka_division.yaml`; scripts `scripts/prepare_division.py
 - Sentinel-2 per tile capped at the 20 least-cloudy scenes (timing test: up to 77 scenes found where MGRS footprints overlap; about 53 s per tile with 3 workers uncapped). Full build: 6 workers, about 16 s per tile effective.
 - Training changes: SegFormer schedule verified in the paper (arXiv:2105.15203 sec. 4.1: AdamW, lr 6e-5, poly power 1.0, batch 16) and implemented (`train.py` LambdaLR, saved in checkpoints). Batch 8 per GPU x 2 GPUs = 16. Weight decay 0.01 is our choice. Train-only per-channel normalisation; flips/rot90 augmentation with torch RNG (per worker and rank).
 - Kaggle (read-only check): GPU quota 26.4 h left of 30 h per week, refresh 2026-12-05. Upload and notebook files are staged by `scripts/kaggle_stage.py`; nothing uploaded yet.
+
+## 2026-11-29: Compute rule changed to hybrid; repo reorganised
+- Author's decision: every step whose output the paper reports runs on **Kaggle** (data preparation, evaluation, routing on CPU notebooks; training on GPU T4 x2). The laptop only develops and debugs. All entries above are **local debug** runs; none of their numbers will be reported.
+- The local Dhaka Division tile build started before this decision is kept running as a cross-check for the Kaggle build (same config, same code).
+- Repo layout: configs split into `configs/data`, `configs/train`, `configs/routing`; Kaggle notebook sources in `kaggle/notebooks/{data_tiles,train}` with a shared `kaggle/bootstrap.py`; `scripts/kaggle_run.py` stages and pushes datasets and notebooks; small inputs (boundary, zone geocodes) committed in `resources/`. The exact OSM snapshot will be mirrored as private Kaggle dataset `ssr-osm-bangladesh-261127` (Geofabrik does not keep dated files forever).
+- Kaggle CLI note: `kaggle datasets create -r skip` drops sub-folders, so all Kaggle datasets and outputs are flat (tar archives for tiles and code).

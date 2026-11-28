@@ -1,6 +1,6 @@
 """Download open layers for one area and build 10 m soft labels.
 
-    python scripts/build_area.py --config configs/data_pilot_old_dhaka.yaml
+    python scripts/build_area.py --config configs/data/pilot_old_dhaka.yaml
 
 Writes to out_dir:
   s2_10m.tif        10 Sentinel-2 bands + NDVI + clear-observation count

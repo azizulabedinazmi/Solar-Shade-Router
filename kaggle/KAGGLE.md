@@ -1,43 +1,73 @@
-# Running on Kaggle with both T4 GPUs
+# Running on Kaggle
 
-Limits to plan around: about 20 GPU hours left on the account, and **one session runs at most 11 hours**. Every training run stops itself at `max_wall_hours` (8 h in the main config) and can be resumed in the next session.
+**Rule:** every step whose output the paper reports runs on Kaggle. Data preparation, evaluation and routing experiments run in CPU notebooks; model training runs on **GPU T4 x2**, using both GPUs. The laptop only develops and debugs small pieces, then drives Kaggle with the Kaggle CLI (`.venv/Scripts/kaggle`).
 
-## 1. Notebook settings (once per notebook)
-- **Accelerator:** `GPU T4 x2`. With `GPU P100` or `GPU T4 x1` the training script refuses to start, so you can't burn hours on one GPU by mistake.
-- **Internet:** On. Needed to install the package and download the pretrained `nvidia/mit-b2` weights.
-- **Persistence:** keep `/kaggle/working` output. It is saved when you click *Save Version*.
+Quota (checked 2026-11-29): 30 GPU hours per week, refreshed weekly. Run `.venv/Scripts/kaggle quota` to see what is left. One session runs at most 11 hours, so `train.py` stops itself at `max_wall_hours` and can resume.
 
-## 2. Get the code into the notebook
-While the GitHub repo is private, upload the `solar-shade-router` folder as a private Kaggle Dataset named `ssr-code`, without `.venv`, `.env`, `data` or `checkpoints`. Then, in the first cell:
+## Layout
 
-```bash
-!cp -r /kaggle/input/ssr-code/solar-shade-router /kaggle/working/
-%cd /kaggle/working/solar-shade-router
-!pip install -q -e .
+```
+kaggle/
+├── bootstrap.py            shared start of every notebook: finds inputs, unpacks code
+└── notebooks/
+    ├── data_tiles/         CPU: builds the Dhaka Division tiles
+    │   ├── notebook.yaml   slug, accelerator, inputs
+    │   └── notebook.py     notebook body
+    └── train/              GPU T4 x2: trains one model per config
+        ├── notebook.yaml
+        └── notebook.py
 ```
 
-Kaggle already ships PyTorch and transformers. `pip install -e .` installs only the light extras (pvlib and so on) and does not replace Kaggle's CUDA build of PyTorch.
+`scripts/kaggle_run.py` joins `bootstrap.py` and a notebook body into one script, writes `kernel-metadata.json`, and stages everything under `data/kaggle_upload/` (git-ignored).
 
-**Never put the Google key in a notebook cell.** If a notebook needs it, use *Add-ons > Secrets* and read it with `kaggle_secrets.UserSecretsClient`. Training does not need it.
+## Kaggle datasets and notebooks
 
-## 3. Check both GPUs (about 2 minutes of quota)
+| Name | Kind | Contents | Licence |
+|---|---|---|---|
+| `ssr-code` | dataset | `ssr_code.tar`: package, scripts, configs, resources, commit hash | MIT code (Kaggle label "other") |
+| `ssr-osm-bangladesh-261127` | dataset | the exact Geofabrik OSM snapshot used (MD5 checked) | ODbL 1.0 |
+| `ssr-data-tiles` | CPU notebook | `tiles.tar`, `train/val/test.txt`, `norm_stats.json`, `tiles.gpkg`, `meta.tar` | ODbL 1.0 (contains OSM data) |
+| `ssr-train-<config>` | GPU notebook | `results/`, `checkpoints/` | - |
+
+Everything is private. The training notebook reads the data notebook's output directly, so tiles never travel through the laptop.
+
+## Commands (each push is approved first)
+
 ```bash
-!nvidia-smi
-!torchrun --standalone --nproc_per_node=2 scripts/check_gpus.py
-```
-Expected last line: `OK: both GPUs (Tesla T4) computed and communicated over NCCL.` Each GPU's speed is printed too.
+# once
+python scripts/kaggle_run.py stage-osm
+python scripts/kaggle_run.py push-dataset ssr-osm-bangladesh-261127 --new
 
-## 4. Pipeline test on both GPUs (about 2 minutes)
-```bash
-!torchrun --standalone --nproc_per_node=2 scripts/train.py --config configs/smoke_train.yaml
-```
-Each epoch prints `samples per GPU [16.0, 16.0]`: two numbers, one per GPU, both above zero. The same list is saved in `results/smoke_train/<run>/events.jsonl` as `samples_per_rank`. That line is the proof that both GPUs trained.
+# after every code change that a run should use (commit first)
+python scripts/kaggle_run.py stage-code
+python scripts/kaggle_run.py push-dataset ssr-code [--new] -m "commit <hash>"
 
-## 5. Real training (Phase 4, ask first)
-```bash
-!torchrun --standalone --nproc_per_node=2 scripts/train.py --config configs/segformer_b2.yaml
+# data (CPU)
+python scripts/kaggle_run.py stage data_tiles
+python scripts/kaggle_run.py push-notebook ssr-data-tiles
+python scripts/kaggle_run.py status ssr-data-tiles
+
+# training (GPU T4 x2)
+python scripts/kaggle_run.py stage train --config configs/train/segformer_b2_pilot.yaml
+python scripts/kaggle_run.py push-notebook ssr-train-segformer-b2-pilot
+python scripts/kaggle_run.py status ssr-train-segformer-b2-pilot
+python scripts/kaggle_run.py output ssr-train-segformer-b2-pilot   # -> results/kaggle/<slug>/
 ```
-If the session ends before training finishes, the log prints `Resume with --resume <RUN_ID>`. Then:
-1. *Save Version* so `/kaggle/working/results` and `/kaggle/working/checkpoints` are kept.
-2. In a new session, add that notebook's output as an input. Copy both folders back into `/kaggle/working/`.
-3. Run the same command with `--resume <RUN_ID>`. An epoch that was cut off is redone from its start.
+
+## How both GPUs are used
+
+The training notebook runs `torchrun --standalone --nproc_per_node=2`, one process per T4:
+1. `scripts/check_gpus.py` first checks that 2 GPUs exist, each computes, and they communicate over NCCL. The run stops here if not.
+2. `scripts/train.py` uses DistributedDataParallel. Each GPU gets a different half of every epoch, and gradients are averaged after every step. Each epoch logs `samples_per_rank`, e.g. `[N, N]`, in `results/<name>/<run>/events.jsonl`, and training aborts if a GPU processed nothing.
+
+## Resuming after the 11-hour limit
+
+If a run stops at `max_wall_hours`, its log says `Resume with --resume <RUN_ID>`. To continue:
+1. Add the previous notebook version's output as an input.
+2. Stage with `--resume <RUN_ID>` and push.
+
+An epoch that was cut off is redone from its start.
+
+## Secrets
+
+Training needs no API key. If a notebook ever needs the Google key, it goes in Kaggle *Add-ons > Secrets*, never in code.
