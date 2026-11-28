@@ -1,0 +1,9 @@
+# Kaggle CPU notebook: builds the Dhaka Division training tiles.
+slug: ssr-data-tiles
+accelerator: none            # CPU only: uses no GPU quota
+internet: true               # Planetary Computer, Open Buildings, canopy tiles
+datasets: [ssr-code, ssr-osm-bangladesh-261127]
+kernels: []
+default_config: configs/data/tiles_dhaka_division.yaml
+# Outputs (flat): tiles.tar, train.txt, val.txt, test.txt, norm_stats.json,
+# tiles.gpkg, meta.tar, prepare_summary.json, build_errors.json (if any)

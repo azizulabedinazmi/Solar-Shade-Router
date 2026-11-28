@@ -131,7 +131,8 @@ def stage_notebook(name: str, config: str | None, resume: str | None) -> Path:
     run_spec = {"config": config, "resume": resume, "notebook": name}
     code = (
         (ROOT / "kaggle" / "bootstrap.py").read_text()
-        + f"\nSPEC = {json.dumps(run_spec)}\n\n"
+        # repr(), not json.dumps(): the line is Python, so None must not become null
+        + f"\nSPEC = {run_spec!r}\n\n"
         + (nb / "notebook.py").read_text()
     )
     (d / f"{slug}.py").write_text(code)

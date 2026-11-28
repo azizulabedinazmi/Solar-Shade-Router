@@ -1,0 +1,27 @@
+# Pipeline test only (synthetic tiles, tiny random SegFormer). No reported result uses this.
+name: smoke_train
+seed: 0
+expected_gpus: 2
+results_dir: results
+checkpoint_dir: checkpoints
+model:
+  channels: 11
+  classes: 4
+  pretrained: null
+  config_overrides:
+    hidden_sizes: [16, 32, 64, 128]
+    depths: [1, 1, 1, 1]
+    decoder_hidden_size: 64
+data:
+  synthetic:
+    size: 64
+    n_train: 32
+    n_val: 8
+train:
+  epochs: 2
+  batch_size_per_gpu: 4
+  lr: 0.001
+  weight_decay: 0.01
+  num_workers: 0
+  amp: true
+  max_wall_hours: 10
