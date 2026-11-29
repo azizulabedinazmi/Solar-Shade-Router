@@ -87,3 +87,13 @@ Decided from label statistics only, before any model was trained. Config `config
 - Kaggle CPU, code commit b27ed21 (confirmed in log), about 2 min, no errors. Inputs: `ssr-data-tiles` v3 output.
 - Result: train 299 / val 64 / test 67; dense tiles 30 / 10 / 33. Outputs in `data/kaggle_output/ssr-data-splits/`, small copies in `results/kaggle/ssr-data-splits/`.
 - Same tile lists and identical norm stats as the local debug run. Files first differed only in line endings (Windows CRLF vs Linux LF); all data scripts now write LF, after which every output file is **byte-identical** between laptop and Kaggle.
+
+## 2026-11-29: Kaggle GPU pilot `ssr-train-segformer-b2-pilot` COMPLETE (pipeline check, not a paper result)
+- Versions 1 and 2 (pushed by CLI) sat in Kaggle's queue (about 25 and 14 min) and were cancelled; the CLI has no cancel command, so the author cancelled in the web UI. The author then started the run manually on Kaggle (13:47 local); it ran at once.
+- Code f6692dd (from the log; `meta.json` said "unknown" because the Kaggle snapshot has no git: fixed, `runlog.git_commit` now falls back to `CODE_VERSION.txt`). Kaggle: Python 3.13.16, torch 2.11.0+cu130, 2x Tesla T4.
+- **Both GPUs used:** `check_gpus.py` passed (fp16 13.6 and 14.1 TFLOPS, NCCL OK); every epoch `samples_per_rank` = [144, 144] (299 train tiles drawn with 3x dense weighting, 150 per rank, 18 batches of 8 per GPU).
+- Speed and memory: about 7 s per epoch (3 epochs + validation in about 25 s after setup; whole notebook about 2 min). Peak memory 2.3 GiB of 15 GiB per GPU.
+- Poly LR schedule works: logged lr 4e-5, 2e-5, 0 at the ends of epochs 0, 1, 2 (total 54 steps).
+- Loss 0.93 -> 0.78 -> 0.71; val mIoU 0.289 -> 0.356 -> 0.370 (per class tree/building/impervious/water+lowveg after epoch 2: 0.372 / 0.202 / 0.287 / 0.618). Still rising: 3 epochs is far from converged. Pilot numbers only.
+- Expected warnings: `nvidia/mit-b2` is an ImageNet classification checkpoint, so its classifier is unused and the decode head is newly initialised (as in the SegFormer paper). DDP "grad strides do not match bucket view" warning from the 1x1 classifier conv: performance only.
+- Consequence for the plan: compute is not the constraint (a 200-epoch run would take about 25 min of GPU). The weekly 30 GPU-hour quota allows seeds, baselines and longer training comfortably.
