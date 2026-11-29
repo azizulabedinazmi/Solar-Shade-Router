@@ -126,3 +126,6 @@ Decided from label statistics only, before any model was trained. Config `config
 - Every U-Net seed is above every SegFormer seed (gap of the means 0.025, about 5x the larger std). All 9 runs: samples per GPU [144, 144] every epoch; within 1% of best by epoch 87 to 127.
 - Fixes made while analysing: (1) `plot_curves.py` zipped runs with 6 colours and silently dropped runs 7+; now colour = model, line style = seed, all runs drawn. (2) The Markdown table was written in Windows' cp1252 (± as byte 0xB1); now written as UTF-8.
 - Open decision for the author: PLAN.md names SegFormer-B2 as "ours" in H1, but on validation U-Net is clearly better. Test split still untouched.
+
+## 2026-11-29: Main segmentation model = U-Net R34 (author's decision)
+- Chosen on validation only (3 seeds per model; see previous entry). The test split has not been read. PLAN.md H1 amended with a dated note; threshold unchanged; H1 will be evaluated for all three architectures. SegFormer-B2 and DeepLabV3+ R50 stay as compared architectures.
