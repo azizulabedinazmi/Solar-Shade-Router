@@ -111,7 +111,7 @@ def main() -> None:
         water = [g for g in water if g is not None]
         gpd.GeoDataFrame(geometry=water, crs=4326).to_file(out / "water.gpkg", driver="GPKG")
         osm_info = {"road_m": road_m, "water_areas": len(water), "water_broken": n_broken}
-        road_file.write_text(json.dumps(osm_info))
+        road_file.write_text(json.dumps(osm_info), newline="\n")
     print(
         f"OSM: {len(road_m)} tiles with streets, {osm_info['water_areas']} water areas "
         f"({osm_info['water_broken']} broken geometries skipped)",
@@ -181,7 +181,7 @@ def main() -> None:
         "water_broken_skipped": osm_info["water_broken"],
         "test_forced_zone_and_buffer_selected": have_forced,
     }
-    (out / "prepare_summary.json").write_text(json.dumps(summary, indent=2))
+    (out / "prepare_summary.json").write_text(json.dumps(summary, indent=2), newline="\n")
     print(json.dumps(summary, indent=2))
 
 

@@ -103,7 +103,7 @@ def build_one(tile: dict, cfg: dict) -> dict:
         "class_share": {c: float(labels[i][valid].sum() / v) for i, c in enumerate(CLASSES)},
         "seconds": round(time.time() - t0, 1),
     }
-    (out / "meta" / f"{tile['tile_id']}.json").write_text(json.dumps(meta, indent=1))
+    (out / "meta" / f"{tile['tile_id']}.json").write_text(json.dumps(meta, indent=1), newline="\n")
     return meta
 
 
@@ -180,16 +180,20 @@ def main() -> None:
                     flush=True,
                 )
     if errors:
-        (out / "build_errors.json").write_text(json.dumps(errors, indent=1))
+        (out / "build_errors.json").write_text(json.dumps(errors, indent=1), newline="\n")
 
     done = {p.stem: json.loads(p.read_text()) for p in (out / "meta").glob("*.json")}
     (out / "splits").mkdir(exist_ok=True)
     for sp in ("train", "val", "test"):
         ids = sorted(t for t, m in done.items() if m["split"] == sp)
-        (out / "splits" / f"{sp}.txt").write_text("\n".join(f"{t}.npz" for t in ids) + "\n")
+        (out / "splits" / f"{sp}.txt").write_text(
+            "\n".join(f"{t}.npz" for t in ids) + "\n", newline="\n"
+        )
     train_ids = sorted(t for t, m in done.items() if m["split"] == "train")
     if train_ids and not args.limit:
-        (out / "norm_stats.json").write_text(json.dumps(norm_stats(out, train_ids), indent=1))
+        (out / "norm_stats.json").write_text(
+            json.dumps(norm_stats(out, train_ids), indent=1), newline="\n"
+        )
     print(f"done: {len(done)} tiles built, {len(errors)} errors", flush=True)
 
 

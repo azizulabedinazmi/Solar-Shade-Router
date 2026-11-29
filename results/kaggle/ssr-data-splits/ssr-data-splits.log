@@ -1,0 +1,34 @@
+[{"stream_name":"stdout","time":0.862068186,"data":"inputs: ['/kaggle/input/notebooks', '/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":4.172155899,"data":"code snapshot: b27ed21435dce53594a94509decbc3425a5197e2\n"}
+,{"stream_name":"stdout","time":4.17220117,"data":"+ /usr/bin/python3 -m pip install -q -e /tmp/ssr geopandas\n"}
+,{"stream_name":"stdout","time":14.891357307,"data":"tile source: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-tiles ['__output__.json', '__results__.html', '__script__.ipynb', '__script__.py', 'custom.css', 'meta.tar', 'norm_stats.json', 'prepare_summary.json', 'run_config.yaml', 'test.txt', 'tiles.gpkg', 'tiles.tar', 'train.txt', 'val.txt']\n"}
+,{"stream_name":"stdout","time":14.891399524,"data":"+ /usr/bin/python3 scripts/resplit.py --tiles-dir /kaggle/input/notebooks/azizulabedinazmi/ssr-data-tiles --out /kaggle/working --config configs/data/resplit.yaml\n"}
+,{"stream_name":"stdout","time":27.81211796,"data":"{\n"}
+,{"stream_name":"stdout","time":27.81217269,"data":"  \"train\": {\n"}
+,{"stream_name":"stdout","time":27.812179644,"data":"    \"n\": 299,\n"}
+,{"stream_name":"stdout","time":27.812185103,"data":"    \"dense_tiles\": 30,\n"}
+,{"stream_name":"stdout","time":27.812190539,"data":"    \"tiles_ge_30pct_building\": 2,\n"}
+,{"stream_name":"stdout","time":27.812195388,"data":"    \"building_share_median\": 0.02496582269668579\n"}
+,{"stream_name":"stdout","time":27.812200725,"data":"  },\n"}
+,{"stream_name":"stdout","time":27.812205383,"data":"  \"val\": {\n"}
+,{"stream_name":"stdout","time":27.812210343,"data":"    \"n\": 64,\n"}
+,{"stream_name":"stdout","time":27.812215393,"data":"    \"dense_tiles\": 10,\n"}
+,{"stream_name":"stdout","time":27.812220531,"data":"    \"tiles_ge_30pct_building\": 1,\n"}
+,{"stream_name":"stdout","time":27.81222593,"data":"    \"building_share_median\": 0.02947875950485468\n"}
+,{"stream_name":"stdout","time":27.812231142999998,"data":"  },\n"}
+,{"stream_name":"stdout","time":27.812236245,"data":"  \"test\": {\n"}
+,{"stream_name":"stdout","time":27.812241603,"data":"    \"n\": 67,\n"}
+,{"stream_name":"stdout","time":27.812246701,"data":"    \"dense_tiles\": 33,\n"}
+,{"stream_name":"stdout","time":27.812251736,"data":"    \"tiles_ge_30pct_building\": 13,\n"}
+,{"stream_name":"stdout","time":27.812257186,"data":"    \"building_share_median\": 0.14977234601974487\n"}
+,{"stream_name":"stdout","time":27.812262608,"data":"  },\n"}
+,{"stream_name":"stdout","time":27.812267633,"data":"  \"moved_from_previous_split\": 104\n"}
+,{"stream_name":"stdout","time":27.812272797,"data":"}\n"}
+,{"stream_name":"stdout","time":27.98904017,"data":"['strat_norm_stats.json', 'strat_split_summary.json', 'strat_test.txt', 'strat_tile_stats.csv', 'strat_train.txt', 'strat_val.txt']\n"}
+,{"stream_name":"stderr","time":30.763225058,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":30.763262545,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":31.062221974,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":31.062263897,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":32.135609815,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":33.345121863,"data":"[NbConvertApp] Writing 286608 bytes to __results__.html\n"}
+]
