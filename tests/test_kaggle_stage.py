@@ -112,3 +112,20 @@ def test_all_train_configs_load_and_name_unique():
         assert {"name", "seed", "model", "train"} <= set(c), f.name
         names.append(c["name"])
     assert len(names) == len(set(names))
+
+
+def test_seeds_expand_to_one_run_per_config_and_seed(kr):
+    cfgs = ["configs/train/segformer_b2.yaml", "configs/train/unet_r34.yaml"]
+    d = kr.stage_notebook("train", cfgs, None, "seeds", [1, 2])
+    text = next(d.glob("*.py")).read_text()
+    (line,) = [ln for ln in text.splitlines() if ln.startswith("SPEC = ")]
+    ns: dict = {}
+    exec(line, {}, ns)
+    runs = ns["SPEC"]["runs"]
+    assert [(r["config"].split("/")[-1], r["seed"]) for r in runs] == [
+        ("segformer_b2.yaml", 1),
+        ("segformer_b2.yaml", 2),
+        ("unet_r34.yaml", 1),
+        ("unet_r34.yaml", 2),
+    ]
+    assert 'cfg["seed"] = r["seed"]' in text

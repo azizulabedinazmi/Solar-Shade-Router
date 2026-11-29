@@ -123,6 +123,7 @@ def stage_notebook(
     config: str | list[str] | None,
     resume: str | None,
     run_name: str | None = None,
+    seeds: list[int] | None = None,
 ) -> Path:
     """config: one config path or a list (the train notebook runs them in order in one
     session). run_name: slug suffix, required when several configs are given."""
@@ -142,7 +143,15 @@ def stage_notebook(
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
     config = configs[0]
-    run_spec = {"config": config, "configs": configs, "resume": resume, "notebook": name}
+    # seeds: run every config once per seed (None = the seed written in each config)
+    runs = [{"config": c, "seed": sd} for c in configs for sd in (seeds or [None])]
+    run_spec = {
+        "config": config,
+        "configs": configs,
+        "runs": runs,
+        "resume": resume,
+        "notebook": name,
+    }
     code = (
         (ROOT / "kaggle" / "bootstrap.py").read_text()
         # repr(), not json.dumps(): the line is Python, so None must not become null
@@ -187,6 +196,7 @@ def main() -> None:
     )
     s.add_argument("--config", action="append", help="repeat to run several configs")
     s.add_argument("--name", help="slug suffix when several configs are staged")
+    s.add_argument("--seeds", type=int, nargs="+", help="run each config once per seed")
     s.add_argument("--resume")
     p = sub.add_parser("push-dataset")
     p.add_argument("name")
@@ -201,7 +211,7 @@ def main() -> None:
     elif a.cmd == "stage-osm":
         stage_osm()
     elif a.cmd == "stage":
-        stage_notebook(a.notebook, a.config, a.resume, a.name)
+        stage_notebook(a.notebook, a.config, a.resume, a.name, a.seeds)
     elif a.cmd == "push-dataset":
         d = str(UP / "datasets" / a.name)
         if a.new:
