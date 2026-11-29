@@ -1,0 +1,9 @@
+# Kaggle CPU notebook: data for the routing experiments (4 zones + hot-day weather).
+slug: ssr-zones-data
+accelerator: none
+internet: true               # Planetary Computer, Open Buildings, canopy, Open-Meteo
+datasets: [ssr-code, ssr-osm-bangladesh-261127]
+kernels: []
+default_config: configs/routing/zones_data.yaml
+# Outputs: zones/<zone>/{heights_2m.tif, s2_10m.tif, osm_clip.osm, summary.json,
+# quicklook.png}, weather/{hourly.csv, hot_days.json}

@@ -158,3 +158,34 @@ def test_shared_class_mapping_tables():
     assert io_[0] == EXCLUDED and io_[10] == EXCLUDED and io_[9] == EXCLUDED
     s = iou_scores(confusion(np.array([0, 1, 2, 2]), np.array([0, 1, 2, 1]), 3))
     assert s["per_class_iou"] == pytest.approx([1.0, 0.5, 0.5])
+
+
+def test_edge_sampler_matches_definition_and_ignores_roofs():
+    import networkx as nx
+
+    from solar_shade_router.network import EdgeSampler
+
+    g = Grid("EPSG:32646", left=0.0, top=100.0, res=2.0, width=50, height=50)
+    shade = np.zeros((50, 50), np.float32)
+    shade[:, 25:] = 1.0  # east half shaded
+    G = nx.MultiDiGraph()
+    for n, x in [(1, 10.0), (2, 40.0), (3, 70.0), (4, 95.0), (5, 30.0)]:
+        G.add_node(n, x=x, y=50.0)
+    G.add_edge(1, 2)  # sunny half
+    G.add_edge(3, 4)  # shaded half
+    G.add_edge(5, 3)  # crosses: 30 m to 70 m -> half sunny
+    es = EdgeSampler(G, g, buffer_m=0.0)
+    s = dict(zip(es.keys, es.sunlit(shade), strict=True))
+    assert s[(1, 2, 0)] == pytest.approx(1.0)
+    assert s[(3, 4, 0)] == pytest.approx(0.0)
+    assert 0.35 < s[(5, 3, 0)] < 0.65
+    # a roof (not open ground) next to the street is ignored
+    roof = np.ones((50, 50), bool)
+    roof[23:26, :] = False  # row 25 (y = 50 m) street with 2 rows of roof around
+    open_ground = ~roof
+    open_ground[24, :] = True
+    es2 = EdgeSampler(G, g, open_ground=open_ground, buffer_m=2.0)
+    s2 = dict(zip(es2.keys, es2.sunlit(shade), strict=True))
+    assert s2[(1, 2, 0)] == pytest.approx(1.0)
+    es2.attach(G, shade, "sun_x")
+    assert G.edges[1, 2, 0]["sun_x"] == pytest.approx(1.0)

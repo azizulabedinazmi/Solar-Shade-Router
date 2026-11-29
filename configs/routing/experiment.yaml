@@ -1,0 +1,23 @@
+# Routing experiments H3 to H6, exactly as PLAN.md section 6.1 (fixed 2026-11-29).
+zones_file: configs/data/zones.yaml
+hours: ["09:00", "12:00", "15:00", "17:30"]
+h4_hours: ["09:00", "15:00"]
+pareto_hour: "15:00"
+aversion_sweep: [1.0, 1.5, 2.0, 3.0, 5.0]
+segmentation_update: true     # main pipeline (PLAN 3.4); "no_seg_update" is an ablation
+expected_seg_models: 3        # U-Net R34 seeds 0, 1, 2 (mean softmax)
+shadow:
+  z0_m: 1.5
+  max_distance_m: 200
+  tree_transmissivity: 0.03   # SOLWEIG default per UMEP docs (Konarska et al. 2013)
+  building_presence_min: 0.5
+  tree_min_height_m: 3.0
+  street_width_m: 3.0
+  sample_spacing_m: 5
+  sample_buffer_m: 3
+od:
+  seed: 2026
+  n_pairs: 50
+  min_dist_m: 800
+  max_dist_m: 2500
+  inner_margin_m: 300

@@ -69,3 +69,52 @@ def test_sample_ignores_roof_pixels_when_open_ground_given():
     line = np.array([[2, 2], [2, 2]])  # a point next to the roof
     assert sample_sunlit_fraction(line, shade, 1, buffer_px=1) == pytest.approx(2 / 3)
     assert sample_sunlit_fraction(line, shade, 1, 1, open_ground) == pytest.approx(1.0)
+
+
+def test_hottest_days_and_half_hour_multiplier():
+    import pandas as pd
+
+    from solar_shade_router.weather import hottest_days, multiplier_at
+
+    times = pd.date_range("2024-04-01", periods=72, freq="h")
+    t = np.full(72, 30.0)
+    t[24 + 15] = 40.0  # day 2 is hottest
+    t[48 + 14] = 37.0  # day 3 second
+    df = pd.DataFrame(
+        {"time": times, "temperature_2m": t, "relative_humidity_2m": 60.0, "cloud_cover": 0.0}
+    )
+    assert [str(d) for d in hottest_days(df, 2)] == ["2024-04-02", "2024-04-03"]
+    # 17:30 averages 17:00 and 18:00
+    df.loc[df.time == pd.Timestamp("2024-04-01 18:00"), "cloud_cover"] = 100.0
+    w = multiplier_at(df, "2024-04-01", "17:30")
+    w_expected = float(weather_multiplier(30.0, 60.0, 50.0))
+    assert w == pytest.approx(w_expected)
+
+
+def test_holm_and_pair_level_reduction():
+    import importlib.util
+    from pathlib import Path
+
+    import pandas as pd
+
+    p = Path(__file__).resolve().parents[1] / "scripts" / "analyze_routing.py"
+    spec = importlib.util.spec_from_file_location("ar", p)
+    ar = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ar)
+    assert ar.holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    df = pd.DataFrame(
+        {
+            "zone": "z",
+            "pair": 0,
+            "hour": "12:00",
+            "variant": "full",
+            "aversion": 2.0,
+            "short_len": [100.0, 100.0],
+            "short_sun": [50.0, 0.0],
+            "route_len": [110.0, 100.0],
+            "route_sun": [40.0, 0.0],
+        }
+    )
+    r = ar.pair_level(df).iloc[0]
+    assert r.reduction == pytest.approx(10.0)  # mean of 20% and 0% (no sun -> 0)
+    assert r.detour == pytest.approx(5.0)
