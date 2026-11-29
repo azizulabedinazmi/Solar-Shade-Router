@@ -1,0 +1,9 @@
+# Kaggle CPU notebook: H1 evaluation of all trained checkpoints and the reference
+# maps (ESA WorldCover 2021, Impact Observatory 2023) on one split.
+slug: ssr-eval-h1
+accelerator: none
+internet: true               # pip install; reference maps from Planetary Computer
+datasets: [ssr-code]
+kernels: [ssr-data-tiles, ssr-data-splits, ssr-train-convergence, ssr-train-seeds-1-2]
+default_config: configs/eval/h1_test.yaml
+# Outputs: h1_<split>.json, h1_<split>.md, refs_<split>.npz (reference maps per tile)

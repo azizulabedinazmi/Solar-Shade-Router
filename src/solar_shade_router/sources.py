@@ -259,3 +259,38 @@ def ndvi(reflectance: np.ndarray) -> np.ndarray:
     red, nir = reflectance[S2_BANDS.index("B04")], reflectance[S2_BANDS.index("B08")]
     with np.errstate(all="ignore"):
         return (nir - red) / (nir + red)
+
+
+# ---------------------------------------------------------------- reference land-cover maps
+# Collections and asset keys on Planetary Computer, read from their STAC metadata
+# (2026-11-29). Both store class codes as uint8 with 0 = no data.
+REFERENCE_MAPS = {
+    "worldcover_2021": {"collection": "esa-worldcover", "asset": "map", "datetime": "2021"},
+    "io_lulc_2023": {"collection": "io-lulc-annual-v02", "asset": "data", "datetime": "2023"},
+}
+
+
+def read_reference_map(grid: Grid, name: str) -> np.ndarray:
+    """Class codes of a reference map on `grid` (nearest neighbour), 0 where no data."""
+    import planetary_computer
+    import pystac_client
+
+    spec = REFERENCE_MAPS[name]
+    cat = pystac_client.Client.open(PC_STAC, modifier=planetary_computer.sign_inplace)
+    items = list(
+        cat.search(
+            collections=[spec["collection"]],
+            intersects=_grid_lonlat_box(grid).__geo_interface__,
+            datetime=spec["datetime"],
+        ).items()
+    )
+    if not items:
+        raise RuntimeError(f"no {name} items over this grid")
+    out = np.zeros((grid.height, grid.width), np.uint8)
+    with rasterio.Env(**GDAL_ENV):
+        for it in sorted(items, key=lambda i: i.id):
+            with rasterio.open(it.assets[spec["asset"]].href) as ds:
+                v = warp_band(ds, 1, grid, Resampling.nearest, 0)
+            v = np.nan_to_num(v, nan=0).astype(np.uint8)
+            out = np.where(out == 0, v, out)
+    return out

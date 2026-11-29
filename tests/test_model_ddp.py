@@ -173,3 +173,16 @@ def test_unknown_arch_is_rejected():
 
     with pytest.raises(ValueError):
         build_model({"arch": "nope", "channels": 11, "classes": 4})
+
+
+def test_segformer_without_weights_matches_b2_architecture():
+    """Evaluation builds the trained architecture without downloading weights."""
+    from solar_shade_router.models import build_model
+
+    cfg = {"arch": "segformer", "channels": 11, "classes": 4, "pretrained": "nvidia/mit-b2"}
+    try:
+        m = build_model(cfg, load_weights=False)
+    except OSError:
+        pytest.skip("no network for the config file")
+    assert m.config.hidden_sizes == [64, 128, 320, 512]  # B2 sizes, not the B0 default
+    assert m.config.num_channels == 11

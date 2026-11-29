@@ -56,12 +56,18 @@ def build_segformer(
     num_labels: int,
     pretrained: str | None = "nvidia/mit-b2",
     config_overrides: dict | None = None,
+    load_weights: bool = True,
 ) -> SegformerForSemanticSegmentation:
-    """pretrained=None builds a randomly initialised model (used in offline tests)."""
-    if pretrained:
+    """pretrained=None builds a randomly initialised default-size model (offline tests).
+    load_weights=False builds the `pretrained` architecture without its weights (used
+    when a trained checkpoint supplies them; only the small config file is fetched)."""
+    if pretrained and load_weights:
         model = SegformerForSemanticSegmentation.from_pretrained(
             pretrained, num_labels=num_labels, ignore_mismatched_sizes=True
         )
+    elif pretrained:
+        cfg = SegformerConfig.from_pretrained(pretrained, num_labels=num_labels)
+        model = SegformerForSemanticSegmentation(cfg)
     else:
         cfg = SegformerConfig(num_labels=num_labels, **(config_overrides or {}))
         model = SegformerForSemanticSegmentation(cfg)
@@ -87,7 +93,7 @@ class _SMPWrapper(nn.Module):
 SMP_ARCHS = {"unet": "Unet", "deeplabv3plus": "DeepLabV3Plus"}
 
 
-def build_model(model_cfg: dict) -> nn.Module:
+def build_model(model_cfg: dict, load_weights: bool = True) -> nn.Module:
     """Build any model from a config `model:` block.
 
     arch: segformer (default) | unet | deeplabv3plus
@@ -96,19 +102,20 @@ def build_model(model_cfg: dict) -> nn.Module:
     Every model gets the same 11-channel input layer initialisation
     (widen_input_channels), so the comparison is not confounded by smp's own
     channel patching (which cycles the RGB weights).
+    load_weights=False: same architecture, no pretrained download (checkpoint loading).
     """
     arch = model_cfg.get("arch", "segformer")
     ch, k = model_cfg["channels"], model_cfg["classes"]
     if arch == "segformer":
         return build_segformer(
-            ch, k, model_cfg.get("pretrained"), model_cfg.get("config_overrides")
+            ch, k, model_cfg.get("pretrained"), model_cfg.get("config_overrides"), load_weights
         )
     if arch in SMP_ARCHS:
         import segmentation_models_pytorch as smp
 
         net = getattr(smp, SMP_ARCHS[arch])(
             encoder_name=model_cfg["encoder"],
-            encoder_weights=model_cfg.get("pretrained"),
+            encoder_weights=model_cfg.get("pretrained") if load_weights else None,
             in_channels=3,
             classes=k,
         )
