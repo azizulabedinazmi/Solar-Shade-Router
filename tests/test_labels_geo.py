@@ -139,3 +139,22 @@ def test_distributed_weighted_sampler_shards_and_weights():
     with pytest.raises(ValueError):
         DistributedWeightedSampler([0.0, 0.0])
     assert torch.is_tensor(r0.weights)
+
+
+def test_shared_class_mapping_tables():
+    from solar_shade_router.evaluation import (
+        EXCLUDED,
+        OURS_TO_SHARED,
+        REF_TO_SHARED,
+        confusion,
+        iou_scores,
+    )
+
+    assert OURS_TO_SHARED.tolist() == [0, 1, 1, 2]  # building + impervious merge
+    wc, io_ = REF_TO_SHARED["worldcover_2021"], REF_TO_SHARED["io_lulc_2023"]
+    assert (wc[10], wc[95], wc[50], wc[60], wc[40], wc[80]) == (0, 0, 1, 1, 2, 2)
+    assert wc[0] == EXCLUDED and wc[70] == EXCLUDED
+    assert (io_[2], io_[7], io_[8], io_[5], io_[1], io_[11]) == (0, 1, 1, 2, 2, 2)
+    assert io_[0] == EXCLUDED and io_[10] == EXCLUDED and io_[9] == EXCLUDED
+    s = iou_scores(confusion(np.array([0, 1, 2, 2]), np.array([0, 1, 2, 1]), 3))
+    assert s["per_class_iou"] == pytest.approx([1.0, 0.5, 0.5])

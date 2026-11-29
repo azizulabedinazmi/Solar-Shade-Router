@@ -1,6 +1,6 @@
 # PLAN: ThermoWalk / solar-shade-router (Framing A)
 
-Status: **approved at Checkpoint 2 on 2026-11-29**, with thresholds, zones, 6-week timeline and the Google comparison as written. Hypotheses and thresholds are now frozen. One dated amendment (main segmentation model, 2026-11-29, before any test evaluation) is marked under H1. Numbers marked (est.) are estimates, not results.
+Status: **approved at Checkpoint 2 on 2026-11-29**, with thresholds, zones, 6-week timeline and the Google comparison as written. Hypotheses and thresholds are now frozen. Two dated amendments (main segmentation model; reference maps and 3-class comparison; both 2026-11-29, before any test evaluation) are marked under H1. Numbers marked (est.) are estimates, not results.
 
 ## 1. Problem statement
 
@@ -12,9 +12,22 @@ Heat-aware routing tools exist (CoolWalks, CoolPath, HeiGIT, Da et al.), but eac
 
 Thresholds are proposals. The author fixes them at Checkpoint 2, before any results exist, and they are not changed afterwards.
 
-- **H1 (segmentation).** ~~SegFormer~~ **The segmentation model selected on validation (U-Net R34, see amendment)** trained on Sentinel-2 with automatic labels achieves higher mIoU on spatially held-out blocks than Dynamic World and ESA WorldCover remapped to our classes. Falsified if its 3-seed mean mIoU is not higher than both. Threshold unchanged.
+- **H1 (segmentation).** ~~SegFormer~~ **The segmentation model selected on validation (U-Net R34, see amendment)** trained on Sentinel-2 with automatic labels achieves higher mIoU on spatially held-out blocks than ~~Dynamic World~~ **Impact Observatory 2023** and ESA WorldCover **2021**, remapped to **3 shared classes** (amendment 2). Falsified if its 3-seed mean mIoU is not higher than both. Threshold unchanged.
 
   > **Amendment, 2026-11-29 (author's decision, before any test-split evaluation).** The main model was planned as SegFormer-B2. With identical data, split, loss, sampler, augmentation and epochs, 3 seeds each, validation mIoU was U-Net R34 0.529 ± 0.005, SegFormer-B2 0.504 ± 0.002, DeepLabV3+ R50 0.469 ± 0.001; every U-Net seed exceeded every SegFormer seed (`figures/seeds_val_summary.md`). The main model is therefore U-Net R34, selected on validation only. The test split was not read before this decision. SegFormer-B2 and DeepLabV3+ R50 remain in the paper as compared architectures, and H1 is evaluated for all three. A likely reason, to be discussed (not claimed): SegFormer predicts at 1/4 of the input resolution, which loses detail at 10 m.
+
+  > **Amendment 2, 2026-11-29 (author's decision, before any test-split evaluation): reference maps and comparison classes.**
+  > 1. *Dynamic World is replaced by Impact Observatory 10 m Annual LULC v2, year 2023* (Planetary Computer collection `io-lulc-annual-v02`, CC BY 4.0). Dynamic World is only available through Google Earth Engine; the replacement is also a Sentinel-2-based 10 m product and its 2023 map matches our label year. ESA WorldCover stays, using v200 for 2021 (its latest; collection `esa-worldcover`, CC BY 4.0).
+  > 2. *Comparison on 3 shared classes.* Neither reference separates buildings from other built-up surfaces, so H1 is measured on: **T** tree; **B** built-up or bare (our building + impervious/bare); **W** water or low vegetation. Reference class codes were read from the collections' STAC metadata on 2026-11-29:
+  >
+  > | | T | B | W | excluded |
+  > |---|---|---|---|---|
+  > | Ours (4 classes) | tree | building, impervious/bare | water/low vegetation | invalid |
+  > | WorldCover | 10 tree cover, 95 mangroves | 50 built-up, 60 bare/sparse vegetation | 20 shrubland, 30 grassland, 40 cropland, 80 water, 90 herbaceous wetland, 100 moss/lichen | 0 no data, 70 snow/ice |
+  > | Impact Observatory | 2 trees | 7 built area, 8 bare ground | 1 water, 4 flooded vegetation, 5 crops, 11 rangeland | 0 no data, 9 snow/ice, 10 clouds |
+  >
+  > Ground truth is the argmax of our merged soft labels. Pixels are scored only where our label is valid **and** both references have a valid class, so every method is scored on exactly the same pixels. H1's threshold is unchanged: the main model's 3-seed mean 3-class mIoU must exceed both references. The models' own 4-class test scores are reported as well.
+  > 3. *Known limitation, to be stated in the paper:* the ground truth is our automatic labels, so our models are scored against the label definitions they were trained on, while the references follow their own definitions (for example, dry-season fallow fields may be "bare" in our labels and "crops" in Impact Observatory). H1 therefore measures agreement with our open-layer labels, not accuracy against field truth.
 - **H2 (temporal update).** Trained only on 2016-2021 imagery and labels, the model predicts 2023 building cover (from Open Buildings 2023) better than simply reusing the 2021 building layer. Falsified if building IoU on 2023 is not higher than the "copy 2021" baseline. This is the CV model's real job: keeping the map current.
 - **H3 (routing gain).** At sun-aversion setting a = 2, shade-aware routes reduce median sunlit walking distance by at least 10% versus the shortest path, with median detour at most 10%, at 12:00 and 15:00 on hot-season days.
 - **H4 (time of day).** For at least 20% of origin-destination (OD) pairs, the shade-optimal route at 09:00 differs from the one at 15:00 (edge-set Jaccard similarity below 0.7).
@@ -99,7 +112,7 @@ Known label noise: Meta CHM imagery is from 2016 and Google flags inconsistent b
 
 | Type | Baselines |
 |---|---|
-| Segmentation | Dynamic World remapped, ESA WorldCover remapped; compared architectures SegFormer-B2 and DeepLabV3+ (ResNet-50); main model U-Net (ResNet-34), selected on validation |
+| Segmentation | ESA WorldCover 2021 and Impact Observatory 2023, both remapped to 3 shared classes (amendment 2; replaces Dynamic World); compared architectures SegFormer-B2 and DeepLabV3+ (ResNet-50); main model U-Net (ResNet-34), selected on validation |
 | Temporal | "Copy last year's layer" |
 | Routing | Shortest path; Google default route; shadiest Google alternative; buildings-only shadows; static canopy only (no sun geometry); ours |
 

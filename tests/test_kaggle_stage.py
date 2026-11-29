@@ -129,3 +129,18 @@ def test_seeds_expand_to_one_run_per_config_and_seed(kr):
         ("unet_r34.yaml", 2),
     ]
     assert 'cfg["seed"] = r["seed"]' in text
+
+
+def test_eval_notebook_reads_all_training_outputs(kr):
+    d = kr.stage_notebook("eval_h1", None, None)
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["enable_gpu"] is False
+    assert meta["kernel_sources"] == [
+        f"{kr.USER}/ssr-data-tiles",
+        f"{kr.USER}/ssr-data-splits",
+        f"{kr.USER}/ssr-train-convergence",
+        f"{kr.USER}/ssr-train-seeds-1-2",
+    ]
+    text = (d / meta["code_file"]).read_text()
+    py_compile.compile(str(d / meta["code_file"]), doraise=True)
+    assert "configs/eval/h1_test.yaml" in text and "len(runs) != 9" in text
