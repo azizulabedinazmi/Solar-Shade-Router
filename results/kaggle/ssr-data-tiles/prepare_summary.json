@@ -1,0 +1,26 @@
+{
+  "grid": {
+    "left": 115200.0,
+    "top": 2749440.0,
+    "tile_m": 2560,
+    "crs": "EPSG:32646"
+  },
+  "n_tiles_in_division": 3194,
+  "n_selected": 430,
+  "selected_by_split": {
+    "train": 299,
+    "test": 67,
+    "val": 64
+  },
+  "zone_tiles": {
+    "gazipur": 6,
+    "gulshan_banani": 9,
+    "old_dhaka": 9,
+    "uttara": 6
+  },
+  "road_km_selected_median": 33.33629786083497,
+  "road_km_all_median": 10.294265229055128,
+  "water_areas": 131634,
+  "water_broken_skipped": 0,
+  "test_forced_zone_and_buffer_selected": 67
+}
