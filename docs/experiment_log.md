@@ -82,3 +82,8 @@ Decided from label statistics only, before any model was trained. Config `config
 - Result (local debug run on the Kaggle tiles, identical to a full local simulation of the staged notebook): train 299 / val 64 / test 67; dense tiles 30 / 10 / 33; tiles >= 30% building 2 / 1 / 13. Before: dense 40 / 0 / 33. 104 non-test tiles changed split.
 - Oversampling: dense train tiles drawn 3x as often (`DistributedWeightedSampler`: same weighted draw on every GPU each epoch, split by rank; unit-tested). Norm stats recomputed on the new train set. Training reads `strat_*` files from `ssr-data-splits`.
 - Checked end to end locally on 8 real tiles with a tiny model (1 epoch): split, norm stats and weights load; training runs.
+
+## 2026-11-29: Kaggle `ssr-data-splits` v1 COMPLETE (reported run)
+- Kaggle CPU, code commit b27ed21 (confirmed in log), about 2 min, no errors. Inputs: `ssr-data-tiles` v3 output.
+- Result: train 299 / val 64 / test 67; dense tiles 30 / 10 / 33. Outputs in `data/kaggle_output/ssr-data-splits/`, small copies in `results/kaggle/ssr-data-splits/`.
+- Same tile lists and identical norm stats as the local debug run. Files first differed only in line endings (Windows CRLF vs Linux LF); all data scripts now write LF, after which every output file is **byte-identical** between laptop and Kaggle.

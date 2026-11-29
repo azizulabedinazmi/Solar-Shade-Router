@@ -131,7 +131,7 @@ def main() -> None:
 
     for s in ("train", "val", "test"):
         ids = sorted(t for t, v in split.items() if v == s)
-        (out / f"strat_{s}.txt").write_text("".join(f"{t}.npz\n" for t in ids))
+        (out / f"strat_{s}.txt").write_text("".join(f"{t}.npz\n" for t in ids), newline="\n")
 
     w = cfg["oversample"]
     with open(out / "strat_tile_stats.csv", "w", newline="") as f:
@@ -145,7 +145,9 @@ def main() -> None:
             )
 
     train_ids = {t for t, v in split.items() if v == "train"}
-    (out / "strat_norm_stats.json").write_text(json.dumps(norm_stats(src, train_ids), indent=1))
+    (out / "strat_norm_stats.json").write_text(
+        json.dumps(norm_stats(src, train_ids), indent=1), newline="\n"
+    )
 
     summary = {"config": cfg}
     for s in ("train", "val", "test"):
@@ -164,7 +166,7 @@ def main() -> None:
     summary["moved_from_previous_split"] = sum(
         old.get(t) != v for t, v in split.items() if v != "test"
     )
-    (out / "strat_split_summary.json").write_text(json.dumps(summary, indent=2))
+    (out / "strat_split_summary.json").write_text(json.dumps(summary, indent=2), newline="\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "config"}, indent=2))
 
 

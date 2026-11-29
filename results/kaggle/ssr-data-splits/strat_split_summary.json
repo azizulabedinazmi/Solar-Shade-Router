@@ -1,0 +1,29 @@
+{
+  "config": {
+    "seed": 0,
+    "train_share": 0.8235,
+    "dense_min": 0.15,
+    "oversample": {
+      "dense_weight": 3.0
+    }
+  },
+  "train": {
+    "n": 299,
+    "dense_tiles": 30,
+    "tiles_ge_30pct_building": 2,
+    "building_share_median": 0.02496582269668579
+  },
+  "val": {
+    "n": 64,
+    "dense_tiles": 10,
+    "tiles_ge_30pct_building": 1,
+    "building_share_median": 0.02947875950485468
+  },
+  "test": {
+    "n": 67,
+    "dense_tiles": 33,
+    "tiles_ge_30pct_building": 13,
+    "building_share_median": 0.14977234601974487
+  },
+  "moved_from_previous_split": 104
+}
