@@ -1,6 +1,6 @@
 # PLAN: ThermoWalk / solar-shade-router (Framing A)
 
-Status: **approved at Checkpoint 2 on 2026-11-29**, with thresholds, zones, 6-week timeline and the Google comparison as written. Hypotheses and thresholds are now frozen. Numbers marked (est.) are estimates, not results.
+Status: **approved at Checkpoint 2 on 2026-11-29**, with thresholds, zones, 6-week timeline and the Google comparison as written. Hypotheses and thresholds are now frozen. One dated amendment (main segmentation model, 2026-11-29, before any test evaluation) is marked under H1. Numbers marked (est.) are estimates, not results.
 
 ## 1. Problem statement
 
@@ -12,7 +12,9 @@ Heat-aware routing tools exist (CoolWalks, CoolPath, HeiGIT, Da et al.), but eac
 
 Thresholds are proposals. The author fixes them at Checkpoint 2, before any results exist, and they are not changed afterwards.
 
-- **H1 (segmentation).** SegFormer trained on Sentinel-2 with automatic labels achieves higher mIoU on spatially held-out blocks than Dynamic World and ESA WorldCover remapped to our classes. Falsified if its 3-seed mean mIoU is not higher than both.
+- **H1 (segmentation).** ~~SegFormer~~ **The segmentation model selected on validation (U-Net R34, see amendment)** trained on Sentinel-2 with automatic labels achieves higher mIoU on spatially held-out blocks than Dynamic World and ESA WorldCover remapped to our classes. Falsified if its 3-seed mean mIoU is not higher than both. Threshold unchanged.
+
+  > **Amendment, 2026-11-29 (author's decision, before any test-split evaluation).** The main model was planned as SegFormer-B2. With identical data, split, loss, sampler, augmentation and epochs, 3 seeds each, validation mIoU was U-Net R34 0.529 ± 0.005, SegFormer-B2 0.504 ± 0.002, DeepLabV3+ R50 0.469 ± 0.001; every U-Net seed exceeded every SegFormer seed (`figures/seeds_val_summary.md`). The main model is therefore U-Net R34, selected on validation only. The test split was not read before this decision. SegFormer-B2 and DeepLabV3+ R50 remain in the paper as compared architectures, and H1 is evaluated for all three. A likely reason, to be discussed (not claimed): SegFormer predicts at 1/4 of the input resolution, which loses detail at 10 m.
 - **H2 (temporal update).** Trained only on 2016-2021 imagery and labels, the model predicts 2023 building cover (from Open Buildings 2023) better than simply reusing the 2021 building layer. Falsified if building IoU on 2023 is not higher than the "copy 2021" baseline. This is the CV model's real job: keeping the map current.
 - **H3 (routing gain).** At sun-aversion setting a = 2, shade-aware routes reduce median sunlit walking distance by at least 10% versus the shortest path, with median detour at most 10%, at 12:00 and 15:00 on hot-season days.
 - **H4 (time of day).** For at least 20% of origin-destination (OD) pairs, the shade-optimal route at 09:00 differs from the one at 15:00 (edge-set Jaccard similarity below 0.7).
@@ -32,7 +34,7 @@ flowchart LR
     OM[Open-Meteo<br/>hourly weather]
   end
   OB & CHM & OSM & S2 --> L[Automatic labels<br/>4 classes, soft fractions]
-  S2 --> SEG[SegFormer-B2<br/>multispectral input]
+  S2 --> SEG[U-Net R34, selected on val<br/>multispectral input]
   L --> SEG
   SEG --> LC[Current land cover<br/>+ new buildings]
   OB & CHM & LC --> H[Height surface<br/>nDSM 2 m]
@@ -61,7 +63,7 @@ Per 10 m pixel, computed from 1 to 4 m sources, stored as **class fractions** (s
 Known label noise: Meta CHM imagery is from 2016 and Google flags inconsistent building positions in Dhaka. We report label agreement between sources as a noise estimate.
 
 ### 3.3 Segmentation model
-- SegFormer-B2 from Hugging Face `transformers`, ImageNet/ADE-pretrained. Input: 10 Sentinel-2 bands + NDVI. The first patch-embedding layer is widened from 3 to 11 channels, with the new channels initialised from the mean RGB weights.
+- Three architectures, ImageNet-pretrained, trained identically: U-Net with ResNet-34 encoder (**main model**, selected on validation; see the H1 amendment), SegFormer-B2 (Hugging Face `transformers`, as originally planned) and DeepLabV3+ with ResNet-50 encoder (segmentation-models-pytorch 0.6.0). Input: 10 Sentinel-2 bands + NDVI. In every model the first convolution is widened from 3 to 11 channels with the same rule (mean RGB filter x 3/11).
 - Loss: soft cross-entropy on fractions + Dice. Explanation: Dice stops the small tree class being drowned out by impervious pixels.
 - Hot-season cloud-free median composites (March to May) per year.
 - Training on Kaggle 2x T4 with `torchrun` DDP and fp16.
@@ -97,7 +99,7 @@ Known label noise: Meta CHM imagery is from 2016 and Google flags inconsistent b
 
 | Type | Baselines |
 |---|---|
-| Segmentation | Dynamic World remapped, ESA WorldCover remapped, U-Net (ResNet-34), DeepLabV3+ (ResNet-50), SegFormer-B2 (ours) |
+| Segmentation | Dynamic World remapped, ESA WorldCover remapped; compared architectures SegFormer-B2 and DeepLabV3+ (ResNet-50); main model U-Net (ResNet-34), selected on validation |
 | Temporal | "Copy last year's layer" |
 | Routing | Shortest path; Google default route; shadiest Google alternative; buildings-only shadows; static canopy only (no sun geometry); ours |
 
