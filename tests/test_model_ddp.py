@@ -146,3 +146,30 @@ def test_wall_limit_stop_then_resume_redoes_epoch(tmp_path):
     epochs = [json.loads(x)["epoch"] for x in (run_dir / "events.jsonl").read_text().splitlines()]
     assert epochs == [0, 0, 1]  # interrupted epoch 0 is redone, then epoch 1
     assert json.loads((run_dir / "metrics.json").read_text())["finished"] is True
+
+
+@pytest.mark.parametrize("arch,encoder", [("unet", "resnet18"), ("deeplabv3plus", "resnet18")])
+def test_baselines_build_widen_and_train_step(arch, encoder):
+    pytest.importorskip("segmentation_models_pytorch")
+    from solar_shade_router.models import build_model
+
+    m = build_model(
+        {"arch": arch, "encoder": encoder, "channels": 11, "classes": 4, "pretrained": None}
+    )
+    first = next(c for c in m.modules() if isinstance(c, torch.nn.Conv2d))
+    assert first.in_channels == 11
+    # same initialisation rule as SegFormer: every input channel gets the same filter
+    assert torch.allclose(first.weight[:, 0], first.weight[:, 10])
+    x = torch.randn(2, 11, 64, 64)
+    logits = m(pixel_values=x).logits
+    assert logits.shape == (2, 4, 64, 64)
+    loss = soft_ce_dice_loss(logits, torch.softmax(torch.randn(2, 4, 64, 64), 1))
+    loss.backward()
+    assert torch.isfinite(loss)
+
+
+def test_unknown_arch_is_rejected():
+    from solar_shade_router.models import build_model
+
+    with pytest.raises(ValueError):
+        build_model({"arch": "nope", "channels": 11, "classes": 4})

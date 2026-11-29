@@ -118,17 +118,31 @@ def stage_osm() -> Path:
     return d
 
 
-def stage_notebook(name: str, config: str | None, resume: str | None) -> Path:
+def stage_notebook(
+    name: str,
+    config: str | list[str] | None,
+    resume: str | None,
+    run_name: str | None = None,
+) -> Path:
+    """config: one config path or a list (the train notebook runs them in order in one
+    session). run_name: slug suffix, required when several configs are given."""
     nb = ROOT / "kaggle" / "notebooks" / name
     spec = yaml.safe_load((nb / "notebook.yaml").read_text())
-    config = (config or spec["default_config"]).replace("\\", "/")
+    configs = config if isinstance(config, list) else [config or spec["default_config"]]
+    configs = [c.replace("\\", "/") for c in configs]
+    if len(configs) > 1 and resume:
+        raise ValueError("--resume applies to a single config")
     slug = spec["slug"]
     if name == "train":
-        slug = f"{slug}-{Path(config).stem.replace('_', '-')}"
+        if len(configs) > 1 and not run_name:
+            raise ValueError("give --name when staging several configs")
+        suffix = run_name or Path(configs[0]).stem
+        slug = f"{slug}-{suffix.replace('_', '-')}"
     d = UP / "notebooks" / slug
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
-    run_spec = {"config": config, "resume": resume, "notebook": name}
+    config = configs[0]
+    run_spec = {"config": config, "configs": configs, "resume": resume, "notebook": name}
     code = (
         (ROOT / "kaggle" / "bootstrap.py").read_text()
         # repr(), not json.dumps(): the line is Python, so None must not become null
@@ -153,7 +167,7 @@ def stage_notebook(name: str, config: str | None, resume: str | None) -> Path:
     if gpu:
         meta["machine_shape"] = spec["accelerator"]
     (d / "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
-    print(f"staged {d}  ({'GPU ' + spec['accelerator'] if gpu else 'CPU'}, config {config})")
+    print(f"staged {d}  ({'GPU ' + spec['accelerator'] if gpu else 'CPU'}, configs {configs})")
     return d
 
 
@@ -171,7 +185,8 @@ def main() -> None:
     s.add_argument(
         "notebook", choices=sorted(p.name for p in (ROOT / "kaggle/notebooks").iterdir())
     )
-    s.add_argument("--config")
+    s.add_argument("--config", action="append", help="repeat to run several configs")
+    s.add_argument("--name", help="slug suffix when several configs are staged")
     s.add_argument("--resume")
     p = sub.add_parser("push-dataset")
     p.add_argument("name")
@@ -186,7 +201,7 @@ def main() -> None:
     elif a.cmd == "stage-osm":
         stage_osm()
     elif a.cmd == "stage":
-        stage_notebook(a.notebook, a.config, a.resume)
+        stage_notebook(a.notebook, a.config, a.resume, a.name)
     elif a.cmd == "push-dataset":
         d = str(UP / "datasets" / a.name)
         if a.new:

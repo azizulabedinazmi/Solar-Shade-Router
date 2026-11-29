@@ -82,3 +82,33 @@ def test_splits_notebook_is_cpu_and_reads_tiles_output(kr):
     assert meta["enable_gpu"] is False
     assert meta["kernel_sources"] == [f"{kr.USER}/ssr-data-tiles"]
     py_compile.compile(str(d / meta["code_file"]), doraise=True)
+
+
+def test_train_notebook_runs_several_configs(kr):
+    cfgs = [
+        "configs/train/segformer_b2.yaml",
+        "configs/train/unet_r34.yaml",
+        "configs/train/deeplabv3plus_r50.yaml",
+    ]
+    d = kr.stage_notebook("train", cfgs, None, "convergence")
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["id"].endswith("/ssr-train-convergence")
+    text = (d / meta["code_file"]).read_text()
+    (line,) = [ln for ln in text.splitlines() if ln.startswith("SPEC = ")]
+    ns: dict = {}
+    exec(line, {}, ns)
+    assert ns["SPEC"]["configs"] == cfgs
+    assert "segmentation-models-pytorch==0.6.0" in text
+    with pytest.raises(ValueError):
+        kr.stage_notebook("train", cfgs, None, None)  # name required for several
+
+
+def test_all_train_configs_load_and_name_unique():
+    import yaml
+
+    names = []
+    for f in sorted((ROOT / "configs" / "train").glob("*.yaml")):
+        c = yaml.safe_load(f.read_text())
+        assert {"name", "seed", "model", "train"} <= set(c), f.name
+        names.append(c["name"])
+    assert len(names) == len(set(names))
