@@ -1,0 +1,10 @@
+# Kaggle CPU notebook: density-stratified train/val split, train-only norm stats and
+# oversampling weights, computed from the ssr-data-tiles output (test unchanged).
+slug: ssr-data-splits
+accelerator: none
+internet: true               # pip install
+datasets: [ssr-code]
+kernels: [ssr-data-tiles]
+default_config: configs/data/resplit.yaml
+# Outputs (flat): strat_train.txt, strat_val.txt, strat_test.txt,
+# strat_norm_stats.json, strat_tile_stats.csv, strat_split_summary.json

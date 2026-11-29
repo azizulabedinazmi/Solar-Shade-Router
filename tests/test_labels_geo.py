@@ -118,3 +118,24 @@ def test_tile_dataset_normalises_and_augments(tmp_path):
     x2, y2, v2 = TileDataset(tmp_path, augment=True)[0]
     assert torch.allclose(y2.sum(0), torch.ones(8, 8))  # labels stay consistent
     assert int(v2.sum()) == 63
+
+
+def test_distributed_weighted_sampler_shards_and_weights():
+    torch = pytest.importorskip("torch")
+    from solar_shade_router.data import DistributedWeightedSampler
+
+    w = [1.0] * 90 + [9.0] * 10  # last 10 items carry half of the weight
+    r0 = DistributedWeightedSampler(w, num_replicas=2, rank=0, num_samples=2000, seed=1)
+    r1 = DistributedWeightedSampler(w, num_replicas=2, rank=1, num_samples=2000, seed=1)
+    a, b = list(r0), list(r1)
+    assert len(a) == len(b) == len(r0) == 1000
+    both = a + b
+    heavy = sum(i >= 90 for i in both) / len(both)
+    assert 0.4 < heavy < 0.6  # about half the draws come from the heavy items
+    r0.set_epoch(1)
+    assert list(r0) != a  # a new epoch draws a new sequence
+    r0.set_epoch(0)
+    assert list(r0) == a  # and the same epoch is reproducible
+    with pytest.raises(ValueError):
+        DistributedWeightedSampler([0.0, 0.0])
+    assert torch.is_tensor(r0.weights)

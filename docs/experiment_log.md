@@ -75,3 +75,10 @@ Config `configs/tiles_dhaka_division.yaml`; scripts `scripts/prepare_division.py
 - **Reproducibility: the 124 tiles also built locally are bit-identical** to the Kaggle tiles (max image and label difference 0, valid masks identical).
 - Splits as planned: train 299 / val 64 / test 67.
 - **Problem found: train/val contain almost no dense city.** Building share per tile, median (tiles with >= 30% building): train 2.8% (3), val 1.8% (0), test 15.0% (13); zone tiles median 22.2%. Class shares over pixels: train tree 22.4 / building 6.1 / impervious 13.3 / water+low veg 58.2%; test 10.3 / 17.7 / 34.8 / 37.2%. Cause: Dhaka's dense core lies inside the routing zones plus their one-tile buffer ring, all forced to test. Training on this split would learn mostly rural land, and validation could not select a model for dense urban areas. Decision needed before GPU training.
+
+## 2026-11-29: Density-stratified split + oversampling (author's decision)
+Decided from label statistics only, before any model was trained. Config `configs/data/resplit.yaml`, script `scripts/resplit.py`, Kaggle CPU notebook `kaggle/notebooks/data_splits` (`ssr-data-splits`).
+- Test split unchanged (67 zone + buffer tiles). Train/val reassigned by super-block: blocks with dense tiles (>= 15% building) go to the split furthest below its share of dense tiles; other blocks to the split furthest below its share of all tiles. A first version summed both shortfalls and left val with only 38 tiles; fixed.
+- Result (local debug run on the Kaggle tiles, identical to a full local simulation of the staged notebook): train 299 / val 64 / test 67; dense tiles 30 / 10 / 33; tiles >= 30% building 2 / 1 / 13. Before: dense 40 / 0 / 33. 104 non-test tiles changed split.
+- Oversampling: dense train tiles drawn 3x as often (`DistributedWeightedSampler`: same weighted draw on every GPU each epoch, split by rank; unit-tested). Norm stats recomputed on the new train set. Training reads `strat_*` files from `ssr-data-splits`.
+- Checked end to end locally on 8 real tiles with a tiny model (1 epoch): split, norm stats and weights load; training runs.

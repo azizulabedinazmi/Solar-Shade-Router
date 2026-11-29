@@ -26,7 +26,11 @@ def test_train_notebook_targets_both_t4_gpus(kr):
     assert meta["id"].endswith("/ssr-train-segformer-b2-pilot")
     assert meta["enable_gpu"] is True and meta["machine_shape"] == "NvidiaTeslaT4"
     assert meta["is_private"] is True
-    assert meta["kernel_sources"] == [f"{kr.USER}/ssr-data-tiles"]
+    assert meta["kernel_sources"] == [
+        f"{kr.USER}/ssr-data-tiles",
+        f"{kr.USER}/ssr-data-splits",
+    ]
+    assert "strat_train.txt" in (d / meta["code_file"]).read_text()
     script = d / meta["code_file"]
     py_compile.compile(str(script), doraise=True)
     text = script.read_text()
@@ -70,3 +74,11 @@ def test_code_snapshot_contains_package_and_version(kr):
     assert not any("__pycache__" in n for n in names)
     meta = json.loads((d / "dataset-metadata.json").read_text())
     assert meta["licenses"] == [{"name": "other"}]
+
+
+def test_splits_notebook_is_cpu_and_reads_tiles_output(kr):
+    d = kr.stage_notebook("data_splits", None, None)
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["enable_gpu"] is False
+    assert meta["kernel_sources"] == [f"{kr.USER}/ssr-data-tiles"]
+    py_compile.compile(str(d / meta["code_file"]), doraise=True)
