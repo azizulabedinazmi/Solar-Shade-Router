@@ -44,7 +44,11 @@ def widen_input_channels(model: SegformerForSemanticSegmentation, channels: int)
         if old.bias is not None:
             new.bias.copy_(old.bias)
     setattr(parent, attr, new)
-    model.config.num_channels = channels
+    # transformers models keep the channel count in their config; smp models expose
+    # a read-only config property without this field
+    cfg = getattr(model, "config", None)
+    if cfg is not None and hasattr(cfg, "num_channels"):
+        cfg.num_channels = channels
 
 
 def build_segformer(
@@ -64,3 +68,51 @@ def build_segformer(
     if num_channels != 3:
         widen_input_channels(model, num_channels)
     return model
+
+
+class _SMPWrapper(nn.Module):
+    """Gives segmentation-models-pytorch models the same call and output as the
+    transformers SegFormer: model(pixel_values=x).logits."""
+
+    def __init__(self, net: nn.Module) -> None:
+        super().__init__()
+        self.net = net
+
+    def forward(self, pixel_values: torch.Tensor):
+        from types import SimpleNamespace
+
+        return SimpleNamespace(logits=self.net(pixel_values))
+
+
+SMP_ARCHS = {"unet": "Unet", "deeplabv3plus": "DeepLabV3Plus"}
+
+
+def build_model(model_cfg: dict) -> nn.Module:
+    """Build any model from a config `model:` block.
+
+    arch: segformer (default) | unet | deeplabv3plus
+    Baselines (segmentation-models-pytorch 0.6.0): ImageNet encoder via
+    `encoder` (e.g. resnet34, resnet50), `pretrained: imagenet` or null.
+    Every model gets the same 11-channel input layer initialisation
+    (widen_input_channels), so the comparison is not confounded by smp's own
+    channel patching (which cycles the RGB weights).
+    """
+    arch = model_cfg.get("arch", "segformer")
+    ch, k = model_cfg["channels"], model_cfg["classes"]
+    if arch == "segformer":
+        return build_segformer(
+            ch, k, model_cfg.get("pretrained"), model_cfg.get("config_overrides")
+        )
+    if arch in SMP_ARCHS:
+        import segmentation_models_pytorch as smp
+
+        net = getattr(smp, SMP_ARCHS[arch])(
+            encoder_name=model_cfg["encoder"],
+            encoder_weights=model_cfg.get("pretrained"),
+            in_channels=3,
+            classes=k,
+        )
+        if ch != 3:
+            widen_input_channels(net, ch)
+        return _SMPWrapper(net)
+    raise ValueError(f"unknown arch {arch!r}")

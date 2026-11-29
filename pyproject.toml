@@ -23,7 +23,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # Training on Kaggle (torch is preinstalled there; do not reinstall it)
-train = ["torch>=2.3", "transformers>=4.45"]
+train = ["torch>=2.3", "transformers>=4.45", "segmentation-models-pytorch==0.6.0"]
 # Geospatial data pipeline (Phase 4)
 geo = [
   "osmnx>=2.0",

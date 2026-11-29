@@ -37,7 +37,7 @@ from solar_shade_router.data import (
 )
 from solar_shade_router.losses import soft_ce_dice_loss
 from solar_shade_router.metrics import iou_from_confusion, update_confusion
-from solar_shade_router.models import build_segformer
+from solar_shade_router.models import build_model
 from solar_shade_router.runlog import RunLogger
 from solar_shade_router.utils import set_seed
 
@@ -96,9 +96,7 @@ def main() -> None:
         ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     m = cfg["model"]
-    model = build_segformer(
-        m["channels"], m["classes"], m.get("pretrained"), m.get("config_overrides")
-    ).to(info.device)
+    model = build_model(m).to(info.device)
     if info.world_size > 1:
         model = DDP(model, device_ids=[info.local_rank] if info.device.type == "cuda" else None)
     core = model.module if isinstance(model, DDP) else model

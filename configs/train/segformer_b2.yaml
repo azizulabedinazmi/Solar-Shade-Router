@@ -1,26 +1,21 @@
-# Main model. Data paths are filled in during Phase 4 when tiles exist.
-# lr and schedule follow the SegFormer paper. Batch size per GPU (8 x 2 GPUs = 16,
-# the paper's ADE20K batch) and epochs are checked by the Kaggle pilot run.
+# Main model: SegFormer-B2 (Xie et al. 2021), 11-channel Sentinel-2 input.
+# Hyperparameters shared by all models in the comparison: epochs, loss, sampler,
+# augmentation, split, batch 8 per GPU x 2 GPUs = 16. Best checkpoint by val mIoU.
+# Data and output paths are written by the Kaggle notebook.
 name: segformer_b2
 seed: 0
 expected_gpus: 2
-results_dir: /kaggle/working/results
-checkpoint_dir: /kaggle/working/checkpoints
 model:
+  arch: segformer
   channels: 11        # 10 Sentinel-2 bands + NDVI
   classes: 4          # tree, building, impervious/bare, water/low vegetation
   pretrained: nvidia/mit-b2
-data:
-  tile_dir: /kaggle/input/ssr-dhaka-tiles/tiles
-  train_split: /kaggle/input/ssr-dhaka-tiles/splits/train.txt
-  val_split: /kaggle/input/ssr-dhaka-tiles/splits/val.txt
-  norm_stats: /kaggle/input/ssr-dhaka-tiles/norm_stats.json   # train tiles only
 train:
-  epochs: 50
-  batch_size_per_gpu: 8   # x 2 GPUs = 16 total, as in the paper
+  epochs: 200          # about 3,600 steps; pilot showed val mIoU still rising at epoch 3
+  batch_size_per_gpu: 8
   lr: 0.00006          # SegFormer paper (arXiv:2105.15203, sec. 4.1), AdamW
   poly_power: 1.0      # SegFormer paper: poly schedule, factor 1.0
-  weight_decay: 0.01   # not stated in the paper; our choice
+  weight_decay: 0.01   # not stated in the paper; our choice, same for all models
   num_workers: 4
   amp: true
-  max_wall_hours: 8   # Kaggle session limit is 11 h; leave margin to save outputs
+  max_wall_hours: 3

@@ -1,0 +1,21 @@
+# Baseline: deeplabv3plus with an ImageNet-pretrained resnet50 encoder (segmentation-models-pytorch
+# 0.6.0, about 26.7 M parameters). Same epochs, loss, sampler, augmentation, split,
+# batch and 11-channel input initialisation as SegFormer-B2.
+name: deeplabv3plus_r50
+seed: 0
+expected_gpus: 2
+model:
+  arch: deeplabv3plus
+  encoder: resnet50
+  channels: 11
+  classes: 4
+  pretrained: imagenet
+train:
+  epochs: 200
+  batch_size_per_gpu: 8
+  lr: 0.0001           # our choice for both CNN baselines (not tuned); AdamW
+  poly_power: 1.0
+  weight_decay: 0.01
+  num_workers: 4
+  amp: true
+  max_wall_hours: 3
