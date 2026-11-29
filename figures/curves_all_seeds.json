@@ -1,0 +1,200 @@
+[
+  {
+    "name": "deeplabv3plus_r50",
+    "run": "20261129T090855Z_seed0",
+    "epochs": 200,
+    "best_epoch": 191,
+    "best_val_miou": 0.46813175735824547,
+    "best_val_per_class_iou": {
+      "tree": 0.4973442808048635,
+      "building": 0.33754609299692456,
+      "impervious/bare": 0.36682345670534916,
+      "water/low veg": 0.6708131989258448
+    },
+    "last_val_miou": 0.467756471409901,
+    "first_epoch_reaching_99pct_of_best": 127,
+    "seconds_per_epoch": 6.09,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 1.3
+  },
+  {
+    "name": "segformer_b2",
+    "run": "20261129T082605Z_seed0",
+    "epochs": 200,
+    "best_epoch": 173,
+    "best_val_miou": 0.5023372352781483,
+    "best_val_per_class_iou": {
+      "tree": 0.5345794017290799,
+      "building": 0.37019524934709613,
+      "impervious/bare": 0.4090291243596443,
+      "water/low veg": 0.6955451656767734
+    },
+    "last_val_miou": 0.5010243512682,
+    "first_epoch_reaching_99pct_of_best": 88,
+    "seconds_per_epoch": 6.95,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 2.304
+  },
+  {
+    "name": "unet_r34",
+    "run": "20261129T084932Z_seed0",
+    "epochs": 200,
+    "best_epoch": 193,
+    "best_val_miou": 0.5239712334663187,
+    "best_val_per_class_iou": {
+      "tree": 0.5304033623988458,
+      "building": 0.3962909485898981,
+      "impervious/bare": 0.4671534755294003,
+      "water/low veg": 0.7020371473471303
+    },
+    "last_val_miou": 0.5227778778032637,
+    "first_epoch_reaching_99pct_of_best": 127,
+    "seconds_per_epoch": 5.75,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 0.994
+  },
+  {
+    "name": "deeplabv3plus_r50",
+    "run": "20261129T112751Z_seed1",
+    "epochs": 200,
+    "best_epoch": 191,
+    "best_val_miou": 0.46968629729612693,
+    "best_val_per_class_iou": {
+      "tree": 0.5012563234741498,
+      "building": 0.34377606096400803,
+      "impervious/bare": 0.3610713618579686,
+      "water/low veg": 0.6726414428883812
+    },
+    "last_val_miou": 0.46845586170236386,
+    "first_epoch_reaching_99pct_of_best": 126,
+    "seconds_per_epoch": 6.25,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 1.3
+  },
+  {
+    "name": "deeplabv3plus_r50",
+    "run": "20261129T114855Z_seed2",
+    "epochs": 200,
+    "best_epoch": 177,
+    "best_val_miou": 0.46819272249118316,
+    "best_val_per_class_iou": {
+      "tree": 0.5032197456614156,
+      "building": 0.3362264246990252,
+      "impervious/bare": 0.36094114623847096,
+      "water/low veg": 0.6723835733658211
+    },
+    "last_val_miou": 0.46718709391956803,
+    "first_epoch_reaching_99pct_of_best": 118,
+    "seconds_per_epoch": 6.28,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 1.3
+  },
+  {
+    "name": "segformer_b2",
+    "run": "20261129T095933Z_seed1",
+    "epochs": 200,
+    "best_epoch": 179,
+    "best_val_miou": 0.5057089358261879,
+    "best_val_per_class_iou": {
+      "tree": 0.5385500291601986,
+      "building": 0.3689889677332295,
+      "impervious/bare": 0.41865993987352706,
+      "water/low veg": 0.6966368065377966
+    },
+    "last_val_miou": 0.5051595998257046,
+    "first_epoch_reaching_99pct_of_best": 87,
+    "seconds_per_epoch": 7.11,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 2.304
+  },
+  {
+    "name": "segformer_b2",
+    "run": "20261129T102331Z_seed2",
+    "epochs": 200,
+    "best_epoch": 165,
+    "best_val_miou": 0.5041563901940503,
+    "best_val_per_class_iou": {
+      "tree": 0.5354231572225701,
+      "building": 0.3666720579589594,
+      "impervious/bare": 0.4194084487295446,
+      "water/low veg": 0.6951218968651272
+    },
+    "last_val_miou": 0.5029473342308265,
+    "first_epoch_reaching_99pct_of_best": 96,
+    "seconds_per_epoch": 7.17,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 2.304
+  },
+  {
+    "name": "unet_r34",
+    "run": "20261129T104740Z_seed1",
+    "epochs": 200,
+    "best_epoch": 181,
+    "best_val_miou": 0.5284230512380997,
+    "best_val_per_class_iou": {
+      "tree": 0.5260020249094387,
+      "building": 0.39588667580023756,
+      "impervious/bare": 0.4835124536631016,
+      "water/low veg": 0.708291050579621
+    },
+    "last_val_miou": 0.5249976700003078,
+    "first_epoch_reaching_99pct_of_best": 126,
+    "seconds_per_epoch": 5.98,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 0.994
+  },
+  {
+    "name": "unet_r34",
+    "run": "20261129T110750Z_seed2",
+    "epochs": 200,
+    "best_epoch": 198,
+    "best_val_miou": 0.5345307735505342,
+    "best_val_per_class_iou": {
+      "tree": 0.5341135969016297,
+      "building": 0.4098299402689196,
+      "impervious/bare": 0.48818142930423347,
+      "water/low veg": 0.7059981277273539
+    },
+    "last_val_miou": 0.5345171407867828,
+    "first_epoch_reaching_99pct_of_best": 125,
+    "seconds_per_epoch": 5.93,
+    "samples_per_rank_constant": true,
+    "samples_per_rank": [
+      144.0,
+      144.0
+    ],
+    "peak_mem_gib_rank0": 0.994
+  }
+]
