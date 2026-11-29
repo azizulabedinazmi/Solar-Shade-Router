@@ -1,0 +1,128 @@
+[{"stream_name":"stdout","time":1.116913483,"data":"inputs: ['/kaggle/input/notebooks', '/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":13.214377051,"data":"code snapshot: f6692dd3d4a93678f6b71c316bf381cf24c88957\n"}
+,{"stream_name":"stdout","time":13.24566769,"data":"+ /usr/bin/python3 -m pip install -q --no-deps -e /tmp/ssr\n"}
+,{"stream_name":"stdout","time":19.577272647,"data":"+ /usr/bin/python3 -m pip install -q pvlib python-dotenv\n"}
+,{"stream_name":"stdout","time":32.36750267,"data":"name: segformer_b2_pilot\n"}
+,{"stream_name":"stdout","time":32.367561228,"data":"seed: 0\n"}
+,{"stream_name":"stdout","time":32.367569063,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":32.367574547,"data":"model:\n"}
+,{"stream_name":"stdout","time":32.367579108,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":32.367584675,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":32.367589028,"data":"  pretrained: nvidia/mit-b2\n"}
+,{"stream_name":"stdout","time":32.36759315,"data":"train:\n"}
+,{"stream_name":"stdout","time":32.367597561,"data":"  epochs: 3\n"}
+,{"stream_name":"stdout","time":32.367601807,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":32.367605734,"data":"  lr: 6.0e-05\n"}
+,{"stream_name":"stdout","time":32.367609984,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":32.367614583,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":32.367620032,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":32.367624223,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":32.367628582,"data":"  max_wall_hours: 1.0\n"}
+,{"stream_name":"stdout","time":32.367632626,"data":"data:\n"}
+,{"stream_name":"stdout","time":32.367636681,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":32.367640804,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":32.367647742,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":32.367652586,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":32.36765779,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":32.367662662,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":32.367666952,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":32.367672064,"data":"\n"}
+,{"stream_name":"stdout","time":32.36767683,"data":"+ nvidia-smi\n"}
+,{"stream_name":"stdout","time":32.39955841,"data":"Sun Nov 29 07:47:44 2026       \n"}
+,{"stream_name":"stdout","time":32.399594694,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":32.399601493,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":32.399608325,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":32.399615324,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":32.399622095,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":32.399629254,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":32.399649121,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":32.431746531,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":32.431766266,"data":"| N/A   49C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":32.431772857,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":32.431778169,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":32.431783589,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":32.43178915,"data":"| N/A   51C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":32.431794693,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":32.431800117,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":32.432526177,"data":"\n"}
+,{"stream_name":"stdout","time":32.432541633,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":32.432547046,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":32.432552537,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":32.432558079,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":32.432563493,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":32.434166216,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":32.434181728,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":32.752697023,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/check_gpus.py\n"}
+,{"stream_name":"stderr","time":41.465656508,"data":"W1129 07:47:53.569000 73 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":41.465689539,"data":"W1129 07:47:53.569000 73 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":41.465696456,"data":"W1129 07:47:53.569000 73 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":41.465702531,"data":"W1129 07:47:53.569000 73 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stdout","time":45.233999093,"data":"ranks=2 devices=[0.0, 1.0] fp16 TFLOPS per GPU=[13.586639930787642, 14.073900020005672]\n"}
+,{"stream_name":"stdout","time":45.234031483,"data":"OK: both GPUs (Tesla T4) computed and communicated over NCCL.\n"}
+,{"stream_name":"stdout","time":48.927976638,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config.yaml\n"}
+,{"stream_name":"stderr","time":50.618789088,"data":"W1129 07:48:02.722000 98 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":50.618817071,"data":"W1129 07:48:02.722000 98 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":50.618823074,"data":"W1129 07:48:02.722000 98 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":50.618828424,"data":"W1129 07:48:02.722000 98 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":77.037190111,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":77.051625094,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":77.118111473,"data":"[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":77.166597538,"data":"[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":79.45523204,"data":"\rLoading weights:   0%|          | 0/364 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/364 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 364/364 [00:00\u003c00:00, 15500.86it/s]\n"}
+,{"stream_name":"stderr","time":79.461880176,"data":"\rLoading weights: 100%|██████████| 364/364 [00:00\u003c00:00, 9836.65it/s]\n"}
+,{"stream_name":"stderr","time":79.501940295,"data":"[transformers] \u001b[1mSegformerForSemanticSegmentation LOAD REPORT\u001b[0m from: nvidia/mit-b2\n"}
+,{"stream_name":"stderr","time":79.502002949,"data":"Key                                                     | Status     | \n"}
+,{"stream_name":"stderr","time":79.502011632,"data":"--------------------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":79.502016895,"data":"classifier.weight                                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":79.502021933,"data":"classifier.bias                                         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":79.502027115,"data":"decode_head.classifier.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502036357,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502041377,"data":"decode_head.linear_fuse.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502046307,"data":"decode_head.batch_norm.running_var                      | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502051137,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502056008,"data":"decode_head.batch_norm.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502061063,"data":"decode_head.batch_norm.running_mean                     | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502066057,"data":"decode_head.batch_norm.num_batches_tracked              | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502070987,"data":"decode_head.batch_norm.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502075854,"data":"decode_head.classifier.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.502103894,"data":"\n"}
+,{"stream_name":"stderr","time":79.502107466,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":79.502111144,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":79.502115089,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":79.503400431,"data":"[transformers] \u001b[1mSegformerForSemanticSegmentation LOAD REPORT\u001b[0m from: nvidia/mit-b2\n"}
+,{"stream_name":"stderr","time":79.503421867,"data":"Key                                                     | Status     | \n"}
+,{"stream_name":"stderr","time":79.503426749,"data":"--------------------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":79.503430675,"data":"classifier.weight                                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":79.503434255,"data":"classifier.bias                                         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":79.503626726,"data":"decode_head.batch_norm.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503632945,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503636997,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503641079,"data":"decode_head.batch_norm.running_var                      | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503645101,"data":"decode_head.linear_fuse.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503649065,"data":"decode_head.batch_norm.num_batches_tracked              | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.50365309,"data":"decode_head.classifier.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503657159,"data":"decode_head.batch_norm.running_mean                     | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503661058,"data":"decode_head.batch_norm.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.503664943,"data":"decode_head.classifier.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":79.50366899,"data":"\n"}
+,{"stream_name":"stderr","time":79.503807285,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":79.503857484,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":79.503863064,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":87.477530868,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.\n"}
+,{"stream_name":"stderr","time":87.477575944,"data":"grad.sizes() = [4, 768, 1, 1], strides() = [768, 1, 768, 768]\n"}
+,{"stream_name":"stderr","time":87.477586954,"data":"bucket_view.sizes() = [4, 768, 1, 1], strides() = [768, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:332.)\n"}
+,{"stream_name":"stderr","time":87.477590373,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stderr","time":87.477602888,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.\n"}
+,{"stream_name":"stderr","time":87.47760606,"data":"grad.sizes() = [4, 768, 1, 1], strides() = [768, 1, 768, 768]\n"}
+,{"stream_name":"stderr","time":87.47760867,"data":"bucket_view.sizes() = [4, 768, 1, 1], strides() = [768, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:332.)\n"}
+,{"stream_name":"stderr","time":87.477611488,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stdout","time":92.409838278,"data":"epoch 0 loss 0.9295 val mIoU 0.2892 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":99.076227191,"data":"epoch 1 loss 0.7772 val mIoU 0.3555 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":106.185845456,"data":"epoch 2 loss 0.7125 val mIoU 0.3697 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stderr","time":115.922283467,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":115.922330014,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":116.158924508,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":116.158959634,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":116.937532819,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":117.918053479,"data":"[NbConvertApp] Writing 291394 bytes to __results__.html\n"}
+]

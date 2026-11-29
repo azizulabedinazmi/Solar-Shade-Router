@@ -1,0 +1,7 @@
+{
+  "best_val_miou": 0.3697125455644059,
+  "last_epoch": 2,
+  "finished": true,
+  "stopped_at_wall_limit": false,
+  "checkpoint_dir": "/kaggle/working/checkpoints/segformer_b2_pilot/20261129T074828Z_seed0"
+}

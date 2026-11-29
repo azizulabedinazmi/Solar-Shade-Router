@@ -41,3 +41,14 @@ def test_runlogger_refuses_to_overwrite(tmp_path, monkeypatch):
     with pytest.raises(FileExistsError):
         RunLogger(tmp_path, "exp", {}, seed=0)  # same auto id: must not overwrite
     RunLogger(tmp_path, "exp", {}, seed=0, run_id="20260101T000000Z_seed0")  # explicit = resume
+
+
+def test_git_commit_falls_back_to_code_version_file(tmp_path, monkeypatch):
+    import subprocess
+
+    def no_git(*a, **k):
+        raise OSError("git not installed")
+
+    monkeypatch.setattr(subprocess, "run", no_git)
+    (tmp_path / "CODE_VERSION.txt").write_text("abc1234\n")
+    assert rl.git_commit(tmp_path) == "abc1234 (CODE_VERSION.txt)"

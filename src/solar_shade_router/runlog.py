@@ -31,6 +31,12 @@ def git_commit(repo_dir: str | Path = ".") -> str:
         ).stdout.strip()
         return sha + ("-dirty" if dirty else "")
     except (OSError, subprocess.CalledProcessError):
+        # No git (e.g. the Kaggle code snapshot): use CODE_VERSION.txt, which
+        # scripts/kaggle_run.py writes into the snapshot root.
+        for root in (Path(repo_dir), Path(__file__).resolve().parents[2]):
+            f = root / "CODE_VERSION.txt"
+            if f.exists():
+                return f.read_text().strip() + " (CODE_VERSION.txt)"
         return "unknown"
 
 
