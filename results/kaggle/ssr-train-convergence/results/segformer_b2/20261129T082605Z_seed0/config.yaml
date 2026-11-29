@@ -1,0 +1,25 @@
+name: segformer_b2
+seed: 0
+expected_gpus: 2
+model:
+  arch: segformer
+  channels: 11
+  classes: 4
+  pretrained: nvidia/mit-b2
+train:
+  epochs: 200
+  batch_size_per_gpu: 8
+  lr: 6.0e-05
+  poly_power: 1.0
+  weight_decay: 0.01
+  num_workers: 4
+  amp: true
+  max_wall_hours: 3
+data:
+  tile_dir: /tmp/tiles
+  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt
+  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt
+  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json
+  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv
+results_dir: /kaggle/working/results
+checkpoint_dir: /kaggle/working/checkpoints

@@ -105,3 +105,13 @@ Decided from label statistics only, before any model was trained. Config `config
 - One Kaggle training notebook can now run several configs in sequence (one queue wait, one GPU check). Convergence run `ssr-train-convergence` = segformer_b2, unet_r34, deeplabv3plus_r50, seed 0. Estimated GPU time about 1 to 1.5 h (pilot: about 7 s per epoch for SegFormer-B2); each run capped at 3 h.
 - Local checks: 62 tests pass (baseline build, shared initialisation, train step, staging of several configs); 2-process CPU DDP training with U-Net works ([16, 16] samples per epoch).
 - "Match published numbers" from PLAN.md does not apply: no published results exist for this dataset; baselines are checked for correct training behaviour instead.
+
+## 2026-11-29: Kaggle convergence run `ssr-train-convergence` COMPLETE (seed 0; validation only)
+- Two CLI-pushed attempts queued; the author cancelled and started the run manually (14:25). Finished 15:30 (about 65 min). Code 00ae895 (from log), 2x T4, `check_gpus.py` passed, no errors, no wall-clock stop. Weekly GPU use after the run: see `kaggle quota`.
+- Every epoch of every model: samples per GPU [144, 144]. Curves and table: `figures/convergence_seed0.{png,pdf,json}` (made by `scripts/plot_curves.py` from the downloaded `events.jsonl`).
+- Best validation mIoU (epoch) / first epoch within 1% of best / s per epoch / peak GiB per GPU:
+  - SegFormer-B2: 0.502 (173) / 88 / 6.95 / 2.30. Per class tree 0.535, building 0.370, impervious 0.409, water+low veg 0.696.
+  - U-Net R34: 0.524 (193) / 127 / 5.75 / 0.99. Per class 0.530, 0.396, 0.467, 0.702.
+  - DeepLabV3+ R50: 0.468 (191) / 127 / 6.09 / 1.30. Per class 0.497, 0.338, 0.367, 0.671.
+- Reading (single seed, validation, not test): 200 epochs is enough; all curves are flat over the last 50+ epochs (the poly schedule also brings the LR to 0). U-Net is ahead of SegFormer by 0.022 val mIoU; one seed cannot say whether that gap is real. A plausible reason if it holds: SegFormer predicts at 1/4 resolution (64 x 64 for a 256 tile, upsampled), which costs detail at 10 m, while U-Net decodes at full resolution. Building IoU is the weakest class for all models (0.34 to 0.40).
+- Test split not touched.
