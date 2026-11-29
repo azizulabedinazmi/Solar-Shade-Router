@@ -233,7 +233,7 @@ def main() -> None:
         keep.mkdir(parents=True, exist_ok=True)
         for f in out.rglob("*"):
             small = f.is_file() and f.stat().st_size < 2_000_000
-            if small and f.suffix in {".log", ".json", ".txt", ".yaml", ".csv", ".jsonl"}:
+            if small and f.suffix in {".log", ".json", ".txt", ".yaml", ".csv", ".jsonl", ".md"}:
                 dst = keep / f.relative_to(out)
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, dst)
