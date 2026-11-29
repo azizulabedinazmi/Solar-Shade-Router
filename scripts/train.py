@@ -29,7 +29,12 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, DistributedSampler
 
 from solar_shade_router import distributed as D
-from solar_shade_router.data import SyntheticTiles, TileDataset
+from solar_shade_router.data import (
+    DistributedWeightedSampler,
+    SyntheticTiles,
+    TileDataset,
+    load_sample_weights,
+)
 from solar_shade_router.losses import soft_ce_dice_loss
 from solar_shade_router.metrics import iou_from_confusion, update_confusion
 from solar_shade_router.models import build_segformer
@@ -103,9 +108,19 @@ def main() -> None:
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
 
     train_ds, val_ds = make_datasets(cfg)
-    train_sampler = DistributedSampler(
-        train_ds, num_replicas=info.world_size, rank=info.rank, shuffle=True, seed=cfg["seed"]
-    )
+    weights_csv = cfg["data"].get("sample_weights")
+    if weights_csv:
+        # Oversampling (e.g. dense-city tiles x3), same draw on every GPU, split by rank
+        train_sampler = DistributedWeightedSampler(
+            load_sample_weights(weights_csv, train_ds.files),
+            num_replicas=info.world_size,
+            rank=info.rank,
+            seed=cfg["seed"],
+        )
+    else:
+        train_sampler = DistributedSampler(
+            train_ds, num_replicas=info.world_size, rank=info.rank, shuffle=True, seed=cfg["seed"]
+        )
     val_sampler = DistributedSampler(
         val_ds, num_replicas=info.world_size, rank=info.rank, shuffle=False
     )

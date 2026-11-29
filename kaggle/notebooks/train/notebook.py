@@ -5,7 +5,8 @@ import yaml  # noqa: E402
 run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "-e", str(CODE)])
 run([sys.executable, "-m", "pip", "install", "-q", "pvlib", "python-dotenv"])
 
-data_root = find("norm_stats.json").parent
+# Tiles from ssr-data-tiles; the reported split, norm stats and oversampling
+# weights from ssr-data-splits (density-stratified, test unchanged).
 if find_all("tiles.tar"):
     untar(find("tiles.tar"), TMP)  # -> /tmp/tiles/*.npz
     tile_dir = TMP / "tiles"
@@ -14,9 +15,10 @@ else:  # Kaggle may have unpacked the archive already
 cfg = yaml.safe_load((CODE / SPEC["config"]).read_text())
 cfg["data"] = {
     "tile_dir": str(tile_dir),
-    "train_split": str(data_root / "train.txt"),
-    "val_split": str(data_root / "val.txt"),
-    "norm_stats": str(data_root / "norm_stats.json"),
+    "train_split": str(find("strat_train.txt")),
+    "val_split": str(find("strat_val.txt")),
+    "norm_stats": str(find("strat_norm_stats.json")),
+    "sample_weights": str(find("strat_tile_stats.csv")),
 }
 cfg["results_dir"] = str(W / "results")
 cfg["checkpoint_dir"] = str(W / "checkpoints")

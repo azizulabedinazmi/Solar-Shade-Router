@@ -88,3 +88,53 @@ class SyntheticTiles(Dataset):
         target = torch.nn.functional.one_hot(bins, self.k).permute(2, 0, 1).float()
         valid = torch.ones(self.size, self.size, dtype=torch.bool)
         return image, target, valid
+
+
+class DistributedWeightedSampler(torch.utils.data.Sampler):
+    """Weighted sampling with replacement that works with DDP (several GPUs).
+
+    Every rank draws the SAME weighted sequence for a given epoch (same seed), then
+    takes every world_size-th index starting at its rank, so the GPUs see different
+    samples and together see the whole draw once. Call set_epoch() each epoch, like
+    DistributedSampler.
+    """
+
+    def __init__(
+        self,
+        weights,
+        num_replicas: int = 1,
+        rank: int = 0,
+        num_samples: int | None = None,
+        seed: int = 0,
+    ) -> None:
+        self.weights = torch.as_tensor(weights, dtype=torch.double)
+        if (self.weights < 0).any() or self.weights.sum() <= 0:
+            raise ValueError("weights must be non-negative with a positive sum")
+        self.num_replicas, self.rank, self.seed = num_replicas, rank, seed
+        total = num_samples or len(self.weights)
+        self.per_rank = -(-total // num_replicas)  # ceil
+        self.total = self.per_rank * num_replicas
+        self.epoch = 0
+
+    def set_epoch(self, epoch: int) -> None:
+        self.epoch = epoch
+
+    def __iter__(self):
+        g = torch.Generator().manual_seed(self.seed + self.epoch)
+        idx = torch.multinomial(self.weights, self.total, replacement=True, generator=g)
+        return iter(idx[self.rank : self.total : self.num_replicas].tolist())
+
+    def __len__(self) -> int:
+        return self.per_rank
+
+
+def load_sample_weights(csv_path: str | Path, files: list[Path]) -> list[float]:
+    """Weights for `files` (in order) from a csv with columns tile, sample_weight."""
+    import csv
+
+    with open(csv_path, newline="") as f:
+        w = {row["tile"]: float(row["sample_weight"]) for row in csv.DictReader(f)}
+    missing = [p.name for p in files if p.name not in w]
+    if missing:
+        raise KeyError(f"no sample weight for {len(missing)} tiles, e.g. {missing[:3]}")
+    return [w[p.name] for p in files]
