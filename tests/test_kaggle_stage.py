@@ -144,3 +144,23 @@ def test_eval_notebook_reads_all_training_outputs(kr):
     text = (d / meta["code_file"]).read_text()
     py_compile.compile(str(d / meta["code_file"]), doraise=True)
     assert "configs/eval/h1_test.yaml" in text and "len(runs) != 9" in text
+
+
+@pytest.mark.parametrize(
+    "nb,kernels,datasets",
+    [
+        ("zones_data", [], ["ssr-code", "ssr-osm-bangladesh-261127"]),
+        (
+            "routing",
+            ["ssr-zones-data", "ssr-data-splits", "ssr-train-convergence", "ssr-train-seeds-1-2"],
+            ["ssr-code"],
+        ),
+    ],
+)
+def test_routing_notebooks_are_cpu_with_right_inputs(kr, nb, kernels, datasets):
+    d = kr.stage_notebook(nb, None, None)
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["enable_gpu"] is False
+    assert meta["kernel_sources"] == [f"{kr.USER}/{k}" for k in kernels]
+    assert meta["dataset_sources"] == [f"{kr.USER}/{k}" for k in datasets]
+    py_compile.compile(str(d / meta["code_file"]), doraise=True)

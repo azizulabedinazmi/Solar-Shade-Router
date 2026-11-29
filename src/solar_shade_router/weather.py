@@ -60,3 +60,59 @@ def weather_multiplier(temp_c, rh, cloud_cover_pct, hi_start_c=27.0, hi_span_c=1
     heat = np.clip((hi - hi_start_c) / hi_span_c, 0.0, 1.0)
     cloud = 1.0 - cloud_k * np.clip(np.asarray(cloud_cover_pct, dtype=float), 0, 100) / 100.0
     return heat * cloud
+
+
+# ---------------------------------------------------------------- Open-Meteo archive
+# Endpoint and variable names from https://open-meteo.com/en/docs/historical-weather-api
+# (read 2026-11-29). Data: CC BY 4.0, "Weather data by Open-Meteo.com"; free for
+# non-commercial use (< 10,000 calls per day).
+OPEN_METEO_ARCHIVE = "https://archive-api.open-meteo.com/v1/archive"
+HOURLY_VARS = ("temperature_2m", "relative_humidity_2m", "cloud_cover")
+
+
+def fetch_hourly(lat: float, lon: float, start: str, end: str, tz: str = "Asia/Dhaka"):
+    """Hourly temperature (deg C), relative humidity (%) and cloud cover (%), local time."""
+    import pandas as pd
+    import requests
+
+    r = requests.get(
+        OPEN_METEO_ARCHIVE,
+        params={
+            "latitude": lat,
+            "longitude": lon,
+            "start_date": start,
+            "end_date": end,
+            "hourly": ",".join(HOURLY_VARS),
+            "timezone": tz,
+        },
+        timeout=120,
+    )
+    r.raise_for_status()
+    d = r.json()
+    df = pd.DataFrame(d["hourly"])
+    df["time"] = pd.to_datetime(df["time"])
+    df.attrs["grid_lat"], df.attrs["grid_lon"] = d["latitude"], d["longitude"]
+    return df
+
+
+def hottest_days(df, n: int) -> list:
+    """The n dates with the highest daily maximum heat index (ties: earlier date)."""
+    hi = heat_index_c(df["temperature_2m"].to_numpy(), df["relative_humidity_2m"].to_numpy())
+    daily = df.assign(hi=hi, date=df["time"].dt.date).groupby("date")["hi"].max()
+    daily = daily.sort_index()  # earlier first, so a stable sort keeps earlier on ties
+    return sorted(daily.sort_values(ascending=False, kind="stable").index[:n].tolist())
+
+
+def multiplier_at(df, date, hhmm: str, **kw) -> float:
+    """w(t) at a local time; between two whole hours the inputs are averaged (17:30)."""
+    import pandas as pd
+
+    t = pd.Timestamp(f"{date} {hhmm}")
+    lo, hi = t.floor("h"), t.ceil("h")
+    rows = df[df["time"].isin([lo, hi])]
+    if rows.empty:
+        raise KeyError(f"no weather at {t}")
+    m = rows[list(HOURLY_VARS)].mean()
+    return float(
+        weather_multiplier(m["temperature_2m"], m["relative_humidity_2m"], m["cloud_cover"], **kw)
+    )

@@ -65,10 +65,9 @@ def quicklook(path: Path, rgb, labels, valid, bheight, chm) -> None:
     plt.close(fig)
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True)
-    cfg = yaml.safe_load(Path(ap.parse_args().config).read_text())
+def build(cfg: dict) -> dict:
+    """Build all layers for one area (cfg as in configs/data/pilot_old_dhaka.yaml).
+    Also used per routing zone by scripts/build_zones.py. Returns the summary."""
     out = Path(cfg["out_dir"])
     cache = Path(cfg["cache_dir"])
     out.mkdir(parents=True, exist_ok=True)
@@ -99,7 +98,12 @@ def main() -> None:
     s2 = cached(
         "sentinel2",
         lambda: read_sentinel2_composite(
-            g10, cfg["s2_start"], cfg["s2_end"], cfg["s2_max_scene_cloud"], cfg["s2_min_clear"]
+            g10,
+            cfg["s2_start"],
+            cfg["s2_end"],
+            cfg["s2_max_scene_cloud"],
+            cfg["s2_min_clear"],
+            cfg.get("s2_max_scenes"),
         ),
     )
     ob = cached("open_buildings", lambda: read_open_buildings(g2, cfg["year"], cache))
@@ -161,7 +165,7 @@ def main() -> None:
         "osm_water_fraction_2m": float(water.mean()),
         "timings": timings,
     }
-    (out / "summary.json").write_text(json.dumps(summary, indent=2))
+    (out / "summary.json").write_text(json.dumps(summary, indent=2), newline="\n")
     print(
         json.dumps(
             {
@@ -177,6 +181,13 @@ def main() -> None:
             indent=2,
         )
     )
+    return summary
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    build(yaml.safe_load(Path(ap.parse_args().config).read_text()))
 
 
 if __name__ == "__main__":

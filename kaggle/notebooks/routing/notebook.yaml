@@ -1,0 +1,9 @@
+# Kaggle CPU notebook: routing experiments H3-H6 (PLAN.md 6.1) and their statistics.
+slug: ssr-routing
+accelerator: none
+internet: true               # pip install
+datasets: [ssr-code]
+kernels: [ssr-zones-data, ssr-data-splits, ssr-train-convergence, ssr-train-seeds-1-2]
+default_config: configs/routing/experiment.yaml
+# Outputs: routing/<zone>_{routes,jaccard}.csv, <zone>_meta.json;
+# analysis/routing_results.{json,md,png,pdf}
