@@ -198,9 +198,21 @@ def main() -> None:
     elif a.cmd == "status":
         kaggle("kernels", "status", f"{USER}/{a.slug}")
     elif a.cmd == "output":
-        out = ROOT / "results" / "kaggle" / a.slug
+        # Everything goes to git-ignored data/kaggle_output/<slug>; only small text
+        # files (log, json, split lists, yaml) are copied to results/kaggle/<slug>,
+        # which is committed.
+        out = ROOT / "data" / "kaggle_output" / a.slug
         out.mkdir(parents=True, exist_ok=True)
         kaggle("kernels", "output", f"{USER}/{a.slug}", "-p", str(out))
+        keep = ROOT / "results" / "kaggle" / a.slug
+        keep.mkdir(parents=True, exist_ok=True)
+        for f in out.rglob("*"):
+            small = f.is_file() and f.stat().st_size < 2_000_000
+            if small and f.suffix in {".log", ".json", ".txt", ".yaml", ".csv", ".jsonl"}:
+                dst = keep / f.relative_to(out)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dst)
+        print(f"downloaded to {out}; small text files copied to {keep}")
 
 
 if __name__ == "__main__":
