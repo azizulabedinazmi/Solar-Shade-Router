@@ -122,6 +122,35 @@ Ablations: trees off; segmentation update off; weather multiplier off; sun-avers
 - Segmentation: mIoU, per-class IoU, tree F1, building IoU on the 2023 holdout. 3 seeds, mean +/- std.
 - Routing: median and IQR of sunlit-distance reduction and detour. Paired Wilcoxon signed-rank test (ours vs shortest) per zone and hour. Bootstrap 95% CIs over OD pairs. Holm correction across tests.
 
+### 6.1 Routing analysis protocol (fixed 2026-11-29, before any zone routing run)
+This makes sections 3.4 to 3.5, 4 and 6 exact. It changes no hypothesis or threshold. The Old Dhaka pilot (seed 0 trips, fixed weather) is not reused.
+
+**Inputs**
+- Zones: the 4 boxes in `configs/data/zones.yaml`. Walk network = the zone's OSM clip of the Geofabrik 2026-11-27 snapshot, osmnx `walk` filter.
+- OD pairs: 50 per zone, seed 2026, both ends at walk-network nodes at least 300 m inside the zone box, straight-line distance 800 to 2,500 m, a walkable route must exist (otherwise redraw).
+- Hot days: Open-Meteo archive (`best match`), point 23.8103 N, 90.4125 E, 1 March to 31 May of 2024 and of 2025. For each day, the maximum hourly NWS heat index (from temperature_2m and relative_humidity_2m); the 10 days with the highest maximum per year (ties: earlier date). 20 days in total.
+- Weather multiplier w(t) from that day's hourly temperature, humidity and cloud cover at the routing hour; 17:30 is the mean of 17:00 and 18:00.
+- Hours: 09:00, 12:00, 15:00, 17:30 local time. Sun position from pvlib at the zone centre.
+
+**Shade** (2 m grid, per zone, per day and hour)
+- Main: Open Buildings 2023 buildings (presence >= 0.5) + canopy >= 3 m (transmissivity 0.03), 3 m street corridors carved out of buildings, **plus the segmentation update** (section 3.4): 10 m cells that the U-Net (mean softmax of the 3 trained seeds) labels building, where Open Buildings has no building pixel in the cell, become buildings of the zone's median Open Buildings height (before street carving).
+- Edge sunlit fraction: mean of (1 - shade) over open-ground pixels within 3 m of points every 5 m along the edge (all pixels if a window has no open ground).
+
+**Routes**
+- Shortest (a = 1) and shade-aware (a = 2, w(t) as above) for every pair, day and hour.
+- Ablations, all at a = 2: buildings-only shadows (H6); weather multiplier off (w = 1); segmentation update off; static canopy only (shade = canopy >= 3 m, no sun geometry, same at all hours); shadows cast on a 10 m height raster (block maximum) instead of 2 m. Pareto sweep at 15:00 over a in {1, 1.5, 2, 3, 5}.
+
+**Pair-level outcomes** (per OD pair and hour, mean over the 20 days)
+- Sunlit-distance reduction (%) = 100 x (1 - sunlit_shade / sunlit_shortest) (0 if sunlit_shortest = 0); detour (%) = 100 x (length_shade / length_shortest - 1).
+
+**Hypothesis tests** (pooled over the 4 zones unless stated)
+- **H3:** supported if, at 12:00 **and** at 15:00, median reduction >= 10% and median detour <= 10% (200 pairs). Reported with Wilcoxon signed-rank tests (one-sided, sunlit_shade < sunlit_shortest, pair-level means) per zone and hour, Holm-corrected over the 16 tests.
+- **H4:** per pair and day, edge-set Jaccard of the a = 2 routes at 09:00 and 15:00; pair value = median over days. Supported if at least 20% of pairs have a pair value < 0.7.
+- **H5:** pair-level reduction averaged over 12:00 and 15:00; Uttara vs Old Dhaka, one-sided Mann-Whitney U (Uttara smaller). Supported if p < 0.05 and Uttara's median is lower.
+- **H6:** same averaged reduction with buildings-only shadows; supported if |median_full - median_buildings_only| / median_buildings_only >= 0.25.
+- Every reported median gets a percentile bootstrap 95% CI over OD pairs (10,000 resamples, seed 0).
+- H7 (Google) runs separately, after the author adds the API key as a Kaggle Secret.
+
 ## 7. Compute estimate (est.)
 
 | Item | GPU hours (2x T4) |
