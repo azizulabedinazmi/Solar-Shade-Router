@@ -65,11 +65,22 @@ def main() -> None:
 
     plt.rcParams.update({"font.size": 10})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 3.6), constrained_layout=True)
-    for r, c in zip(runs, COLORS, strict=False):
+    # Colour = model, line style = run (seed). Every run is drawn; one legend entry
+    # per model. (An earlier version zipped runs with 6 colours and dropped runs 7+.)
+    names = list(dict.fromkeys(r["name"] for r in runs))
+    if len(names) > len(COLORS):
+        raise ValueError(f"more models ({len(names)}) than colours ({len(COLORS)})")
+    styles = ["-", "--", ":", "-."]
+    seen: dict[str, int] = {}
+    for r in runs:
+        c = COLORS[names.index(r["name"])]
+        k = seen[r["name"]] = seen.get(r["name"], -1) + 1
+        ls = styles[k % len(styles)]
+        label = r["name"] if k == 0 else None
         cur = r["_curves"]
-        ax1.plot(cur["epoch"], cur["train_loss"], color=c, lw=1.4, label=r["name"])
-        ax2.plot(cur["epoch"], cur["val_miou"], color=c, lw=1.4, label=r["name"])
-        ax2.plot(r["best_epoch"], r["best_val_miou"], "o", color=c, ms=5)
+        ax1.plot(cur["epoch"], cur["train_loss"], color=c, ls=ls, lw=1.2, label=label)
+        ax2.plot(cur["epoch"], cur["val_miou"], color=c, ls=ls, lw=1.2, label=label)
+        ax2.plot(r["best_epoch"], r["best_val_miou"], "o", color=c, ms=4)
     ax1.set(xlabel="epoch", ylabel="training loss (soft CE + Dice)", title="Training loss")
     ax2.set(xlabel="epoch", ylabel="validation mIoU", title="Validation mIoU (dot = best)")
     for ax in (ax1, ax2):

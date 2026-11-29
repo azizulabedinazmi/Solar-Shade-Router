@@ -115,3 +115,14 @@ Decided from label statistics only, before any model was trained. Config `config
   - DeepLabV3+ R50: 0.468 (191) / 127 / 6.09 / 1.30. Per class 0.497, 0.338, 0.367, 0.671.
 - Reading (single seed, validation, not test): 200 epochs is enough; all curves are flat over the last 50+ epochs (the poly schedule also brings the LR to 0). U-Net is ahead of SegFormer by 0.022 val mIoU; one seed cannot say whether that gap is real. A plausible reason if it holds: SegFormer predicts at 1/4 resolution (64 x 64 for a 256 tile, upsampled), which costs detail at 10 m, while U-Net decodes at full resolution. Building IoU is the weakest class for all models (0.34 to 0.40).
 - Test split not touched.
+
+## 2026-11-29: Kaggle `ssr-train-seeds-1-2` COMPLETE; 3 seeds per model (validation only)
+- Started from the queue after about 1 min (15:58); 131 min total. Code 4971cd3 (log), `check_gpus.py` passed, 6 runs (3 models x seeds 1, 2), no errors, no wall-clock stop. GPU quota after: 7.05 h used of 30 h this week.
+- Combined with seed 0 from `ssr-train-convergence`: `figures/seeds_val_summary.{md,json}` (`scripts/aggregate_seeds.py`), curves `figures/curves_all_seeds.{png,pdf,json}` (`scripts/plot_curves.py`).
+- Best-epoch validation mIoU, mean +/- sample std (seeds 0, 1, 2):
+  - U-Net R34: 0.529 +/- 0.005 (0.524, 0.528, 0.535); building 0.401 +/- 0.008
+  - SegFormer-B2: 0.504 +/- 0.002 (0.502, 0.506, 0.504); building 0.369 +/- 0.002
+  - DeepLabV3+ R50: 0.469 +/- 0.001 (0.468, 0.470, 0.468); building 0.339 +/- 0.004
+- Every U-Net seed is above every SegFormer seed (gap of the means 0.025, about 5x the larger std). All 9 runs: samples per GPU [144, 144] every epoch; within 1% of best by epoch 87 to 127.
+- Fixes made while analysing: (1) `plot_curves.py` zipped runs with 6 colours and silently dropped runs 7+; now colour = model, line style = seed, all runs drawn. (2) The Markdown table was written in Windows' cp1252 (± as byte 0xB1); now written as UTF-8.
+- Open decision for the author: PLAN.md names SegFormer-B2 as "ours" in H1, but on validation U-Net is clearly better. Test split still untouched.

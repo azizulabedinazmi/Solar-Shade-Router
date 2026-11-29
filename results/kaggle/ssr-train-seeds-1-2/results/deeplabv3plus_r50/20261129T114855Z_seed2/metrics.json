@@ -1,0 +1,7 @@
+{
+  "best_val_miou": 0.46819272249118316,
+  "last_epoch": 199,
+  "finished": true,
+  "stopped_at_wall_limit": false,
+  "checkpoint_dir": "/kaggle/working/checkpoints/deeplabv3plus_r50/20261129T114855Z_seed2"
+}

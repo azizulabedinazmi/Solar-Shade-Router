@@ -1,0 +1,1547 @@
+[{"stream_name":"stdout","time":0.841929448,"data":"inputs: ['/kaggle/input/notebooks', '/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":6.507002331,"data":"code snapshot: 4971cd3405c11bd4b84e37872d9a38a8d93b8ec6\n"}
+,{"stream_name":"stdout","time":6.535848963,"data":"+ /usr/bin/python3 -m pip install -q --no-deps -e /tmp/ssr\n"}
+,{"stream_name":"stdout","time":12.72381972,"data":"+ /usr/bin/python3 -m pip install -q pvlib python-dotenv segmentation-models-pytorch==0.6.0\n"}
+,{"stream_name":"stdout","time":21.716975928,"data":"+ nvidia-smi\n"}
+,{"stream_name":"stdout","time":21.748847353,"data":"Sun Nov 29 09:58:53 2026       \n"}
+,{"stream_name":"stdout","time":21.748881505,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":21.748890542,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":21.74889735,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":21.748904741,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":21.748911871,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":21.748919064,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":21.748925516,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":21.780212131,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":21.780243969,"data":"| N/A   54C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":21.780250977,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":21.780276474,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":21.780283391,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":21.780290262,"data":"| N/A   53C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":21.780297349,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":21.780302977,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":21.78100492,"data":"\n"}
+,{"stream_name":"stdout","time":21.781025984,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":21.781033047,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":21.781038582,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":21.781045551,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":21.781052603,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":21.782670601,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":21.782710986,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":22.108705671,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/check_gpus.py\n"}
+,{"stream_name":"stderr","time":28.010093726,"data":"W1129 09:58:59.406000 74 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":28.010161847,"data":"W1129 09:58:59.406000 74 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":28.010169491,"data":"W1129 09:58:59.406000 74 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":28.010175891,"data":"W1129 09:58:59.406000 74 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stdout","time":31.722531669,"data":"ranks=2 devices=[0.0, 1.0] fp16 TFLOPS per GPU=[14.799153022709413, 13.10634327232592]\n"}
+,{"stream_name":"stdout","time":31.722573142999998,"data":"OK: both GPUs (Tesla T4) computed and communicated over NCCL.\n"}
+,{"stream_name":"stdout","time":35.569478397,"data":"==== run 0: configs/train/segformer_b2.yaml seed 1\n"}
+,{"stream_name":"stdout","time":35.569513249,"data":"name: segformer_b2\n"}
+,{"stream_name":"stdout","time":35.569520787,"data":"seed: 1\n"}
+,{"stream_name":"stdout","time":35.569527053,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":35.569532868,"data":"model:\n"}
+,{"stream_name":"stdout","time":35.569537953,"data":"  arch: segformer\n"}
+,{"stream_name":"stdout","time":35.569543102,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":35.569548396,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":35.569553667,"data":"  pretrained: nvidia/mit-b2\n"}
+,{"stream_name":"stdout","time":35.569559243,"data":"train:\n"}
+,{"stream_name":"stdout","time":35.569564464,"data":"  epochs: 200\n"}
+,{"stream_name":"stdout","time":35.569569795,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":35.569574979,"data":"  lr: 6.0e-05\n"}
+,{"stream_name":"stdout","time":35.569580442,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":35.569586184,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":35.56959175,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":35.569597214,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":35.569602584,"data":"  max_wall_hours: 3\n"}
+,{"stream_name":"stdout","time":35.569608156,"data":"data:\n"}
+,{"stream_name":"stdout","time":35.569613793,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":35.569619664,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":35.569625774,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":35.569631885,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":35.569637757,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":35.569643359,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":35.569649407,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":35.569667869,"data":"\n"}
+,{"stream_name":"stdout","time":35.569673067,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config_0_segformer_b2_seed1.yaml\n"}
+,{"stream_name":"stderr","time":37.452494146,"data":"W1129 09:59:08.849000 99 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":37.452532863,"data":"W1129 09:59:08.849000 99 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":37.45255007,"data":"W1129 09:59:08.849000 99 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":37.452556106,"data":"W1129 09:59:08.849000 99 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":62.295506593,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":62.303341655,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":62.331316782,"data":"[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":62.376068791,"data":"[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":64.22562128,"data":"\rLoading weights:   0%|          | 0/364 [00:00\u003c?, ?it/s]\rLoading weights:   0%|          | 0/364 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 364/364 [00:00\u003c00:00, 12016.55it/s]\n"}
+,{"stream_name":"stderr","time":64.230341219,"data":"\rLoading weights: 100%|██████████| 364/364 [00:00\u003c00:00, 14587.21it/s]\n"}
+,{"stream_name":"stderr","time":64.269647881,"data":"[transformers] \u001b[1mSegformerForSemanticSegmentation LOAD REPORT\u001b[0m from: nvidia/mit-b2\n"}
+,{"stream_name":"stderr","time":64.269690456,"data":"Key                                                     | Status     | \n"}
+,{"stream_name":"stderr","time":64.269695314,"data":"--------------------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":64.26969921,"data":"classifier.bias                                         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":64.269702954,"data":"classifier.weight                                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":64.269706651,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269710326,"data":"decode_head.batch_norm.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269714183,"data":"decode_head.batch_norm.running_var                      | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269718155,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269721843,"data":"decode_head.batch_norm.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269725488,"data":"decode_head.linear_fuse.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269729326,"data":"decode_head.classifier.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269733019,"data":"decode_head.batch_norm.running_mean                     | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269750905,"data":"decode_head.batch_norm.num_batches_tracked              | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269755018,"data":"decode_head.classifier.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269758689,"data":"\n"}
+,{"stream_name":"stderr","time":64.26976227,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":64.269765811,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":64.269769902,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":64.269773928,"data":"[transformers] \u001b[1mSegformerForSemanticSegmentation LOAD REPORT\u001b[0m from: nvidia/mit-b2\n"}
+,{"stream_name":"stderr","time":64.269778008,"data":"Key                                                     | Status     | \n"}
+,{"stream_name":"stderr","time":64.269781696,"data":"--------------------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":64.269785909,"data":"classifier.weight                                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":64.26978932,"data":"classifier.bias                                         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":64.269793288,"data":"decode_head.classifier.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269796963,"data":"decode_head.batch_norm.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269800898,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269804612,"data":"decode_head.classifier.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269809868,"data":"decode_head.batch_norm.running_var                      | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269813629,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269817515,"data":"decode_head.linear_fuse.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.26982116,"data":"decode_head.batch_norm.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269825146,"data":"decode_head.batch_norm.num_batches_tracked              | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269828653,"data":"decode_head.batch_norm.running_mean                     | MISSING    | \n"}
+,{"stream_name":"stderr","time":64.269832589,"data":"\n"}
+,{"stream_name":"stderr","time":64.269836048,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":64.269839627,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":64.269843522,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":71.991604173,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.\n"}
+,{"stream_name":"stderr","time":71.991652593,"data":"grad.sizes() = [4, 768, 1, 1], strides() = [768, 1, 768, 768]\n"}
+,{"stream_name":"stderr","time":71.991664204,"data":"bucket_view.sizes() = [4, 768, 1, 1], strides() = [768, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:332.)\n"}
+,{"stream_name":"stderr","time":71.991667117,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stderr","time":71.99166959,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.\n"}
+,{"stream_name":"stderr","time":71.991672288,"data":"grad.sizes() = [4, 768, 1, 1], strides() = [768, 1, 768, 768]\n"}
+,{"stream_name":"stderr","time":71.99167456,"data":"bucket_view.sizes() = [4, 768, 1, 1], strides() = [768, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:332.)\n"}
+,{"stream_name":"stderr","time":71.991677138,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stdout","time":77.56292424,"data":"epoch 0 loss 0.8915 val mIoU 0.2998 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":84.678946609,"data":"epoch 1 loss 0.7144 val mIoU 0.4017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":92.10119773,"data":"epoch 2 loss 0.6376 val mIoU 0.4260 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":99.371971947,"data":"epoch 3 loss 0.6194 val mIoU 0.4330 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":106.840163848,"data":"epoch 4 loss 0.6113 val mIoU 0.4401 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":114.350810922,"data":"epoch 5 loss 0.6016 val mIoU 0.4491 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":122.014872213,"data":"epoch 6 loss 0.5764 val mIoU 0.4535 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":129.421690749,"data":"epoch 7 loss 0.5785 val mIoU 0.4598 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":136.847311333,"data":"epoch 8 loss 0.5712 val mIoU 0.4637 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":144.430180561,"data":"epoch 9 loss 0.5763 val mIoU 0.4538 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":151.336393087,"data":"epoch 10 loss 0.5815 val mIoU 0.4670 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":158.71286316,"data":"epoch 11 loss 0.5616 val mIoU 0.4636 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":165.825766947,"data":"epoch 12 loss 0.5586 val mIoU 0.4627 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":172.904584507,"data":"epoch 13 loss 0.5665 val mIoU 0.4749 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":180.306134768,"data":"epoch 14 loss 0.5555 val mIoU 0.4690 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":187.529112033,"data":"epoch 15 loss 0.5444 val mIoU 0.4724 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":194.732463747,"data":"epoch 16 loss 0.5497 val mIoU 0.4740 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":201.61506121,"data":"epoch 17 loss 0.5473 val mIoU 0.4697 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":208.563915903,"data":"epoch 18 loss 0.5575 val mIoU 0.4813 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":216.065878389,"data":"epoch 19 loss 0.5464 val mIoU 0.4718 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":222.92930483,"data":"epoch 20 loss 0.5353 val mIoU 0.4707 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":229.948507221,"data":"epoch 21 loss 0.5485 val mIoU 0.4802 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":236.853105046,"data":"epoch 22 loss 0.5352 val mIoU 0.4801 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":243.827672592,"data":"epoch 23 loss 0.5436 val mIoU 0.4795 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":250.65517347,"data":"epoch 24 loss 0.5446 val mIoU 0.4759 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":257.638098101,"data":"epoch 25 loss 0.5370 val mIoU 0.4850 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":264.949084219,"data":"epoch 26 loss 0.5407 val mIoU 0.4827 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":271.811049554,"data":"epoch 27 loss 0.5281 val mIoU 0.4817 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":278.729544489,"data":"epoch 28 loss 0.5376 val mIoU 0.4816 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":285.710060917,"data":"epoch 29 loss 0.5460 val mIoU 0.4812 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":292.536318349,"data":"epoch 30 loss 0.5394 val mIoU 0.4825 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":299.317822647,"data":"epoch 31 loss 0.5397 val mIoU 0.4875 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":306.697847919,"data":"epoch 32 loss 0.5270 val mIoU 0.4863 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":313.644804837,"data":"epoch 33 loss 0.5314 val mIoU 0.4853 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":320.657147195,"data":"epoch 34 loss 0.5145 val mIoU 0.4828 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":327.460473486,"data":"epoch 35 loss 0.5407 val mIoU 0.4904 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":334.888630512,"data":"epoch 36 loss 0.5337 val mIoU 0.4851 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":341.73557051,"data":"epoch 37 loss 0.5273 val mIoU 0.4839 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":348.657959126,"data":"epoch 38 loss 0.5254 val mIoU 0.4890 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":355.619761613,"data":"epoch 39 loss 0.5196 val mIoU 0.4893 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":362.486087682,"data":"epoch 40 loss 0.5246 val mIoU 0.4891 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":369.336040083,"data":"epoch 41 loss 0.5185 val mIoU 0.4847 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":376.235439404,"data":"epoch 42 loss 0.5304 val mIoU 0.4891 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":383.21597624,"data":"epoch 43 loss 0.5215 val mIoU 0.4897 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":390.228817666,"data":"epoch 44 loss 0.5238 val mIoU 0.4914 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":397.733888299,"data":"epoch 45 loss 0.5272 val mIoU 0.4885 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":404.698941134,"data":"epoch 46 loss 0.5201 val mIoU 0.4913 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":411.647105934,"data":"epoch 47 loss 0.5069 val mIoU 0.4839 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":418.550079306,"data":"epoch 48 loss 0.5142 val mIoU 0.4888 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":425.476045298,"data":"epoch 49 loss 0.5144 val mIoU 0.4891 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":432.39134667,"data":"epoch 50 loss 0.5199 val mIoU 0.4867 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":439.3034943,"data":"epoch 51 loss 0.5094 val mIoU 0.4914 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":446.817235903,"data":"epoch 52 loss 0.5267 val mIoU 0.4925 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":454.217091533,"data":"epoch 53 loss 0.5226 val mIoU 0.4934 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":461.510809965,"data":"epoch 54 loss 0.5020 val mIoU 0.4923 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":468.520575916,"data":"epoch 55 loss 0.5154 val mIoU 0.4889 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":475.480041261,"data":"epoch 56 loss 0.5217 val mIoU 0.4933 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":482.42874606,"data":"epoch 57 loss 0.5188 val mIoU 0.4871 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":489.276820519,"data":"epoch 58 loss 0.5310 val mIoU 0.4944 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":496.747193206,"data":"epoch 59 loss 0.5307 val mIoU 0.4927 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":503.723390923,"data":"epoch 60 loss 0.5039 val mIoU 0.4940 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":510.612200483,"data":"epoch 61 loss 0.5133 val mIoU 0.4917 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":517.500219747,"data":"epoch 62 loss 0.5133 val mIoU 0.4931 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":524.438771132,"data":"epoch 63 loss 0.5082 val mIoU 0.4952 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":531.749810447,"data":"epoch 64 loss 0.5271 val mIoU 0.4959 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":539.096159851,"data":"epoch 65 loss 0.4984 val mIoU 0.4968 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":546.576734942,"data":"epoch 66 loss 0.4973 val mIoU 0.4968 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":553.874240175,"data":"epoch 67 loss 0.5196 val mIoU 0.4889 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":560.771387337,"data":"epoch 68 loss 0.5052 val mIoU 0.4925 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":567.63140013,"data":"epoch 69 loss 0.5104 val mIoU 0.4967 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":574.689344877,"data":"epoch 70 loss 0.5054 val mIoU 0.4986 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":582.104086843,"data":"epoch 71 loss 0.5190 val mIoU 0.4974 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":589.040809424,"data":"epoch 72 loss 0.5177 val mIoU 0.4959 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":595.998708117,"data":"epoch 73 loss 0.5052 val mIoU 0.4954 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":602.91857519,"data":"epoch 74 loss 0.5126 val mIoU 0.4956 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":609.776583524,"data":"epoch 75 loss 0.5026 val mIoU 0.4955 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":616.75292331,"data":"epoch 76 loss 0.5145 val mIoU 0.4964 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":623.772192441,"data":"epoch 77 loss 0.5009 val mIoU 0.4976 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":630.743017759,"data":"epoch 78 loss 0.5011 val mIoU 0.4972 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":637.635019151,"data":"epoch 79 loss 0.5228 val mIoU 0.4970 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":644.600124024,"data":"epoch 80 loss 0.4944 val mIoU 0.4972 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":651.608412899,"data":"epoch 81 loss 0.4984 val mIoU 0.4984 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":658.386036131,"data":"epoch 82 loss 0.5153 val mIoU 0.4988 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":665.908135511,"data":"epoch 83 loss 0.4971 val mIoU 0.4963 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":672.931236513,"data":"epoch 84 loss 0.5119 val mIoU 0.4948 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":679.838123619,"data":"epoch 85 loss 0.5100 val mIoU 0.4970 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":686.769039721,"data":"epoch 86 loss 0.4894 val mIoU 0.4949 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":693.762805144,"data":"epoch 87 loss 0.4971 val mIoU 0.5008 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":701.278370728,"data":"epoch 88 loss 0.5095 val mIoU 0.4979 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":708.272863091,"data":"epoch 89 loss 0.5063 val mIoU 0.4971 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":715.234923551,"data":"epoch 90 loss 0.5075 val mIoU 0.4976 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":722.229885346,"data":"epoch 91 loss 0.4974 val mIoU 0.5003 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":729.104698878,"data":"epoch 92 loss 0.5023 val mIoU 0.4982 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":736.062192443,"data":"epoch 93 loss 0.4971 val mIoU 0.4981 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":742.966230395,"data":"epoch 94 loss 0.5036 val mIoU 0.5010 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":750.319580045,"data":"epoch 95 loss 0.4979 val mIoU 0.4999 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":757.291133861,"data":"epoch 96 loss 0.4838 val mIoU 0.4999 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":764.342478045,"data":"epoch 97 loss 0.4972 val mIoU 0.5008 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":771.287121333,"data":"epoch 98 loss 0.4974 val mIoU 0.4995 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":778.140905206,"data":"epoch 99 loss 0.5054 val mIoU 0.4986 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":785.198555524,"data":"epoch 100 loss 0.5111 val mIoU 0.4986 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":792.072476132,"data":"epoch 101 loss 0.5108 val mIoU 0.4985 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":798.994039916,"data":"epoch 102 loss 0.5033 val mIoU 0.5005 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":806.012409495,"data":"epoch 103 loss 0.5244 val mIoU 0.4993 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":812.968070395,"data":"epoch 104 loss 0.4976 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":819.880738198,"data":"epoch 105 loss 0.4951 val mIoU 0.5000 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":826.82187785,"data":"epoch 106 loss 0.5078 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":834.281035345,"data":"epoch 107 loss 0.5144 val mIoU 0.5002 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":841.407725513,"data":"epoch 108 loss 0.5051 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":848.28045123,"data":"epoch 109 loss 0.5143 val mIoU 0.4987 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":855.291042584,"data":"epoch 110 loss 0.5078 val mIoU 0.5020 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":862.31935213,"data":"epoch 111 loss 0.5046 val mIoU 0.4977 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":869.459665104,"data":"epoch 112 loss 0.4937 val mIoU 0.5010 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":876.567194497,"data":"epoch 113 loss 0.4972 val mIoU 0.5029 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":884.123103874,"data":"epoch 114 loss 0.5142 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":891.009782134,"data":"epoch 115 loss 0.5053 val mIoU 0.4990 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":897.908388875,"data":"epoch 116 loss 0.5059 val mIoU 0.4988 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":904.999881962,"data":"epoch 117 loss 0.5090 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":911.871457585,"data":"epoch 118 loss 0.4937 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":918.714933118,"data":"epoch 119 loss 0.4947 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":925.695124182,"data":"epoch 120 loss 0.4889 val mIoU 0.5005 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":932.676881811,"data":"epoch 121 loss 0.4983 val mIoU 0.4983 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":939.479250516,"data":"epoch 122 loss 0.4936 val mIoU 0.5013 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":946.423063787,"data":"epoch 123 loss 0.5016 val mIoU 0.5010 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":953.345416148,"data":"epoch 124 loss 0.5056 val mIoU 0.5013 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":960.249401286,"data":"epoch 125 loss 0.4982 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":967.092160051,"data":"epoch 126 loss 0.5014 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":974.505010736,"data":"epoch 127 loss 0.4895 val mIoU 0.5030 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":981.484106547,"data":"epoch 128 loss 0.4940 val mIoU 0.5025 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":988.378456806,"data":"epoch 129 loss 0.4999 val mIoU 0.5018 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":995.351362292,"data":"epoch 130 loss 0.4858 val mIoU 0.5023 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1002.310462743,"data":"epoch 131 loss 0.4952 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1009.278986831,"data":"epoch 132 loss 0.4926 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1016.264053262,"data":"epoch 133 loss 0.4953 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1023.17277083,"data":"epoch 134 loss 0.5057 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1030.187248175,"data":"epoch 135 loss 0.4893 val mIoU 0.5024 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1037.25539966,"data":"epoch 136 loss 0.4954 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1044.333088796,"data":"epoch 137 loss 0.4948 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1051.820297906,"data":"epoch 138 loss 0.4816 val mIoU 0.5024 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1058.712362157,"data":"epoch 139 loss 0.5003 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1065.726715735,"data":"epoch 140 loss 0.5105 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1072.688220836,"data":"epoch 141 loss 0.5038 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1079.684214388,"data":"epoch 142 loss 0.5104 val mIoU 0.5029 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1086.672825294,"data":"epoch 143 loss 0.5049 val mIoU 0.5022 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1093.577638813,"data":"epoch 144 loss 0.4989 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1100.534583401,"data":"epoch 145 loss 0.4990 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1108.099694673,"data":"epoch 146 loss 0.5107 val mIoU 0.5029 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1115.148321531,"data":"epoch 147 loss 0.5009 val mIoU 0.5038 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1122.627676225,"data":"epoch 148 loss 0.4945 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1129.556328504,"data":"epoch 149 loss 0.4948 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1136.666507753,"data":"epoch 150 loss 0.4934 val mIoU 0.5003 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1143.731028159,"data":"epoch 151 loss 0.4984 val mIoU 0.5035 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1150.789823752,"data":"epoch 152 loss 0.4871 val mIoU 0.5046 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1158.385919509,"data":"epoch 153 loss 0.5024 val mIoU 0.5039 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1165.480048992,"data":"epoch 154 loss 0.4742 val mIoU 0.5036 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1172.582471993,"data":"epoch 155 loss 0.4899 val mIoU 0.5038 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1179.591153945,"data":"epoch 156 loss 0.4885 val mIoU 0.5037 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1186.672776956,"data":"epoch 157 loss 0.5048 val mIoU 0.5036 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1193.632310012,"data":"epoch 158 loss 0.5082 val mIoU 0.5045 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1200.672167049,"data":"epoch 159 loss 0.4966 val mIoU 0.5038 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1207.677840858,"data":"epoch 160 loss 0.5011 val mIoU 0.5040 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1214.706934106,"data":"epoch 161 loss 0.4861 val mIoU 0.5039 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1221.783385564,"data":"epoch 162 loss 0.4888 val mIoU 0.5045 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1228.834537016,"data":"epoch 163 loss 0.5070 val mIoU 0.5043 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1235.923080324,"data":"epoch 164 loss 0.5082 val mIoU 0.5039 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1242.920855616,"data":"epoch 165 loss 0.4939 val mIoU 0.5044 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1249.84965762,"data":"epoch 166 loss 0.4928 val mIoU 0.5042 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1256.834339598,"data":"epoch 167 loss 0.5030 val mIoU 0.5044 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1263.872649636,"data":"epoch 168 loss 0.4876 val mIoU 0.5039 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1270.827849742,"data":"epoch 169 loss 0.4867 val mIoU 0.5041 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1277.781363028,"data":"epoch 170 loss 0.4935 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1284.829714132,"data":"epoch 171 loss 0.4848 val mIoU 0.5035 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1291.843690634,"data":"epoch 172 loss 0.4938 val mIoU 0.5052 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1299.320034956,"data":"epoch 173 loss 0.4892 val mIoU 0.5046 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1306.413462748,"data":"epoch 174 loss 0.4932 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1313.482880638,"data":"epoch 175 loss 0.4961 val mIoU 0.5037 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1320.506111772,"data":"epoch 176 loss 0.4919 val mIoU 0.5048 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1327.614404167,"data":"epoch 177 loss 0.5087 val mIoU 0.5045 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1334.703753297,"data":"epoch 178 loss 0.4915 val mIoU 0.5053 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1342.246233042,"data":"epoch 179 loss 0.5076 val mIoU 0.5057 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1349.782891578,"data":"epoch 180 loss 0.4976 val mIoU 0.5051 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1356.823315565,"data":"epoch 181 loss 0.4947 val mIoU 0.5047 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1363.790497353,"data":"epoch 182 loss 0.4835 val mIoU 0.5047 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1370.733998648,"data":"epoch 183 loss 0.5006 val mIoU 0.5039 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1377.662052632,"data":"epoch 184 loss 0.5049 val mIoU 0.5043 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1384.657006965,"data":"epoch 185 loss 0.4953 val mIoU 0.5044 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1391.647800201,"data":"epoch 186 loss 0.4886 val mIoU 0.5043 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1398.716818399,"data":"epoch 187 loss 0.4966 val mIoU 0.5048 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1405.8228296,"data":"epoch 188 loss 0.5006 val mIoU 0.5045 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1412.945323872,"data":"epoch 189 loss 0.5044 val mIoU 0.5048 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1419.958849324,"data":"epoch 190 loss 0.5019 val mIoU 0.5048 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1427.05988669,"data":"epoch 191 loss 0.4979 val mIoU 0.5053 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1434.108810881,"data":"epoch 192 loss 0.4956 val mIoU 0.5049 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1441.100175064,"data":"epoch 193 loss 0.4971 val mIoU 0.5042 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1448.182431775,"data":"epoch 194 loss 0.4930 val mIoU 0.5033 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1455.164076578,"data":"epoch 195 loss 0.4733 val mIoU 0.5042 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1462.174436442,"data":"epoch 196 loss 0.4989 val mIoU 0.5043 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1469.163897967,"data":"epoch 197 loss 0.5059 val mIoU 0.5045 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1476.264244827,"data":"epoch 198 loss 0.4986 val mIoU 0.5044 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1483.26177517,"data":"epoch 199 loss 0.4865 val mIoU 0.5052 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1488.027156569,"data":"==== run 1: configs/train/segformer_b2.yaml seed 2\n"}
+,{"stream_name":"stdout","time":1488.027188382,"data":"name: segformer_b2\n"}
+,{"stream_name":"stdout","time":1488.027191897,"data":"seed: 2\n"}
+,{"stream_name":"stdout","time":1488.027194717,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":1488.027197181,"data":"model:\n"}
+,{"stream_name":"stdout","time":1488.027199928,"data":"  arch: segformer\n"}
+,{"stream_name":"stdout","time":1488.027216262,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":1488.027220303,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":1488.02722489,"data":"  pretrained: nvidia/mit-b2\n"}
+,{"stream_name":"stdout","time":1488.027228819,"data":"train:\n"}
+,{"stream_name":"stdout","time":1488.027232539,"data":"  epochs: 200\n"}
+,{"stream_name":"stdout","time":1488.027236465,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":1488.027239953,"data":"  lr: 6.0e-05\n"}
+,{"stream_name":"stdout","time":1488.027243423,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":1488.02724681,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":1488.027250203,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":1488.027253491,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":1488.027257405,"data":"  max_wall_hours: 3\n"}
+,{"stream_name":"stdout","time":1488.027297031,"data":"data:\n"}
+,{"stream_name":"stdout","time":1488.027301831,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":1488.027311792,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":1488.027314528,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":1488.02731693,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":1488.027319519,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":1488.027322259,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":1488.027324636,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":1488.027327168,"data":"\n"}
+,{"stream_name":"stdout","time":1488.02732955,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config_1_segformer_b2_seed2.yaml\n"}
+,{"stream_name":"stderr","time":1490.018975522,"data":"W1129 10:23:21.415000 14572 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":1490.019000862,"data":"W1129 10:23:21.415000 14572 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1490.019007259,"data":"W1129 10:23:21.415000 14572 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":1490.019012652,"data":"W1129 10:23:21.415000 14572 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":1500.38225466,"data":"[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":1500.39919891,"data":"[transformers] You passed `num_labels=4` which is incompatible to the `id2label` map of length `1000`.\n"}
+,{"stream_name":"stderr","time":1500.401792275,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1500.477680023,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1500.927158331,"data":"\rLoading weights:   0%|          | 0/364 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 364/364 [00:00\u003c00:00, 9418.66it/s]\n"}
+,{"stream_name":"stderr","time":1500.980805886,"data":"[transformers] \u001b[1mSegformerForSemanticSegmentation LOAD REPORT\u001b[0m from: nvidia/mit-b2\n"}
+,{"stream_name":"stderr","time":1500.980836969,"data":"Key                                                     | Status     | \n"}
+,{"stream_name":"stderr","time":1500.980842518,"data":"--------------------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":1500.980846614,"data":"classifier.weight                                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":1500.98085072,"data":"classifier.bias                                         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":1500.98085474,"data":"decode_head.batch_norm.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980858718,"data":"decode_head.classifier.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980863404,"data":"decode_head.classifier.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.98086786,"data":"decode_head.batch_norm.running_var                      | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980872142,"data":"decode_head.linear_fuse.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980876231,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980880281,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980884332,"data":"decode_head.batch_norm.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980888295,"data":"decode_head.batch_norm.running_mean                     | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980892237,"data":"decode_head.batch_norm.num_batches_tracked              | MISSING    | \n"}
+,{"stream_name":"stderr","time":1500.980896216,"data":"\n"}
+,{"stream_name":"stderr","time":1500.980899961,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":1500.98090384,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":1500.980908545,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":1501.035424879,"data":"\rLoading weights:   0%|          | 0/364 [00:00\u003c?, ?it/s]\rLoading weights: 100%|██████████| 364/364 [00:00\u003c00:00, 9339.61it/s]\n"}
+,{"stream_name":"stderr","time":1501.074533131,"data":"[transformers] \u001b[1mSegformerForSemanticSegmentation LOAD REPORT\u001b[0m from: nvidia/mit-b2\n"}
+,{"stream_name":"stderr","time":1501.074559928,"data":"Key                                                     | Status     | \n"}
+,{"stream_name":"stderr","time":1501.074597202,"data":"--------------------------------------------------------+------------+-\n"}
+,{"stream_name":"stderr","time":1501.074601737,"data":"classifier.weight                                       | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":1501.074605467,"data":"classifier.bias                                         | UNEXPECTED | \n"}
+,{"stream_name":"stderr","time":1501.07460897,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.weight | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.07461252,"data":"decode_head.classifier.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074617656,"data":"decode_head.linear_projections.{0, 1, 2, 3}.proj.bias   | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074624639,"data":"decode_head.batch_norm.running_mean                     | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074627028,"data":"decode_head.batch_norm.running_var                      | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074629409,"data":"decode_head.batch_norm.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074631752,"data":"decode_head.batch_norm.num_batches_tracked              | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074634162,"data":"decode_head.linear_fuse.weight                          | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074636515,"data":"decode_head.batch_norm.weight                           | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074638868,"data":"decode_head.classifier.bias                             | MISSING    | \n"}
+,{"stream_name":"stderr","time":1501.074641234,"data":"\n"}
+,{"stream_name":"stderr","time":1501.074643596,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":1501.074645923,"data":"- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n"}
+,{"stream_name":"stderr","time":1501.074648816,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":1504.758856422,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.\n"}
+,{"stream_name":"stderr","time":1504.758892653,"data":"grad.sizes() = [4, 768, 1, 1], strides() = [768, 1, 768, 768]\n"}
+,{"stream_name":"stderr","time":1504.758897361,"data":"bucket_view.sizes() = [4, 768, 1, 1], strides() = [768, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:332.)\n"}
+,{"stream_name":"stderr","time":1504.758901234,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stderr","time":1504.787728471,"data":"/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py:869: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.\n"}
+,{"stream_name":"stderr","time":1504.787759084,"data":"grad.sizes() = [4, 768, 1, 1], strides() = [768, 1, 768, 768]\n"}
+,{"stream_name":"stderr","time":1504.787763617,"data":"bucket_view.sizes() = [4, 768, 1, 1], strides() = [768, 1, 1, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:332.)\n"}
+,{"stream_name":"stderr","time":1504.78776781,"data":"  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n"}
+,{"stream_name":"stdout","time":1509.508217646,"data":"epoch 0 loss 0.9550 val mIoU 0.3063 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1516.713977859,"data":"epoch 1 loss 0.7456 val mIoU 0.3809 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1524.056741704,"data":"epoch 2 loss 0.6702 val mIoU 0.4141 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1531.517079856,"data":"epoch 3 loss 0.6340 val mIoU 0.4308 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1539.051126488,"data":"epoch 4 loss 0.6186 val mIoU 0.4468 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1546.654741395,"data":"epoch 5 loss 0.5893 val mIoU 0.4476 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1554.090055071,"data":"epoch 6 loss 0.5887 val mIoU 0.4358 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1561.01622111,"data":"epoch 7 loss 0.5782 val mIoU 0.4586 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1568.528406069,"data":"epoch 8 loss 0.5828 val mIoU 0.4461 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1575.679923435,"data":"epoch 9 loss 0.5882 val mIoU 0.4620 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1583.135169721,"data":"epoch 10 loss 0.5672 val mIoU 0.4668 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1590.575558184,"data":"epoch 11 loss 0.5597 val mIoU 0.4580 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1597.504182088,"data":"epoch 12 loss 0.5679 val mIoU 0.4731 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1604.98835558,"data":"epoch 13 loss 0.5588 val mIoU 0.4735 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1612.4760157,"data":"epoch 14 loss 0.5462 val mIoU 0.4752 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1619.980087885,"data":"epoch 15 loss 0.5514 val mIoU 0.4727 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1627.021735533,"data":"epoch 16 loss 0.5472 val mIoU 0.4782 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1634.479357733,"data":"epoch 17 loss 0.5573 val mIoU 0.4746 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1641.435852164,"data":"epoch 18 loss 0.5488 val mIoU 0.4758 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1648.328226991,"data":"epoch 19 loss 0.5371 val mIoU 0.4681 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1655.378300074,"data":"epoch 20 loss 0.5499 val mIoU 0.4769 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1662.390269187,"data":"epoch 21 loss 0.5374 val mIoU 0.4741 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1669.311624949,"data":"epoch 22 loss 0.5446 val mIoU 0.4842 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1676.729771232,"data":"epoch 23 loss 0.5446 val mIoU 0.4872 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1684.320368818,"data":"epoch 24 loss 0.5369 val mIoU 0.4845 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1691.358653359,"data":"epoch 25 loss 0.5405 val mIoU 0.4860 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1698.231349079,"data":"epoch 26 loss 0.5312 val mIoU 0.4755 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1705.293012947,"data":"epoch 27 loss 0.5381 val mIoU 0.4752 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1712.338884061,"data":"epoch 28 loss 0.5467 val mIoU 0.4781 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1719.443975076,"data":"epoch 29 loss 0.5395 val mIoU 0.4815 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1726.478841921,"data":"epoch 30 loss 0.5395 val mIoU 0.4897 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1734.001099767,"data":"epoch 31 loss 0.5273 val mIoU 0.4863 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1740.961861536,"data":"epoch 32 loss 0.5320 val mIoU 0.4879 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1747.922820783,"data":"epoch 33 loss 0.5134 val mIoU 0.4851 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1754.989966043,"data":"epoch 34 loss 0.5410 val mIoU 0.4890 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1762.058136931,"data":"epoch 35 loss 0.5331 val mIoU 0.4867 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1769.086149451,"data":"epoch 36 loss 0.5288 val mIoU 0.4818 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1776.150934292,"data":"epoch 37 loss 0.5249 val mIoU 0.4898 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1783.799324794,"data":"epoch 38 loss 0.5186 val mIoU 0.4891 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1790.888657688,"data":"epoch 39 loss 0.5249 val mIoU 0.4889 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1798.056120817,"data":"epoch 40 loss 0.5190 val mIoU 0.4895 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1805.034759274,"data":"epoch 41 loss 0.5297 val mIoU 0.4898 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1812.597503326,"data":"epoch 42 loss 0.5207 val mIoU 0.4919 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1820.1276223,"data":"epoch 43 loss 0.5246 val mIoU 0.4934 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1827.673774139,"data":"epoch 44 loss 0.5294 val mIoU 0.4839 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1834.850896255,"data":"epoch 45 loss 0.5205 val mIoU 0.4929 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1841.932630197,"data":"epoch 46 loss 0.5066 val mIoU 0.4866 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1848.928518614,"data":"epoch 47 loss 0.5132 val mIoU 0.4859 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1855.924938172,"data":"epoch 48 loss 0.5149 val mIoU 0.4913 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1862.95883559,"data":"epoch 49 loss 0.5200 val mIoU 0.4865 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1870.012045596,"data":"epoch 50 loss 0.5089 val mIoU 0.4928 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1877.041904601,"data":"epoch 51 loss 0.5269 val mIoU 0.4895 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1884.009504542,"data":"epoch 52 loss 0.5225 val mIoU 0.4889 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1890.954390711,"data":"epoch 53 loss 0.5019 val mIoU 0.4816 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1897.912146859,"data":"epoch 54 loss 0.5157 val mIoU 0.4774 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1905.045302774,"data":"epoch 55 loss 0.5211 val mIoU 0.4966 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1912.555528897,"data":"epoch 56 loss 0.5194 val mIoU 0.4875 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1919.47480411,"data":"epoch 57 loss 0.5318 val mIoU 0.4936 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1926.505215896,"data":"epoch 58 loss 0.5304 val mIoU 0.4936 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1933.464852111,"data":"epoch 59 loss 0.5029 val mIoU 0.4947 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1940.423634158,"data":"epoch 60 loss 0.5116 val mIoU 0.4959 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1947.457198772,"data":"epoch 61 loss 0.5135 val mIoU 0.4892 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1954.53980132,"data":"epoch 62 loss 0.5093 val mIoU 0.4958 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1961.686167069,"data":"epoch 63 loss 0.5270 val mIoU 0.4954 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1968.684029175,"data":"epoch 64 loss 0.4987 val mIoU 0.4979 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1976.185541727,"data":"epoch 65 loss 0.4970 val mIoU 0.4973 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1983.296205598,"data":"epoch 66 loss 0.5192 val mIoU 0.4924 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1990.349876046,"data":"epoch 67 loss 0.5054 val mIoU 0.4905 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":1997.414774004,"data":"epoch 68 loss 0.5095 val mIoU 0.4925 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2004.455959025,"data":"epoch 69 loss 0.5047 val mIoU 0.4953 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2011.433777977,"data":"epoch 70 loss 0.5190 val mIoU 0.4981 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2019.075737493,"data":"epoch 71 loss 0.5171 val mIoU 0.4970 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2026.131005442,"data":"epoch 72 loss 0.5049 val mIoU 0.4971 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2033.21238665,"data":"epoch 73 loss 0.5114 val mIoU 0.4907 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2040.22685673,"data":"epoch 74 loss 0.5022 val mIoU 0.4963 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2047.279152721,"data":"epoch 75 loss 0.5133 val mIoU 0.4977 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2054.373855708,"data":"epoch 76 loss 0.5019 val mIoU 0.4970 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2061.364465515,"data":"epoch 77 loss 0.5008 val mIoU 0.4967 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2068.351942044,"data":"epoch 78 loss 0.5247 val mIoU 0.4910 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2075.48113098,"data":"epoch 79 loss 0.4945 val mIoU 0.4944 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2082.536910008,"data":"epoch 80 loss 0.4988 val mIoU 0.4972 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2089.53809814,"data":"epoch 81 loss 0.5151 val mIoU 0.4990 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2097.130149822,"data":"epoch 82 loss 0.4960 val mIoU 0.4989 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2104.200248008,"data":"epoch 83 loss 0.5120 val mIoU 0.4929 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2111.151232473,"data":"epoch 84 loss 0.5101 val mIoU 0.4974 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2118.270846777,"data":"epoch 85 loss 0.4883 val mIoU 0.4944 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2125.286799767,"data":"epoch 86 loss 0.4961 val mIoU 0.4977 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2132.302930229,"data":"epoch 87 loss 0.5085 val mIoU 0.4962 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2139.294581113,"data":"epoch 88 loss 0.5061 val mIoU 0.4948 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2146.428666692,"data":"epoch 89 loss 0.5062 val mIoU 0.4935 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2153.550157958,"data":"epoch 90 loss 0.4969 val mIoU 0.4990 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2161.110810217,"data":"epoch 91 loss 0.5015 val mIoU 0.4982 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2168.200962837,"data":"epoch 92 loss 0.4956 val mIoU 0.4971 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2175.319647387,"data":"epoch 93 loss 0.5026 val mIoU 0.4990 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2182.334578306,"data":"epoch 94 loss 0.4974 val mIoU 0.4987 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2189.249728831,"data":"epoch 95 loss 0.4843 val mIoU 0.4980 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2196.252427193,"data":"epoch 96 loss 0.4966 val mIoU 0.4992 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2203.866290003,"data":"epoch 97 loss 0.4979 val mIoU 0.4956 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2210.8777081,"data":"epoch 98 loss 0.5057 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2218.511667185,"data":"epoch 99 loss 0.5114 val mIoU 0.4980 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2225.59672767,"data":"epoch 100 loss 0.5114 val mIoU 0.4979 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2232.73309736,"data":"epoch 101 loss 0.5037 val mIoU 0.4999 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2240.175503197,"data":"epoch 102 loss 0.5239 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2247.367274373,"data":"epoch 103 loss 0.4974 val mIoU 0.4981 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2254.532585473,"data":"epoch 104 loss 0.4950 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2262.297364854,"data":"epoch 105 loss 0.5077 val mIoU 0.5019 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2269.86260315,"data":"epoch 106 loss 0.5154 val mIoU 0.4993 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2276.85507234,"data":"epoch 107 loss 0.5039 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2283.965178706,"data":"epoch 108 loss 0.5137 val mIoU 0.4985 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2291.084575237,"data":"epoch 109 loss 0.5070 val mIoU 0.5016 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2298.327391723,"data":"epoch 110 loss 0.5044 val mIoU 0.4978 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2305.498704875,"data":"epoch 111 loss 0.4930 val mIoU 0.4994 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2312.550014001,"data":"epoch 112 loss 0.4969 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2320.178592853,"data":"epoch 113 loss 0.5144 val mIoU 0.5011 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2327.422489015,"data":"epoch 114 loss 0.5052 val mIoU 0.4995 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2334.526016057,"data":"epoch 115 loss 0.5059 val mIoU 0.4977 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2341.624357633,"data":"epoch 116 loss 0.5095 val mIoU 0.4999 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2348.698838447,"data":"epoch 117 loss 0.4934 val mIoU 0.4998 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2355.890944844,"data":"epoch 118 loss 0.4952 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2363.063216472,"data":"epoch 119 loss 0.4887 val mIoU 0.4980 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2370.222200107,"data":"epoch 120 loss 0.4980 val mIoU 0.4992 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2377.342034764,"data":"epoch 121 loss 0.4932 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2384.444686737,"data":"epoch 122 loss 0.5011 val mIoU 0.5007 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2391.635137979,"data":"epoch 123 loss 0.5052 val mIoU 0.4990 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2398.698439439,"data":"epoch 124 loss 0.4975 val mIoU 0.5007 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2405.797806821,"data":"epoch 125 loss 0.5014 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2412.933525118,"data":"epoch 126 loss 0.4893 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2420.106977012,"data":"epoch 127 loss 0.4943 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2427.22547405,"data":"epoch 128 loss 0.4990 val mIoU 0.5000 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2434.337829459,"data":"epoch 129 loss 0.4851 val mIoU 0.5019 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2441.487784288,"data":"epoch 130 loss 0.4942 val mIoU 0.5014 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2448.58016693,"data":"epoch 131 loss 0.4927 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2456.201111212,"data":"epoch 132 loss 0.4946 val mIoU 0.5014 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2463.295151196,"data":"epoch 133 loss 0.5048 val mIoU 0.5013 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2470.267036219,"data":"epoch 134 loss 0.4899 val mIoU 0.4988 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2477.35397035,"data":"epoch 135 loss 0.4949 val mIoU 0.5019 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2484.414445414,"data":"epoch 136 loss 0.4941 val mIoU 0.5025 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2491.943922693,"data":"epoch 137 loss 0.4816 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2499.042878837,"data":"epoch 138 loss 0.5003 val mIoU 0.5023 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2506.159171672,"data":"epoch 139 loss 0.5097 val mIoU 0.5024 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2513.493209826,"data":"epoch 140 loss 0.5037 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2520.542565019,"data":"epoch 141 loss 0.5094 val mIoU 0.5029 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2528.270337782,"data":"epoch 142 loss 0.5042 val mIoU 0.4996 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2535.342129712,"data":"epoch 143 loss 0.4983 val mIoU 0.5015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2542.333224623,"data":"epoch 144 loss 0.4988 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2549.261230536,"data":"epoch 145 loss 0.5105 val mIoU 0.5019 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2556.419483463,"data":"epoch 146 loss 0.5009 val mIoU 0.5011 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2563.565442127,"data":"epoch 147 loss 0.4946 val mIoU 0.5008 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2570.560109963,"data":"epoch 148 loss 0.4940 val mIoU 0.5016 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2577.617996792,"data":"epoch 149 loss 0.4924 val mIoU 0.5004 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2584.67244126,"data":"epoch 150 loss 0.4981 val mIoU 0.5023 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2591.731751427,"data":"epoch 151 loss 0.4867 val mIoU 0.5027 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2598.784750048,"data":"epoch 152 loss 0.5022 val mIoU 0.5035 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2606.546154932,"data":"epoch 153 loss 0.4738 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2613.71212424,"data":"epoch 154 loss 0.4894 val mIoU 0.5035 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2620.73657862,"data":"epoch 155 loss 0.4876 val mIoU 0.5019 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2627.905218742,"data":"epoch 156 loss 0.5048 val mIoU 0.5024 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2634.998130053,"data":"epoch 157 loss 0.5075 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2642.024119746,"data":"epoch 158 loss 0.4957 val mIoU 0.5013 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2649.085886275,"data":"epoch 159 loss 0.5013 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2656.295021437,"data":"epoch 160 loss 0.4854 val mIoU 0.5020 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2663.412408012,"data":"epoch 161 loss 0.4886 val mIoU 0.5025 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2670.462178321,"data":"epoch 162 loss 0.5064 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2677.622202291,"data":"epoch 163 loss 0.5085 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2684.740669323,"data":"epoch 164 loss 0.4934 val mIoU 0.5027 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2691.770569346,"data":"epoch 165 loss 0.4928 val mIoU 0.5042 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2699.375722929,"data":"epoch 166 loss 0.5025 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2706.54607203,"data":"epoch 167 loss 0.4866 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2713.68730072,"data":"epoch 168 loss 0.4868 val mIoU 0.5020 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2720.810961636,"data":"epoch 169 loss 0.4931 val mIoU 0.5011 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2727.904576299,"data":"epoch 170 loss 0.4842 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2735.10931999,"data":"epoch 171 loss 0.4936 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2742.289876468,"data":"epoch 172 loss 0.4885 val mIoU 0.5022 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2749.435122568,"data":"epoch 173 loss 0.4932 val mIoU 0.5012 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2756.612929245,"data":"epoch 174 loss 0.4956 val mIoU 0.5024 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2763.851281215,"data":"epoch 175 loss 0.4909 val mIoU 0.5023 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2770.911908934,"data":"epoch 176 loss 0.5085 val mIoU 0.5025 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2778.227979135,"data":"epoch 177 loss 0.4918 val mIoU 0.5038 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2785.405100158,"data":"epoch 178 loss 0.5070 val mIoU 0.5033 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2792.481146756,"data":"epoch 179 loss 0.4972 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2799.507965418,"data":"epoch 180 loss 0.4944 val mIoU 0.5025 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2806.648469517,"data":"epoch 181 loss 0.4832 val mIoU 0.5033 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2813.739022344,"data":"epoch 182 loss 0.5007 val mIoU 0.5023 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2820.81776482,"data":"epoch 183 loss 0.5043 val mIoU 0.5021 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2827.941012998,"data":"epoch 184 loss 0.4946 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2834.925040652,"data":"epoch 185 loss 0.4888 val mIoU 0.5024 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2842.117168754,"data":"epoch 186 loss 0.4963 val mIoU 0.5032 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2849.20487302,"data":"epoch 187 loss 0.4999 val mIoU 0.5022 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2856.445880195,"data":"epoch 188 loss 0.5042 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2863.575123006,"data":"epoch 189 loss 0.5011 val mIoU 0.5030 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2870.626043604,"data":"epoch 190 loss 0.4975 val mIoU 0.5033 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2877.800179291,"data":"epoch 191 loss 0.4957 val mIoU 0.5031 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2884.953297449,"data":"epoch 192 loss 0.4968 val mIoU 0.5022 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2892.124059961,"data":"epoch 193 loss 0.4923 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2899.276907725,"data":"epoch 194 loss 0.4735 val mIoU 0.5028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2906.304511356,"data":"epoch 195 loss 0.4985 val mIoU 0.5026 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2913.430178728,"data":"epoch 196 loss 0.5057 val mIoU 0.5027 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2920.526630576,"data":"epoch 197 loss 0.4978 val mIoU 0.5027 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2927.593135332,"data":"epoch 198 loss 0.4857 val mIoU 0.5027 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2934.699097833,"data":"epoch 199 loss 0.4894 val mIoU 0.5029 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2938.079632642,"data":"==== run 2: configs/train/unet_r34.yaml seed 1\n"}
+,{"stream_name":"stdout","time":2938.079679476,"data":"name: unet_r34\n"}
+,{"stream_name":"stdout","time":2938.079686793,"data":"seed: 1\n"}
+,{"stream_name":"stdout","time":2938.079692192,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":2938.079697594,"data":"model:\n"}
+,{"stream_name":"stdout","time":2938.079702105,"data":"  arch: unet\n"}
+,{"stream_name":"stdout","time":2938.079706465,"data":"  encoder: resnet34\n"}
+,{"stream_name":"stdout","time":2938.0797109,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":2938.079715952,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":2938.079720818,"data":"  pretrained: imagenet\n"}
+,{"stream_name":"stdout","time":2938.079738502,"data":"train:\n"}
+,{"stream_name":"stdout","time":2938.079742424,"data":"  epochs: 200\n"}
+,{"stream_name":"stdout","time":2938.079745734,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":2938.079749155,"data":"  lr: 0.0001\n"}
+,{"stream_name":"stdout","time":2938.079752489,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":2938.079755786,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":2938.079759934,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":2938.079763716,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":2938.079767771,"data":"  max_wall_hours: 3\n"}
+,{"stream_name":"stdout","time":2938.079771518,"data":"data:\n"}
+,{"stream_name":"stdout","time":2938.07977543,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":2938.079778876,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":2938.079782584,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":2938.079786262,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":2938.079789916,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":2938.079793541,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":2938.079796954,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":2938.079802168,"data":"\n"}
+,{"stream_name":"stdout","time":2938.079809212,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config_2_unet_r34_seed1.yaml\n"}
+,{"stream_name":"stderr","time":2939.924108257,"data":"W1129 10:47:31.320000 29017 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":2939.924137319,"data":"W1129 10:47:31.320000 29017 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":2939.924141579,"data":"W1129 10:47:31.320000 29017 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":2939.924145979,"data":"W1129 10:47:31.320000 29017 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":2952.505926245,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":2952.562805788,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":2960.943685392,"data":"epoch 0 loss 1.0995 val mIoU 0.1472 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2966.852904105,"data":"epoch 1 loss 0.9491 val mIoU 0.2629 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2973.048878351,"data":"epoch 2 loss 0.8606 val mIoU 0.3044 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2979.302120982,"data":"epoch 3 loss 0.8153 val mIoU 0.3313 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2985.585090024,"data":"epoch 4 loss 0.7767 val mIoU 0.3444 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2991.805147395,"data":"epoch 5 loss 0.7603 val mIoU 0.3496 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":2997.915940714,"data":"epoch 6 loss 0.7341 val mIoU 0.3587 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3004.015144718,"data":"epoch 7 loss 0.7247 val mIoU 0.3618 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3010.394291422,"data":"epoch 8 loss 0.7021 val mIoU 0.3712 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3016.535937471,"data":"epoch 9 loss 0.6986 val mIoU 0.3746 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3022.762121142,"data":"epoch 10 loss 0.6976 val mIoU 0.3636 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3028.607601792,"data":"epoch 11 loss 0.6822 val mIoU 0.3859 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3034.984528764,"data":"epoch 12 loss 0.6644 val mIoU 0.3859 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3041.133499273,"data":"epoch 13 loss 0.6668 val mIoU 0.3965 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3047.402323688,"data":"epoch 14 loss 0.6575 val mIoU 0.4015 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3053.589512219,"data":"epoch 15 loss 0.6458 val mIoU 0.4054 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3059.82919682,"data":"epoch 16 loss 0.6459 val mIoU 0.4184 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3066.03729033,"data":"epoch 17 loss 0.6325 val mIoU 0.4205 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3072.169280056,"data":"epoch 18 loss 0.6374 val mIoU 0.4247 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3078.48742453,"data":"epoch 19 loss 0.6299 val mIoU 0.4331 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3084.628422423,"data":"epoch 20 loss 0.6201 val mIoU 0.4074 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3090.488388131,"data":"epoch 21 loss 0.6227 val mIoU 0.4344 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3096.688634471,"data":"epoch 22 loss 0.6050 val mIoU 0.4364 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3102.955665077,"data":"epoch 23 loss 0.6085 val mIoU 0.4446 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3109.168446492,"data":"epoch 24 loss 0.6112 val mIoU 0.4521 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3115.61168667,"data":"epoch 25 loss 0.6062 val mIoU 0.4402 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3121.548117792,"data":"epoch 26 loss 0.5991 val mIoU 0.4492 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3127.373467424,"data":"epoch 27 loss 0.5917 val mIoU 0.4451 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3133.19728576,"data":"epoch 28 loss 0.5915 val mIoU 0.4483 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3139.028200132,"data":"epoch 29 loss 0.6060 val mIoU 0.4506 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3145.116154282,"data":"epoch 30 loss 0.5983 val mIoU 0.4606 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3151.240698093,"data":"epoch 31 loss 0.5847 val mIoU 0.4626 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3157.602386148,"data":"epoch 32 loss 0.5737 val mIoU 0.4650 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3163.886834996,"data":"epoch 33 loss 0.5737 val mIoU 0.4680 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3170.084926226,"data":"epoch 34 loss 0.5664 val mIoU 0.4684 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3176.466044772,"data":"epoch 35 loss 0.5875 val mIoU 0.4675 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3182.33299397,"data":"epoch 36 loss 0.5645 val mIoU 0.4627 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3188.28705591,"data":"epoch 37 loss 0.5605 val mIoU 0.4691 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3194.449505849,"data":"epoch 38 loss 0.5657 val mIoU 0.4645 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3200.337948138,"data":"epoch 39 loss 0.5561 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3206.310127421,"data":"epoch 40 loss 0.5606 val mIoU 0.4796 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3212.457771878,"data":"epoch 41 loss 0.5570 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3218.415015499,"data":"epoch 42 loss 0.5598 val mIoU 0.4779 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3224.335452096,"data":"epoch 43 loss 0.5520 val mIoU 0.4832 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3230.47792636,"data":"epoch 44 loss 0.5600 val mIoU 0.4830 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3236.374002863,"data":"epoch 45 loss 0.5613 val mIoU 0.4799 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3242.20871117,"data":"epoch 46 loss 0.5509 val mIoU 0.4783 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3247.897892636,"data":"epoch 47 loss 0.5331 val mIoU 0.4795 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3253.800334742,"data":"epoch 48 loss 0.5448 val mIoU 0.4816 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3259.57397908,"data":"epoch 49 loss 0.5435 val mIoU 0.4819 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3265.428646193,"data":"epoch 50 loss 0.5545 val mIoU 0.4748 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3271.19492792,"data":"epoch 51 loss 0.5371 val mIoU 0.4785 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3277.056914079,"data":"epoch 52 loss 0.5518 val mIoU 0.4907 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3283.266403153,"data":"epoch 53 loss 0.5485 val mIoU 0.4881 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3289.185317808,"data":"epoch 54 loss 0.5264 val mIoU 0.4877 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3295.071434749,"data":"epoch 55 loss 0.5440 val mIoU 0.4927 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3301.303990783,"data":"epoch 56 loss 0.5488 val mIoU 0.4891 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3307.142220582,"data":"epoch 57 loss 0.5395 val mIoU 0.4924 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3312.863820186,"data":"epoch 58 loss 0.5475 val mIoU 0.4974 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3319.075310788,"data":"epoch 59 loss 0.5535 val mIoU 0.4951 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3325.085685674,"data":"epoch 60 loss 0.5259 val mIoU 0.4958 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3330.910401449,"data":"epoch 61 loss 0.5320 val mIoU 0.4884 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3336.847877407,"data":"epoch 62 loss 0.5259 val mIoU 0.4986 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3342.840243271,"data":"epoch 63 loss 0.5241 val mIoU 0.4950 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3348.795029172,"data":"epoch 64 loss 0.5441 val mIoU 0.4952 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3354.598694222,"data":"epoch 65 loss 0.5154 val mIoU 0.4975 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3360.424034422,"data":"epoch 66 loss 0.5124 val mIoU 0.4958 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3366.316630016,"data":"epoch 67 loss 0.5301 val mIoU 0.5009 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3372.483439983,"data":"epoch 68 loss 0.5170 val mIoU 0.4987 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3378.382089598,"data":"epoch 69 loss 0.5194 val mIoU 0.5019 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3384.692090325,"data":"epoch 70 loss 0.5140 val mIoU 0.4991 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3390.359153431,"data":"epoch 71 loss 0.5284 val mIoU 0.5017 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3396.300781993,"data":"epoch 72 loss 0.5248 val mIoU 0.5018 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3401.984700055,"data":"epoch 73 loss 0.5150 val mIoU 0.5073 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3408.235086333,"data":"epoch 74 loss 0.5224 val mIoU 0.5055 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3414.120025312,"data":"epoch 75 loss 0.5065 val mIoU 0.5076 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3420.219199854,"data":"epoch 76 loss 0.5171 val mIoU 0.5035 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3426.125116736,"data":"epoch 77 loss 0.5108 val mIoU 0.5057 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3431.861101435,"data":"epoch 78 loss 0.5045 val mIoU 0.5060 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3437.698652489,"data":"epoch 79 loss 0.5271 val mIoU 0.5081 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3443.892920517,"data":"epoch 80 loss 0.5009 val mIoU 0.5065 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3449.840302307,"data":"epoch 81 loss 0.5038 val mIoU 0.5029 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3455.780950464,"data":"epoch 82 loss 0.5184 val mIoU 0.5042 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3461.712960914,"data":"epoch 83 loss 0.5040 val mIoU 0.5101 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3467.784993815,"data":"epoch 84 loss 0.5137 val mIoU 0.5095 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3473.793159375,"data":"epoch 85 loss 0.5065 val mIoU 0.5119 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3479.86633972,"data":"epoch 86 loss 0.4926 val mIoU 0.5097 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3485.838877534,"data":"epoch 87 loss 0.4992 val mIoU 0.5116 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3491.648789332,"data":"epoch 88 loss 0.5077 val mIoU 0.5081 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3497.531869941,"data":"epoch 89 loss 0.5066 val mIoU 0.5069 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3503.323766963,"data":"epoch 90 loss 0.5049 val mIoU 0.5100 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3509.054961693,"data":"epoch 91 loss 0.5018 val mIoU 0.5104 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3515.008144704,"data":"epoch 92 loss 0.4973 val mIoU 0.5128 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3521.303589467,"data":"epoch 93 loss 0.4954 val mIoU 0.5142 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3527.48524333,"data":"epoch 94 loss 0.4979 val mIoU 0.5085 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3533.29313134,"data":"epoch 95 loss 0.4939 val mIoU 0.5155 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3540.059157545,"data":"epoch 96 loss 0.4862 val mIoU 0.5123 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3545.863556919,"data":"epoch 97 loss 0.5014 val mIoU 0.5146 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3551.849595622,"data":"epoch 98 loss 0.5013 val mIoU 0.5115 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3557.587541048,"data":"epoch 99 loss 0.5076 val mIoU 0.5089 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3563.451704494,"data":"epoch 100 loss 0.5122 val mIoU 0.5139 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3569.167885726,"data":"epoch 101 loss 0.5032 val mIoU 0.5141 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3575.023155483,"data":"epoch 102 loss 0.4912 val mIoU 0.5158 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3581.173656059,"data":"epoch 103 loss 0.5183 val mIoU 0.5178 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3587.36268985,"data":"epoch 104 loss 0.4915 val mIoU 0.5136 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3593.106008898,"data":"epoch 105 loss 0.4881 val mIoU 0.5179 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3599.193476042,"data":"epoch 106 loss 0.4981 val mIoU 0.5186 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3605.340073164,"data":"epoch 107 loss 0.5053 val mIoU 0.5155 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3611.112058002,"data":"epoch 108 loss 0.4952 val mIoU 0.5111 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3616.939468511,"data":"epoch 109 loss 0.5036 val mIoU 0.5159 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3622.924341776,"data":"epoch 110 loss 0.4956 val mIoU 0.5187 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3628.858144913,"data":"epoch 111 loss 0.4938 val mIoU 0.5175 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3634.693894625,"data":"epoch 112 loss 0.4862 val mIoU 0.5167 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3640.479187004,"data":"epoch 113 loss 0.4937 val mIoU 0.5149 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3646.434920021,"data":"epoch 114 loss 0.5062 val mIoU 0.5163 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3652.266511025,"data":"epoch 115 loss 0.4925 val mIoU 0.5173 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3658.088057359,"data":"epoch 116 loss 0.4965 val mIoU 0.5193 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3664.438163776,"data":"epoch 117 loss 0.4981 val mIoU 0.5200 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3670.467898615,"data":"epoch 118 loss 0.4824 val mIoU 0.5209 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3676.693554565,"data":"epoch 119 loss 0.4846 val mIoU 0.5207 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3682.487266055,"data":"epoch 120 loss 0.4773 val mIoU 0.5152 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3688.238806416,"data":"epoch 121 loss 0.4858 val mIoU 0.5199 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3694.070110539,"data":"epoch 122 loss 0.4817 val mIoU 0.5182 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3699.820494843,"data":"epoch 123 loss 0.4880 val mIoU 0.5202 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3705.57746167,"data":"epoch 124 loss 0.4902 val mIoU 0.5215 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3711.773249789,"data":"epoch 125 loss 0.4825 val mIoU 0.5208 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3717.566803501,"data":"epoch 126 loss 0.4853 val mIoU 0.5234 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3723.656183747,"data":"epoch 127 loss 0.4761 val mIoU 0.5210 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3729.487168115,"data":"epoch 128 loss 0.4802 val mIoU 0.5204 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3735.327218322,"data":"epoch 129 loss 0.4849 val mIoU 0.5207 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3741.25022863,"data":"epoch 130 loss 0.4704 val mIoU 0.5217 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3747.069172258,"data":"epoch 131 loss 0.4816 val mIoU 0.5228 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3752.887943086,"data":"epoch 132 loss 0.4740 val mIoU 0.5246 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3759.031945208,"data":"epoch 133 loss 0.4799 val mIoU 0.5242 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3765.014175071,"data":"epoch 134 loss 0.4858 val mIoU 0.5235 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3770.746510764,"data":"epoch 135 loss 0.4777 val mIoU 0.5225 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3776.647644226,"data":"epoch 136 loss 0.4800 val mIoU 0.5224 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3782.433299734,"data":"epoch 137 loss 0.4770 val mIoU 0.5228 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3788.311573724,"data":"epoch 138 loss 0.4660 val mIoU 0.5235 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3794.220094193,"data":"epoch 139 loss 0.4817 val mIoU 0.5234 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3799.935556425,"data":"epoch 140 loss 0.4898 val mIoU 0.5251 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3805.991166854,"data":"epoch 141 loss 0.4842 val mIoU 0.5232 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3811.904230397,"data":"epoch 142 loss 0.4926 val mIoU 0.5238 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3817.706214678,"data":"epoch 143 loss 0.4834 val mIoU 0.5234 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3823.570233427,"data":"epoch 144 loss 0.4809 val mIoU 0.5244 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3829.368939359,"data":"epoch 145 loss 0.4771 val mIoU 0.5246 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3835.221353254,"data":"epoch 146 loss 0.4924 val mIoU 0.5242 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3840.98612156,"data":"epoch 147 loss 0.4860 val mIoU 0.5239 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3846.895500072,"data":"epoch 148 loss 0.4758 val mIoU 0.5212 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3852.728683929,"data":"epoch 149 loss 0.4738 val mIoU 0.5248 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3858.487241175,"data":"epoch 150 loss 0.4767 val mIoU 0.5245 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3864.233149151,"data":"epoch 151 loss 0.4836 val mIoU 0.5243 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3870.025052228,"data":"epoch 152 loss 0.4694 val mIoU 0.5236 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3875.876815342,"data":"epoch 153 loss 0.4811 val mIoU 0.5247 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3881.637246129,"data":"epoch 154 loss 0.4541 val mIoU 0.5249 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3887.4460463,"data":"epoch 155 loss 0.4696 val mIoU 0.5240 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3893.22243795,"data":"epoch 156 loss 0.4680 val mIoU 0.5233 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3899.052564496,"data":"epoch 157 loss 0.4832 val mIoU 0.5250 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3904.903119246,"data":"epoch 158 loss 0.4863 val mIoU 0.5263 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3911.052689307,"data":"epoch 159 loss 0.4754 val mIoU 0.5243 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3916.817437561,"data":"epoch 160 loss 0.4800 val mIoU 0.5249 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3922.65536419,"data":"epoch 161 loss 0.4661 val mIoU 0.5219 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3928.438708143,"data":"epoch 162 loss 0.4688 val mIoU 0.5243 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3934.361313912,"data":"epoch 163 loss 0.4819 val mIoU 0.5254 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3940.159841539,"data":"epoch 164 loss 0.4889 val mIoU 0.5242 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3945.942861545,"data":"epoch 165 loss 0.4723 val mIoU 0.5269 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3952.067647736,"data":"epoch 166 loss 0.4752 val mIoU 0.5233 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3957.835507114,"data":"epoch 167 loss 0.4800 val mIoU 0.5268 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3963.633501992,"data":"epoch 168 loss 0.4679 val mIoU 0.5260 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3969.499018742,"data":"epoch 169 loss 0.4672 val mIoU 0.5248 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3975.242101022,"data":"epoch 170 loss 0.4704 val mIoU 0.5259 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3981.009900653,"data":"epoch 171 loss 0.4625 val mIoU 0.5258 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3986.905559017,"data":"epoch 172 loss 0.4724 val mIoU 0.5267 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3992.651885489,"data":"epoch 173 loss 0.4649 val mIoU 0.5276 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":3998.720041919,"data":"epoch 174 loss 0.4677 val mIoU 0.5265 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4004.568299722,"data":"epoch 175 loss 0.4725 val mIoU 0.5257 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4010.391443825,"data":"epoch 176 loss 0.4700 val mIoU 0.5244 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4016.169821316,"data":"epoch 177 loss 0.4842 val mIoU 0.5267 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4021.971685464,"data":"epoch 178 loss 0.4679 val mIoU 0.5276 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4027.708821782,"data":"epoch 179 loss 0.4830 val mIoU 0.5265 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4033.583140293,"data":"epoch 180 loss 0.4751 val mIoU 0.5271 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4039.44394875,"data":"epoch 181 loss 0.4723 val mIoU 0.5284 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4045.500354984,"data":"epoch 182 loss 0.4617 val mIoU 0.5273 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4051.476772284,"data":"epoch 183 loss 0.4767 val mIoU 0.5279 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4057.212732691,"data":"epoch 184 loss 0.4813 val mIoU 0.5253 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4063.148674405,"data":"epoch 185 loss 0.4726 val mIoU 0.5251 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4068.918457445,"data":"epoch 186 loss 0.4637 val mIoU 0.5269 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4074.804710172,"data":"epoch 187 loss 0.4748 val mIoU 0.5270 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4080.492860089,"data":"epoch 188 loss 0.4744 val mIoU 0.5277 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4086.405228819,"data":"epoch 189 loss 0.4806 val mIoU 0.5279 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4092.285394261,"data":"epoch 190 loss 0.4765 val mIoU 0.5283 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4098.070869795,"data":"epoch 191 loss 0.4732 val mIoU 0.5280 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4103.91089241,"data":"epoch 192 loss 0.4724 val mIoU 0.5270 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4109.774662845,"data":"epoch 193 loss 0.4757 val mIoU 0.5265 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4115.570335587,"data":"epoch 194 loss 0.4682 val mIoU 0.5272 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4121.470011156,"data":"epoch 195 loss 0.4510 val mIoU 0.5277 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4127.262433824,"data":"epoch 196 loss 0.4742 val mIoU 0.5276 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4133.21786053,"data":"epoch 197 loss 0.4793 val mIoU 0.5269 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4139.001310574,"data":"epoch 198 loss 0.4711 val mIoU 0.5278 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4144.947531017,"data":"epoch 199 loss 0.4623 val mIoU 0.5250 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4148.485189881,"data":"==== run 3: configs/train/unet_r34.yaml seed 2\n"}
+,{"stream_name":"stdout","time":4148.48522176,"data":"name: unet_r34\n"}
+,{"stream_name":"stdout","time":4148.485227079,"data":"seed: 2\n"}
+,{"stream_name":"stdout","time":4148.485231245,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":4148.485235457,"data":"model:\n"}
+,{"stream_name":"stdout","time":4148.485239662,"data":"  arch: unet\n"}
+,{"stream_name":"stdout","time":4148.485246924,"data":"  encoder: resnet34\n"}
+,{"stream_name":"stdout","time":4148.48524991,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":4148.485276472,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":4148.485281849,"data":"  pretrained: imagenet\n"}
+,{"stream_name":"stdout","time":4148.485286181,"data":"train:\n"}
+,{"stream_name":"stdout","time":4148.485290201,"data":"  epochs: 200\n"}
+,{"stream_name":"stdout","time":4148.485294613,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":4148.485298779,"data":"  lr: 0.0001\n"}
+,{"stream_name":"stdout","time":4148.48530283,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":4148.48530688,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":4148.485310926,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":4148.48531491,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":4148.485318894,"data":"  max_wall_hours: 3\n"}
+,{"stream_name":"stdout","time":4148.485322958,"data":"data:\n"}
+,{"stream_name":"stdout","time":4148.485331076,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":4148.485344019,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":4148.485346584,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":4148.48534888,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":4148.485351209,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":4148.485353505,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":4148.485355811,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":4148.485358057,"data":"\n"}
+,{"stream_name":"stdout","time":4148.485360243,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config_3_unet_r34_seed2.yaml\n"}
+,{"stream_name":"stderr","time":4150.37354123,"data":"W1129 11:07:41.769000 43465 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":4150.373581375,"data":"W1129 11:07:41.769000 43465 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":4150.373585278,"data":"W1129 11:07:41.769000 43465 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":4150.373588487,"data":"W1129 11:07:41.769000 43465 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stdout","time":4167.705636617,"data":"epoch 0 loss 1.0477 val mIoU 0.1974 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4173.474881045,"data":"epoch 1 loss 0.9361 val mIoU 0.2814 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4179.452650118,"data":"epoch 2 loss 0.8768 val mIoU 0.3211 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4185.70946709,"data":"epoch 3 loss 0.8294 val mIoU 0.3445 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4191.852703803,"data":"epoch 4 loss 0.7973 val mIoU 0.3572 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4198.057864812,"data":"epoch 5 loss 0.7589 val mIoU 0.3719 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4204.07232931,"data":"epoch 6 loss 0.7375 val mIoU 0.3877 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4211.677204155,"data":"epoch 7 loss 0.7135 val mIoU 0.3969 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4217.696966343,"data":"epoch 8 loss 0.7050 val mIoU 0.4028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4223.811932789,"data":"epoch 9 loss 0.6965 val mIoU 0.4163 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4229.976407127,"data":"epoch 10 loss 0.6741 val mIoU 0.4049 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4235.772925329,"data":"epoch 11 loss 0.6555 val mIoU 0.4283 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4241.95444139,"data":"epoch 12 loss 0.6534 val mIoU 0.4401 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4248.08152251,"data":"epoch 13 loss 0.6407 val mIoU 0.4363 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4253.960353264,"data":"epoch 14 loss 0.6282 val mIoU 0.4462 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4259.963469028,"data":"epoch 15 loss 0.6292 val mIoU 0.4477 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4266.191849328,"data":"epoch 16 loss 0.6154 val mIoU 0.4482 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4272.208117185,"data":"epoch 17 loss 0.6197 val mIoU 0.4518 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4278.386428102,"data":"epoch 18 loss 0.6078 val mIoU 0.4399 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4284.186874347,"data":"epoch 19 loss 0.5948 val mIoU 0.4440 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4289.965475009,"data":"epoch 20 loss 0.6003 val mIoU 0.4516 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4295.782774074,"data":"epoch 21 loss 0.5870 val mIoU 0.4601 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4302.03792781,"data":"epoch 22 loss 0.5909 val mIoU 0.4667 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4308.288495921,"data":"epoch 23 loss 0.5947 val mIoU 0.4596 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4314.048055142,"data":"epoch 24 loss 0.5831 val mIoU 0.4697 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4320.062004769,"data":"epoch 25 loss 0.5769 val mIoU 0.4693 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4325.950892261,"data":"epoch 26 loss 0.5692 val mIoU 0.4690 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4331.68202076,"data":"epoch 27 loss 0.5715 val mIoU 0.4680 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4337.449139111,"data":"epoch 28 loss 0.5877 val mIoU 0.4637 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4343.199448786,"data":"epoch 29 loss 0.5793 val mIoU 0.4787 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4349.364963078,"data":"epoch 30 loss 0.5678 val mIoU 0.4781 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4355.219278686,"data":"epoch 31 loss 0.5539 val mIoU 0.4799 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4361.225941606,"data":"epoch 32 loss 0.5557 val mIoU 0.4807 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4367.408691842,"data":"epoch 33 loss 0.5489 val mIoU 0.4750 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4373.097842038,"data":"epoch 34 loss 0.5701 val mIoU 0.4815 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4379.012591685,"data":"epoch 35 loss 0.5479 val mIoU 0.4828 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4385.315696926,"data":"epoch 36 loss 0.5444 val mIoU 0.4853 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4391.374197869,"data":"epoch 37 loss 0.5481 val mIoU 0.4859 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4397.61364742,"data":"epoch 38 loss 0.5413 val mIoU 0.4865 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4403.62136172,"data":"epoch 39 loss 0.5450 val mIoU 0.4889 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4409.812438,"data":"epoch 40 loss 0.5398 val mIoU 0.4861 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4415.564226122,"data":"epoch 41 loss 0.5410 val mIoU 0.4906 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4421.865636154,"data":"epoch 42 loss 0.5339 val mIoU 0.4871 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4427.654904305,"data":"epoch 43 loss 0.5388 val mIoU 0.4891 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4433.504220701,"data":"epoch 44 loss 0.5413 val mIoU 0.4951 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4439.563452932,"data":"epoch 45 loss 0.5318 val mIoU 0.4927 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4445.525990427,"data":"epoch 46 loss 0.5175 val mIoU 0.4947 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4451.148188831,"data":"epoch 47 loss 0.5293 val mIoU 0.4931 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4456.986118598,"data":"epoch 48 loss 0.5270 val mIoU 0.4916 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4462.643838985,"data":"epoch 49 loss 0.5336 val mIoU 0.4934 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4468.441383752,"data":"epoch 50 loss 0.5183 val mIoU 0.4880 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4474.34171204,"data":"epoch 51 loss 0.5339 val mIoU 0.4935 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4480.038210664,"data":"epoch 52 loss 0.5292 val mIoU 0.4961 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4486.20903809,"data":"epoch 53 loss 0.5123 val mIoU 0.4938 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4492.055739118,"data":"epoch 54 loss 0.5264 val mIoU 0.4988 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4498.077999606,"data":"epoch 55 loss 0.5288 val mIoU 0.4960 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4504.068242542,"data":"epoch 56 loss 0.5247 val mIoU 0.4941 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4509.776234015,"data":"epoch 57 loss 0.5347 val mIoU 0.5057 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4516.020904288,"data":"epoch 58 loss 0.5401 val mIoU 0.4974 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4521.868702427,"data":"epoch 59 loss 0.5130 val mIoU 0.4981 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4527.638137448,"data":"epoch 60 loss 0.5177 val mIoU 0.5007 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4533.553789365,"data":"epoch 61 loss 0.5104 val mIoU 0.5063 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4539.727588829,"data":"epoch 62 loss 0.5105 val mIoU 0.5050 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4545.48185356,"data":"epoch 63 loss 0.5282 val mIoU 0.5010 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4551.345303915,"data":"epoch 64 loss 0.4998 val mIoU 0.5043 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4557.04721333,"data":"epoch 65 loss 0.4971 val mIoU 0.5064 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4563.232158696,"data":"epoch 66 loss 0.5170 val mIoU 0.5042 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4569.052696241,"data":"epoch 67 loss 0.5053 val mIoU 0.5052 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4574.966219306,"data":"epoch 68 loss 0.5061 val mIoU 0.5100 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4580.979746018,"data":"epoch 69 loss 0.4993 val mIoU 0.5088 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4586.841518744,"data":"epoch 70 loss 0.5142 val mIoU 0.5077 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4592.611035375,"data":"epoch 71 loss 0.5117 val mIoU 0.5104 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4598.783228587,"data":"epoch 72 loss 0.5003 val mIoU 0.5090 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4604.678552743,"data":"epoch 73 loss 0.5086 val mIoU 0.5108 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4610.735013701,"data":"epoch 74 loss 0.4934 val mIoU 0.5110 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4616.773937898,"data":"epoch 75 loss 0.5035 val mIoU 0.5124 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4623.020566934,"data":"epoch 76 loss 0.4967 val mIoU 0.5115 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4628.881884644,"data":"epoch 77 loss 0.4913 val mIoU 0.5140 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4635.118008857,"data":"epoch 78 loss 0.5149 val mIoU 0.5140 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4641.416927085,"data":"epoch 79 loss 0.4861 val mIoU 0.5144 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4647.416629031,"data":"epoch 80 loss 0.4884 val mIoU 0.5147 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4653.60835409,"data":"epoch 81 loss 0.5043 val mIoU 0.5110 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4659.412149445,"data":"epoch 82 loss 0.4897 val mIoU 0.5131 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4665.197438448,"data":"epoch 83 loss 0.5012 val mIoU 0.5162 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4671.35594953,"data":"epoch 84 loss 0.4925 val mIoU 0.5165 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4677.49279603,"data":"epoch 85 loss 0.4798 val mIoU 0.5157 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4683.359796449,"data":"epoch 86 loss 0.4852 val mIoU 0.5191 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4689.499222032,"data":"epoch 87 loss 0.4930 val mIoU 0.5108 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4695.36702927,"data":"epoch 88 loss 0.4943 val mIoU 0.5143 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4700.987812187,"data":"epoch 89 loss 0.4921 val mIoU 0.5145 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4706.775282475,"data":"epoch 90 loss 0.4896 val mIoU 0.5195 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4712.872199809,"data":"epoch 91 loss 0.4856 val mIoU 0.5200 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4719.094506378,"data":"epoch 92 loss 0.4837 val mIoU 0.5186 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4724.869134737,"data":"epoch 93 loss 0.4854 val mIoU 0.5174 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4730.694133062,"data":"epoch 94 loss 0.4823 val mIoU 0.5214 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4736.73574761,"data":"epoch 95 loss 0.4713 val mIoU 0.5219 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4743.122127689,"data":"epoch 96 loss 0.4844 val mIoU 0.5184 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4748.881167845,"data":"epoch 97 loss 0.4834 val mIoU 0.5233 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4755.048316272,"data":"epoch 98 loss 0.4942 val mIoU 0.5166 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4760.928168154,"data":"epoch 99 loss 0.4991 val mIoU 0.5214 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4766.715375516,"data":"epoch 100 loss 0.4911 val mIoU 0.5203 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4772.445785641,"data":"epoch 101 loss 0.4803 val mIoU 0.5212 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4778.209515464,"data":"epoch 102 loss 0.5070 val mIoU 0.5223 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4784.046675448,"data":"epoch 103 loss 0.4812 val mIoU 0.5192 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4789.887303499,"data":"epoch 104 loss 0.4785 val mIoU 0.5201 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4795.652358171,"data":"epoch 105 loss 0.4862 val mIoU 0.5239 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4801.849735763,"data":"epoch 106 loss 0.4928 val mIoU 0.5220 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4807.681627111,"data":"epoch 107 loss 0.4839 val mIoU 0.5213 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4813.575048618,"data":"epoch 108 loss 0.4908 val mIoU 0.5232 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4819.320773148,"data":"epoch 109 loss 0.4822 val mIoU 0.5248 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4825.469234949,"data":"epoch 110 loss 0.4818 val mIoU 0.5252 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4831.534386632,"data":"epoch 111 loss 0.4738 val mIoU 0.5247 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4837.31975752,"data":"epoch 112 loss 0.4805 val mIoU 0.5254 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4843.401070306,"data":"epoch 113 loss 0.4926 val mIoU 0.5243 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4849.222523768,"data":"epoch 114 loss 0.4826 val mIoU 0.5228 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4855.062031222,"data":"epoch 115 loss 0.4873 val mIoU 0.5227 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4860.844803901,"data":"epoch 116 loss 0.4865 val mIoU 0.5249 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4866.640066829,"data":"epoch 117 loss 0.4727 val mIoU 0.5272 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4872.790591917,"data":"epoch 118 loss 0.4724 val mIoU 0.5260 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4878.456919672,"data":"epoch 119 loss 0.4669 val mIoU 0.5262 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4884.360745134,"data":"epoch 120 loss 0.4750 val mIoU 0.5262 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4890.093728034,"data":"epoch 121 loss 0.4711 val mIoU 0.5248 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4895.835813149,"data":"epoch 122 loss 0.4759 val mIoU 0.5274 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4902.05877532,"data":"epoch 123 loss 0.4785 val mIoU 0.5255 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4907.91661271,"data":"epoch 124 loss 0.4706 val mIoU 0.5256 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4913.787951938,"data":"epoch 125 loss 0.4743 val mIoU 0.5311 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4919.832739388,"data":"epoch 126 loss 0.4655 val mIoU 0.5301 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4925.837329857,"data":"epoch 127 loss 0.4681 val mIoU 0.5275 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4931.698329042,"data":"epoch 128 loss 0.4738 val mIoU 0.5269 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4937.453129468,"data":"epoch 129 loss 0.4594 val mIoU 0.5292 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4943.267987662,"data":"epoch 130 loss 0.4703 val mIoU 0.5279 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4949.004391925,"data":"epoch 131 loss 0.4618 val mIoU 0.5260 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4954.738119838,"data":"epoch 132 loss 0.4685 val mIoU 0.5289 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4960.45044303,"data":"epoch 133 loss 0.4754 val mIoU 0.5296 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4966.343718456,"data":"epoch 134 loss 0.4675 val mIoU 0.5255 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4972.152464028,"data":"epoch 135 loss 0.4684 val mIoU 0.5300 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4977.831073561,"data":"epoch 136 loss 0.4661 val mIoU 0.5318 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4983.998716629,"data":"epoch 137 loss 0.4556 val mIoU 0.5304 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4989.772752636,"data":"epoch 138 loss 0.4711 val mIoU 0.5300 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":4995.529820683,"data":"epoch 139 loss 0.4773 val mIoU 0.5328 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5001.720340198,"data":"epoch 140 loss 0.4724 val mIoU 0.5314 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5007.55395523,"data":"epoch 141 loss 0.4813 val mIoU 0.5306 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5013.306771351,"data":"epoch 142 loss 0.4720 val mIoU 0.5304 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5019.151182734,"data":"epoch 143 loss 0.4711 val mIoU 0.5319 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5024.9574067,"data":"epoch 144 loss 0.4670 val mIoU 0.5323 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5030.706121943,"data":"epoch 145 loss 0.4837 val mIoU 0.5302 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5036.516655515,"data":"epoch 146 loss 0.4740 val mIoU 0.5303 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5042.384068952,"data":"epoch 147 loss 0.4630 val mIoU 0.5305 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5048.093985034,"data":"epoch 148 loss 0.4632 val mIoU 0.5324 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5053.909574684,"data":"epoch 149 loss 0.4647 val mIoU 0.5301 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5059.672086158,"data":"epoch 150 loss 0.4718 val mIoU 0.5301 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5065.514312969,"data":"epoch 151 loss 0.4576 val mIoU 0.5322 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5071.261098542,"data":"epoch 152 loss 0.4709 val mIoU 0.5320 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5077.124685165,"data":"epoch 153 loss 0.4434 val mIoU 0.5333 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5083.249100373,"data":"epoch 154 loss 0.4592 val mIoU 0.5318 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5089.08770078,"data":"epoch 155 loss 0.4574 val mIoU 0.5305 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5094.7951524,"data":"epoch 156 loss 0.4713 val mIoU 0.5327 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5100.630019042,"data":"epoch 157 loss 0.4740 val mIoU 0.5338 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5106.728936344,"data":"epoch 158 loss 0.4640 val mIoU 0.5328 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5112.587627239,"data":"epoch 159 loss 0.4686 val mIoU 0.5316 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5118.269651141,"data":"epoch 160 loss 0.4540 val mIoU 0.5296 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5124.172310217,"data":"epoch 161 loss 0.4572 val mIoU 0.5319 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5129.879296144,"data":"epoch 162 loss 0.4707 val mIoU 0.5325 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5135.711903099,"data":"epoch 163 loss 0.4769 val mIoU 0.5310 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5141.328373179,"data":"epoch 164 loss 0.4614 val mIoU 0.5312 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5147.036272759,"data":"epoch 165 loss 0.4640 val mIoU 0.5323 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5152.811849326,"data":"epoch 166 loss 0.4705 val mIoU 0.5311 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5158.529163885,"data":"epoch 167 loss 0.4566 val mIoU 0.5321 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5164.352219832,"data":"epoch 168 loss 0.4565 val mIoU 0.5317 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5170.259874,"data":"epoch 169 loss 0.4594 val mIoU 0.5314 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5176.001425669,"data":"epoch 170 loss 0.4517 val mIoU 0.5312 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5181.988821793,"data":"epoch 171 loss 0.4620 val mIoU 0.5330 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5187.574045422,"data":"epoch 172 loss 0.4552 val mIoU 0.5326 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5193.455456177,"data":"epoch 173 loss 0.4575 val mIoU 0.5316 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5199.158839931,"data":"epoch 174 loss 0.4619 val mIoU 0.5333 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5205.049393924,"data":"epoch 175 loss 0.4597 val mIoU 0.5314 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5210.725722201,"data":"epoch 176 loss 0.4725 val mIoU 0.5316 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5216.604043198,"data":"epoch 177 loss 0.4565 val mIoU 0.5341 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5222.773866698,"data":"epoch 178 loss 0.4722 val mIoU 0.5339 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5228.676031119,"data":"epoch 179 loss 0.4627 val mIoU 0.5340 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5234.4462063,"data":"epoch 180 loss 0.4609 val mIoU 0.5318 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5240.234930519,"data":"epoch 181 loss 0.4507 val mIoU 0.5324 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5246.10584484,"data":"epoch 182 loss 0.4657 val mIoU 0.5326 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5251.887114194,"data":"epoch 183 loss 0.4706 val mIoU 0.5293 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5257.637823595,"data":"epoch 184 loss 0.4618 val mIoU 0.5325 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5263.506217925,"data":"epoch 185 loss 0.4543 val mIoU 0.5329 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5269.275232151,"data":"epoch 186 loss 0.4651 val mIoU 0.5336 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5275.03885098,"data":"epoch 187 loss 0.4640 val mIoU 0.5340 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5280.613055706,"data":"epoch 188 loss 0.4696 val mIoU 0.5332 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5286.525201243,"data":"epoch 189 loss 0.4661 val mIoU 0.5342 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5292.731947044,"data":"epoch 190 loss 0.4622 val mIoU 0.5328 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5298.585900981,"data":"epoch 191 loss 0.4612 val mIoU 0.5343 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5304.683939368,"data":"epoch 192 loss 0.4641 val mIoU 0.5330 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5310.486700178,"data":"epoch 193 loss 0.4578 val mIoU 0.5314 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5316.302824037,"data":"epoch 194 loss 0.4405 val mIoU 0.5338 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5322.16915293,"data":"epoch 195 loss 0.4629 val mIoU 0.5337 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5327.842236666,"data":"epoch 196 loss 0.4688 val mIoU 0.5340 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5333.691752601,"data":"epoch 197 loss 0.4611 val mIoU 0.5343 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5339.519732961,"data":"epoch 198 loss 0.4517 val mIoU 0.5345 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5345.754744806,"data":"epoch 199 loss 0.4537 val mIoU 0.5345 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5349.124952112,"data":"==== run 4: configs/train/deeplabv3plus_r50.yaml seed 1\n"}
+,{"stream_name":"stdout","time":5349.125006559,"data":"name: deeplabv3plus_r50\n"}
+,{"stream_name":"stdout","time":5349.125012449,"data":"seed: 1\n"}
+,{"stream_name":"stdout","time":5349.125017077,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":5349.125021545,"data":"model:\n"}
+,{"stream_name":"stdout","time":5349.125027927,"data":"  arch: deeplabv3plus\n"}
+,{"stream_name":"stdout","time":5349.125036531,"data":"  encoder: resnet50\n"}
+,{"stream_name":"stdout","time":5349.125039573,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":5349.125042633,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":5349.125045591,"data":"  pretrained: imagenet\n"}
+,{"stream_name":"stdout","time":5349.125048627,"data":"train:\n"}
+,{"stream_name":"stdout","time":5349.125051672,"data":"  epochs: 200\n"}
+,{"stream_name":"stdout","time":5349.125054566,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":5349.1250575,"data":"  lr: 0.0001\n"}
+,{"stream_name":"stdout","time":5349.125060391,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":5349.125064384,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":5349.125081146,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":5349.125086247,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":5349.12509121,"data":"  max_wall_hours: 3\n"}
+,{"stream_name":"stdout","time":5349.125096237,"data":"data:\n"}
+,{"stream_name":"stdout","time":5349.125101634,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":5349.125106137,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":5349.125110847,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":5349.125115671,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":5349.125120212,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":5349.125124864,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":5349.125129271,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":5349.125133799,"data":"\n"}
+,{"stream_name":"stdout","time":5349.125138093,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config_4_deeplabv3plus_r50_seed1.yaml\n"}
+,{"stream_name":"stderr","time":5350.933831029,"data":"W1129 11:27:42.330000 57898 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":5350.933863666,"data":"W1129 11:27:42.330000 57898 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":5350.933884907,"data":"W1129 11:27:42.330000 57898 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":5350.933890035,"data":"W1129 11:27:42.330000 57898 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":5361.56768814,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":5361.640926106,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":5371.969859252,"data":"epoch 0 loss 1.0240 val mIoU 0.1271 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5378.154953695,"data":"epoch 1 loss 0.8947 val mIoU 0.2759 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5384.669343803,"data":"epoch 2 loss 0.8300 val mIoU 0.3187 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5391.095971617,"data":"epoch 3 loss 0.7835 val mIoU 0.3505 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5397.707111992,"data":"epoch 4 loss 0.7449 val mIoU 0.3659 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5404.338005162,"data":"epoch 5 loss 0.7244 val mIoU 0.3715 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5410.707741994,"data":"epoch 6 loss 0.6892 val mIoU 0.3858 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5417.710928801,"data":"epoch 7 loss 0.6807 val mIoU 0.3929 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5424.156373575,"data":"epoch 8 loss 0.6629 val mIoU 0.4028 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5430.654191255,"data":"epoch 9 loss 0.6671 val mIoU 0.4076 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5437.10043924,"data":"epoch 10 loss 0.6628 val mIoU 0.4010 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5443.264371649,"data":"epoch 11 loss 0.6456 val mIoU 0.4072 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5449.397834921,"data":"epoch 12 loss 0.6342 val mIoU 0.4120 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5455.861983034,"data":"epoch 13 loss 0.6445 val mIoU 0.4229 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5462.486900879,"data":"epoch 14 loss 0.6283 val mIoU 0.4185 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5468.602832147,"data":"epoch 15 loss 0.6193 val mIoU 0.4133 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5474.675450143,"data":"epoch 16 loss 0.6264 val mIoU 0.4248 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5481.179009535,"data":"epoch 17 loss 0.6164 val mIoU 0.4249 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5487.840867048,"data":"epoch 18 loss 0.6222 val mIoU 0.4251 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5494.272768844,"data":"epoch 19 loss 0.6124 val mIoU 0.4243 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5500.457996125,"data":"epoch 20 loss 0.6003 val mIoU 0.4222 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5506.450119621,"data":"epoch 21 loss 0.6118 val mIoU 0.4279 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5512.932452619,"data":"epoch 22 loss 0.6001 val mIoU 0.4235 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5518.986434344,"data":"epoch 23 loss 0.6049 val mIoU 0.4309 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5525.48913016,"data":"epoch 24 loss 0.6084 val mIoU 0.4329 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5532.224433377,"data":"epoch 25 loss 0.5998 val mIoU 0.4368 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5538.671636378,"data":"epoch 26 loss 0.5980 val mIoU 0.4326 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5544.839589829,"data":"epoch 27 loss 0.5858 val mIoU 0.4381 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5551.355973647,"data":"epoch 28 loss 0.5967 val mIoU 0.4332 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5557.412294432,"data":"epoch 29 loss 0.6082 val mIoU 0.4328 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5563.50582201,"data":"epoch 30 loss 0.6016 val mIoU 0.4376 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5569.578650705,"data":"epoch 31 loss 0.5958 val mIoU 0.4367 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5575.694107683,"data":"epoch 32 loss 0.5820 val mIoU 0.4403 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5582.070295736,"data":"epoch 33 loss 0.5878 val mIoU 0.4400 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5588.261320014,"data":"epoch 34 loss 0.5747 val mIoU 0.4372 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5594.329936762,"data":"epoch 35 loss 0.5965 val mIoU 0.4414 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5600.777624463,"data":"epoch 36 loss 0.5864 val mIoU 0.4415 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5607.249233785,"data":"epoch 37 loss 0.5803 val mIoU 0.4413 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5613.362107654,"data":"epoch 38 loss 0.5798 val mIoU 0.4451 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5619.799198772,"data":"epoch 39 loss 0.5733 val mIoU 0.4396 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5626.003946102,"data":"epoch 40 loss 0.5798 val mIoU 0.4466 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5632.572375717,"data":"epoch 41 loss 0.5727 val mIoU 0.4410 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5638.732356244,"data":"epoch 42 loss 0.5814 val mIoU 0.4390 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5644.723334907,"data":"epoch 43 loss 0.5729 val mIoU 0.4443 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5650.80066105,"data":"epoch 44 loss 0.5736 val mIoU 0.4451 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5656.842601624,"data":"epoch 45 loss 0.5780 val mIoU 0.4490 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5663.23496555,"data":"epoch 46 loss 0.5702 val mIoU 0.4457 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5669.336568056,"data":"epoch 47 loss 0.5571 val mIoU 0.4442 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5675.409783807,"data":"epoch 48 loss 0.5657 val mIoU 0.4448 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5681.574694809,"data":"epoch 49 loss 0.5646 val mIoU 0.4482 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5687.529834115,"data":"epoch 50 loss 0.5705 val mIoU 0.4461 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5693.79206532,"data":"epoch 51 loss 0.5581 val mIoU 0.4480 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5699.861088954,"data":"epoch 52 loss 0.5779 val mIoU 0.4488 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5706.067173248,"data":"epoch 53 loss 0.5739 val mIoU 0.4479 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5712.205317235,"data":"epoch 54 loss 0.5535 val mIoU 0.4477 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5718.3320658,"data":"epoch 55 loss 0.5670 val mIoU 0.4512 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5724.908911569,"data":"epoch 56 loss 0.5707 val mIoU 0.4458 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5731.027180583,"data":"epoch 57 loss 0.5669 val mIoU 0.4484 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5737.089303424,"data":"epoch 58 loss 0.5788 val mIoU 0.4545 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5743.630800532,"data":"epoch 59 loss 0.5815 val mIoU 0.4503 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5749.685961164,"data":"epoch 60 loss 0.5509 val mIoU 0.4511 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5755.79432809,"data":"epoch 61 loss 0.5613 val mIoU 0.4477 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5762.007598725,"data":"epoch 62 loss 0.5613 val mIoU 0.4573 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5768.451759863,"data":"epoch 63 loss 0.5571 val mIoU 0.4544 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5774.763220729,"data":"epoch 64 loss 0.5749 val mIoU 0.4547 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5780.768344288,"data":"epoch 65 loss 0.5460 val mIoU 0.4484 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5787.164754916,"data":"epoch 66 loss 0.5443 val mIoU 0.4529 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5793.268699564,"data":"epoch 67 loss 0.5695 val mIoU 0.4502 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5799.433856843,"data":"epoch 68 loss 0.5529 val mIoU 0.4544 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5805.537165279,"data":"epoch 69 loss 0.5564 val mIoU 0.4550 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5811.672776046,"data":"epoch 70 loss 0.5525 val mIoU 0.4544 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5817.764217284,"data":"epoch 71 loss 0.5657 val mIoU 0.4535 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5823.966096128,"data":"epoch 72 loss 0.5635 val mIoU 0.4551 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5830.053927646,"data":"epoch 73 loss 0.5520 val mIoU 0.4566 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5836.069354711,"data":"epoch 74 loss 0.5599 val mIoU 0.4548 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5842.250006304,"data":"epoch 75 loss 0.5481 val mIoU 0.4572 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5848.274895364,"data":"epoch 76 loss 0.5574 val mIoU 0.4545 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5854.432126385,"data":"epoch 77 loss 0.5482 val mIoU 0.4564 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5860.485718884,"data":"epoch 78 loss 0.5450 val mIoU 0.4584 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5867.032416233,"data":"epoch 79 loss 0.5694 val mIoU 0.4597 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5873.537084242,"data":"epoch 80 loss 0.5390 val mIoU 0.4594 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5879.518920061,"data":"epoch 81 loss 0.5438 val mIoU 0.4532 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5885.689805735,"data":"epoch 82 loss 0.5597 val mIoU 0.4572 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5891.820409661,"data":"epoch 83 loss 0.5408 val mIoU 0.4582 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5897.89430129,"data":"epoch 84 loss 0.5557 val mIoU 0.4587 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5904.066848685,"data":"epoch 85 loss 0.5525 val mIoU 0.4589 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5910.058935143,"data":"epoch 86 loss 0.5321 val mIoU 0.4585 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5916.206492332,"data":"epoch 87 loss 0.5406 val mIoU 0.4578 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5922.185091954,"data":"epoch 88 loss 0.5535 val mIoU 0.4587 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5928.354177359,"data":"epoch 89 loss 0.5499 val mIoU 0.4569 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5934.505345168,"data":"epoch 90 loss 0.5503 val mIoU 0.4586 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5940.586181157,"data":"epoch 91 loss 0.5415 val mIoU 0.4597 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5946.723533419,"data":"epoch 92 loss 0.5443 val mIoU 0.4597 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5952.783548858,"data":"epoch 93 loss 0.5391 val mIoU 0.4606 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5959.384491439,"data":"epoch 94 loss 0.5459 val mIoU 0.4591 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5965.466624091,"data":"epoch 95 loss 0.5396 val mIoU 0.4603 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5971.597620776,"data":"epoch 96 loss 0.5264 val mIoU 0.4615 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5978.095528816,"data":"epoch 97 loss 0.5400 val mIoU 0.4606 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5984.158781883,"data":"epoch 98 loss 0.5408 val mIoU 0.4594 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5990.390419247,"data":"epoch 99 loss 0.5510 val mIoU 0.4556 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":5996.462641168,"data":"epoch 100 loss 0.5574 val mIoU 0.4572 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6002.626951924,"data":"epoch 101 loss 0.5547 val mIoU 0.4603 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6008.662615129,"data":"epoch 102 loss 0.5432 val mIoU 0.4607 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6014.767064891,"data":"epoch 103 loss 0.5661 val mIoU 0.4602 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6020.911869083,"data":"epoch 104 loss 0.5394 val mIoU 0.4576 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6027.091903686,"data":"epoch 105 loss 0.5372 val mIoU 0.4632 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6033.57052065,"data":"epoch 106 loss 0.5495 val mIoU 0.4630 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6039.581212702,"data":"epoch 107 loss 0.5565 val mIoU 0.4560 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6045.775214249,"data":"epoch 108 loss 0.5450 val mIoU 0.4617 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6051.832347356,"data":"epoch 109 loss 0.5552 val mIoU 0.4616 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6058.023024339,"data":"epoch 110 loss 0.5465 val mIoU 0.4635 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6064.592206187,"data":"epoch 111 loss 0.5448 val mIoU 0.4647 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6071.218765226,"data":"epoch 112 loss 0.5326 val mIoU 0.4620 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6077.360966865,"data":"epoch 113 loss 0.5384 val mIoU 0.4639 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6083.610446259,"data":"epoch 114 loss 0.5567 val mIoU 0.4638 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6089.792076472,"data":"epoch 115 loss 0.5457 val mIoU 0.4617 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6095.974907441,"data":"epoch 116 loss 0.5474 val mIoU 0.4592 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6102.232574064,"data":"epoch 117 loss 0.5495 val mIoU 0.4641 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6108.340783381,"data":"epoch 118 loss 0.5326 val mIoU 0.4624 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6114.55767086,"data":"epoch 119 loss 0.5342 val mIoU 0.4612 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6120.686869044,"data":"epoch 120 loss 0.5291 val mIoU 0.4558 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6126.830628899,"data":"epoch 121 loss 0.5383 val mIoU 0.4641 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6132.968785133,"data":"epoch 122 loss 0.5333 val mIoU 0.4641 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6138.991427976,"data":"epoch 123 loss 0.5407 val mIoU 0.4637 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6145.193603893,"data":"epoch 124 loss 0.5443 val mIoU 0.4609 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6151.284074009,"data":"epoch 125 loss 0.5349 val mIoU 0.4631 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6157.377379736,"data":"epoch 126 loss 0.5386 val mIoU 0.4651 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6163.818609499,"data":"epoch 127 loss 0.5277 val mIoU 0.4630 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6170.001785672,"data":"epoch 128 loss 0.5322 val mIoU 0.4635 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6176.096348327,"data":"epoch 129 loss 0.5373 val mIoU 0.4612 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6182.210897729,"data":"epoch 130 loss 0.5241 val mIoU 0.4658 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6188.648796974,"data":"epoch 131 loss 0.5330 val mIoU 0.4631 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6194.794453911,"data":"epoch 132 loss 0.5290 val mIoU 0.4640 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6200.884755939,"data":"epoch 133 loss 0.5321 val mIoU 0.4649 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6207.159865844,"data":"epoch 134 loss 0.5412 val mIoU 0.4632 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6213.085518852,"data":"epoch 135 loss 0.5284 val mIoU 0.4653 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6219.285923513,"data":"epoch 136 loss 0.5332 val mIoU 0.4663 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6225.862072942,"data":"epoch 137 loss 0.5325 val mIoU 0.4663 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6232.017415367,"data":"epoch 138 loss 0.5175 val mIoU 0.4666 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6238.460007342,"data":"epoch 139 loss 0.5376 val mIoU 0.4647 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6244.662689,"data":"epoch 140 loss 0.5460 val mIoU 0.4662 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6250.700862738,"data":"epoch 141 loss 0.5418 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6256.857963905,"data":"epoch 142 loss 0.5481 val mIoU 0.4651 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6262.94174979,"data":"epoch 143 loss 0.5400 val mIoU 0.4643 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6269.009737954,"data":"epoch 144 loss 0.5350 val mIoU 0.4661 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6275.177109928,"data":"epoch 145 loss 0.5345 val mIoU 0.4655 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6281.347193031,"data":"epoch 146 loss 0.5485 val mIoU 0.4640 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6287.416114079,"data":"epoch 147 loss 0.5372 val mIoU 0.4663 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6293.567917877,"data":"epoch 148 loss 0.5306 val mIoU 0.4665 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6299.682664705,"data":"epoch 149 loss 0.5297 val mIoU 0.4657 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6305.82972156,"data":"epoch 150 loss 0.5287 val mIoU 0.4656 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6312.007101393,"data":"epoch 151 loss 0.5352 val mIoU 0.4653 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6318.042432831,"data":"epoch 152 loss 0.5237 val mIoU 0.4664 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6324.300730296,"data":"epoch 153 loss 0.5381 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6330.65283534,"data":"epoch 154 loss 0.5087 val mIoU 0.4669 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6337.269278931,"data":"epoch 155 loss 0.5268 val mIoU 0.4667 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6343.313971309,"data":"epoch 156 loss 0.5238 val mIoU 0.4657 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6349.45009415,"data":"epoch 157 loss 0.5410 val mIoU 0.4652 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6355.625869034,"data":"epoch 158 loss 0.5437 val mIoU 0.4669 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6361.712665113,"data":"epoch 159 loss 0.5311 val mIoU 0.4650 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6367.679086417,"data":"epoch 160 loss 0.5365 val mIoU 0.4657 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6373.857197823,"data":"epoch 161 loss 0.5214 val mIoU 0.4655 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6379.887700953,"data":"epoch 162 loss 0.5242 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6386.046788882,"data":"epoch 163 loss 0.5420 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6392.316248015,"data":"epoch 164 loss 0.5442 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6398.491082554,"data":"epoch 165 loss 0.5285 val mIoU 0.4677 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6405.089299469,"data":"epoch 166 loss 0.5282 val mIoU 0.4658 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6411.26723435,"data":"epoch 167 loss 0.5372 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6417.329023179,"data":"epoch 168 loss 0.5225 val mIoU 0.4662 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6423.56117922,"data":"epoch 169 loss 0.5210 val mIoU 0.4680 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6430.254602331,"data":"epoch 170 loss 0.5274 val mIoU 0.4662 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6436.406550668,"data":"epoch 171 loss 0.5194 val mIoU 0.4650 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6442.515358038,"data":"epoch 172 loss 0.5277 val mIoU 0.4687 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6449.127001243,"data":"epoch 173 loss 0.5229 val mIoU 0.4665 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6455.23358991,"data":"epoch 174 loss 0.5274 val mIoU 0.4669 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6461.444126836,"data":"epoch 175 loss 0.5301 val mIoU 0.4671 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6467.586447634,"data":"epoch 176 loss 0.5256 val mIoU 0.4671 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6473.754961879,"data":"epoch 177 loss 0.5426 val mIoU 0.4682 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6479.821095055,"data":"epoch 178 loss 0.5252 val mIoU 0.4692 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6486.297622169,"data":"epoch 179 loss 0.5417 val mIoU 0.4688 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6492.480663659,"data":"epoch 180 loss 0.5320 val mIoU 0.4677 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6498.509982108,"data":"epoch 181 loss 0.5294 val mIoU 0.4675 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6504.707625228,"data":"epoch 182 loss 0.5178 val mIoU 0.4679 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6510.769245615,"data":"epoch 183 loss 0.5347 val mIoU 0.4669 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6516.96343408,"data":"epoch 184 loss 0.5400 val mIoU 0.4666 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6523.027856488,"data":"epoch 185 loss 0.5297 val mIoU 0.4684 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6529.127966727,"data":"epoch 186 loss 0.5206 val mIoU 0.4685 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6535.379410758,"data":"epoch 187 loss 0.5314 val mIoU 0.4690 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6541.504548665,"data":"epoch 188 loss 0.5343 val mIoU 0.4684 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6547.583676512,"data":"epoch 189 loss 0.5384 val mIoU 0.4688 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6553.827468334,"data":"epoch 190 loss 0.5356 val mIoU 0.4688 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6559.960989082,"data":"epoch 191 loss 0.5320 val mIoU 0.4697 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6566.536489984,"data":"epoch 192 loss 0.5302 val mIoU 0.4684 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6572.588498163,"data":"epoch 193 loss 0.5313 val mIoU 0.4675 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6578.770724008,"data":"epoch 194 loss 0.5276 val mIoU 0.4665 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6584.932782412,"data":"epoch 195 loss 0.5061 val mIoU 0.4687 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6590.961414212,"data":"epoch 196 loss 0.5331 val mIoU 0.4682 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6597.047576081,"data":"epoch 197 loss 0.5390 val mIoU 0.4680 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6603.269009194,"data":"epoch 198 loss 0.5315 val mIoU 0.4685 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6609.345008546,"data":"epoch 199 loss 0.5185 val mIoU 0.4685 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6612.984118642,"data":"==== run 5: configs/train/deeplabv3plus_r50.yaml seed 2\n"}
+,{"stream_name":"stdout","time":6612.984144578,"data":"name: deeplabv3plus_r50\n"}
+,{"stream_name":"stdout","time":6612.984148635,"data":"seed: 2\n"}
+,{"stream_name":"stdout","time":6612.984151691,"data":"expected_gpus: 2\n"}
+,{"stream_name":"stdout","time":6612.984155015,"data":"model:\n"}
+,{"stream_name":"stdout","time":6612.984158379,"data":"  arch: deeplabv3plus\n"}
+,{"stream_name":"stdout","time":6612.98416151,"data":"  encoder: resnet50\n"}
+,{"stream_name":"stdout","time":6612.984164749,"data":"  channels: 11\n"}
+,{"stream_name":"stdout","time":6612.98416793,"data":"  classes: 4\n"}
+,{"stream_name":"stdout","time":6612.984171378,"data":"  pretrained: imagenet\n"}
+,{"stream_name":"stdout","time":6612.98417483,"data":"train:\n"}
+,{"stream_name":"stdout","time":6612.984178152,"data":"  epochs: 200\n"}
+,{"stream_name":"stdout","time":6612.984181547,"data":"  batch_size_per_gpu: 8\n"}
+,{"stream_name":"stdout","time":6612.98418515,"data":"  lr: 0.0001\n"}
+,{"stream_name":"stdout","time":6612.984188474,"data":"  poly_power: 1.0\n"}
+,{"stream_name":"stdout","time":6612.984191874,"data":"  weight_decay: 0.01\n"}
+,{"stream_name":"stdout","time":6612.984195104,"data":"  num_workers: 4\n"}
+,{"stream_name":"stdout","time":6612.984198374,"data":"  amp: true\n"}
+,{"stream_name":"stdout","time":6612.984201409,"data":"  max_wall_hours: 3\n"}
+,{"stream_name":"stdout","time":6612.984204962,"data":"data:\n"}
+,{"stream_name":"stdout","time":6612.984208756,"data":"  tile_dir: /tmp/tiles\n"}
+,{"stream_name":"stdout","time":6612.984212386,"data":"  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_train.txt\n"}
+,{"stream_name":"stdout","time":6612.984216774,"data":"  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_val.txt\n"}
+,{"stream_name":"stdout","time":6612.98422043,"data":"  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json\n"}
+,{"stream_name":"stdout","time":6612.984224384,"data":"  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_tile_stats.csv\n"}
+,{"stream_name":"stdout","time":6612.984228457,"data":"results_dir: /kaggle/working/results\n"}
+,{"stream_name":"stdout","time":6612.984232095,"data":"checkpoint_dir: /kaggle/working/checkpoints\n"}
+,{"stream_name":"stdout","time":6612.98423585,"data":"\n"}
+,{"stream_name":"stdout","time":6612.984239469,"data":"+ torchrun --standalone --nproc_per_node=2 scripts/train.py --config /kaggle/working/run_config_5_deeplabv3plus_r50_seed2.yaml\n"}
+,{"stream_name":"stderr","time":6614.800101283,"data":"W1129 11:48:46.196000 72346 torch/distributed/run.py:851] \n"}
+,{"stream_name":"stderr","time":6614.800161819,"data":"W1129 11:48:46.196000 72346 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stderr","time":6614.80016889,"data":"W1129 11:48:46.196000 72346 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n"}
+,{"stream_name":"stderr","time":6614.800174724,"data":"W1129 11:48:46.196000 72346 torch/distributed/run.py:851] *****************************************\n"}
+,{"stream_name":"stdout","time":6633.331114723,"data":"epoch 0 loss 0.9135 val mIoU 0.2421 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6639.580483588,"data":"epoch 1 loss 0.8184 val mIoU 0.2934 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6646.103706539,"data":"epoch 2 loss 0.7776 val mIoU 0.3285 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6652.416823655,"data":"epoch 3 loss 0.7421 val mIoU 0.3549 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6658.918790351,"data":"epoch 4 loss 0.7233 val mIoU 0.3607 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6665.498385025,"data":"epoch 5 loss 0.6877 val mIoU 0.3758 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6672.037002398,"data":"epoch 6 loss 0.6817 val mIoU 0.3803 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6678.532454383,"data":"epoch 7 loss 0.6626 val mIoU 0.3948 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6685.29370455,"data":"epoch 8 loss 0.6679 val mIoU 0.3930 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6691.424424973,"data":"epoch 9 loss 0.6633 val mIoU 0.3954 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6697.984895608,"data":"epoch 10 loss 0.6428 val mIoU 0.4043 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6704.542124123,"data":"epoch 11 loss 0.6329 val mIoU 0.4115 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6711.111158585,"data":"epoch 12 loss 0.6426 val mIoU 0.4127 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6717.559173832,"data":"epoch 13 loss 0.6275 val mIoU 0.4169 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6724.215202112,"data":"epoch 14 loss 0.6168 val mIoU 0.4166 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6730.340546057,"data":"epoch 15 loss 0.6264 val mIoU 0.4118 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6736.560242708,"data":"epoch 16 loss 0.6147 val mIoU 0.4180 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6742.905093955,"data":"epoch 17 loss 0.6240 val mIoU 0.4234 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6749.448844247,"data":"epoch 18 loss 0.6124 val mIoU 0.4173 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6755.542297583,"data":"epoch 19 loss 0.6013 val mIoU 0.4214 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6761.688891758,"data":"epoch 20 loss 0.6133 val mIoU 0.4252 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6768.259209865,"data":"epoch 21 loss 0.5996 val mIoU 0.4249 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6774.451961194,"data":"epoch 22 loss 0.6049 val mIoU 0.4296 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6780.977910596,"data":"epoch 23 loss 0.6090 val mIoU 0.4356 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6787.503586797,"data":"epoch 24 loss 0.6000 val mIoU 0.4291 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6793.602024167,"data":"epoch 25 loss 0.5984 val mIoU 0.4315 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6799.536452284,"data":"epoch 26 loss 0.5859 val mIoU 0.4365 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6805.986076235,"data":"epoch 27 loss 0.5962 val mIoU 0.4301 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6812.25818097,"data":"epoch 28 loss 0.6078 val mIoU 0.4353 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6818.414243711,"data":"epoch 29 loss 0.6020 val mIoU 0.4388 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6825.109857603,"data":"epoch 30 loss 0.5976 val mIoU 0.4328 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6831.16569477,"data":"epoch 31 loss 0.5835 val mIoU 0.4383 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6837.310807425,"data":"epoch 32 loss 0.5873 val mIoU 0.4350 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6843.496649553,"data":"epoch 33 loss 0.5766 val mIoU 0.4392 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6851.349729147,"data":"epoch 34 loss 0.6001 val mIoU 0.4380 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6857.242441552,"data":"epoch 35 loss 0.5858 val mIoU 0.4435 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6863.917562094,"data":"epoch 36 loss 0.5798 val mIoU 0.4432 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6869.937187604,"data":"epoch 37 loss 0.5804 val mIoU 0.4437 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6876.640114787,"data":"epoch 38 loss 0.5734 val mIoU 0.4422 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6882.729964851,"data":"epoch 39 loss 0.5790 val mIoU 0.4389 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6888.909991007,"data":"epoch 40 loss 0.5732 val mIoU 0.4408 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6895.076598705,"data":"epoch 41 loss 0.5809 val mIoU 0.4406 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6901.292607195,"data":"epoch 42 loss 0.5723 val mIoU 0.4441 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6907.959344964,"data":"epoch 43 loss 0.5748 val mIoU 0.4432 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6914.16989811,"data":"epoch 44 loss 0.5791 val mIoU 0.4440 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6920.31248487,"data":"epoch 45 loss 0.5713 val mIoU 0.4504 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6926.907241718,"data":"epoch 46 loss 0.5559 val mIoU 0.4473 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6932.824191112,"data":"epoch 47 loss 0.5655 val mIoU 0.4445 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6938.923245242,"data":"epoch 48 loss 0.5654 val mIoU 0.4476 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6945.161861831,"data":"epoch 49 loss 0.5707 val mIoU 0.4461 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6951.388110761,"data":"epoch 50 loss 0.5598 val mIoU 0.4459 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6957.465770526,"data":"epoch 51 loss 0.5753 val mIoU 0.4450 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6963.899090812,"data":"epoch 52 loss 0.5722 val mIoU 0.4517 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6970.252921313,"data":"epoch 53 loss 0.5505 val mIoU 0.4467 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6976.574541317,"data":"epoch 54 loss 0.5655 val mIoU 0.4494 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6982.663075342,"data":"epoch 55 loss 0.5705 val mIoU 0.4498 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6988.807015123,"data":"epoch 56 loss 0.5658 val mIoU 0.4505 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":6995.030769496,"data":"epoch 57 loss 0.5799 val mIoU 0.4530 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7001.702023706,"data":"epoch 58 loss 0.5820 val mIoU 0.4499 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7007.930487771,"data":"epoch 59 loss 0.5503 val mIoU 0.4452 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7014.154127716,"data":"epoch 60 loss 0.5613 val mIoU 0.4482 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7020.40162089,"data":"epoch 61 loss 0.5613 val mIoU 0.4535 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7027.169745949,"data":"epoch 62 loss 0.5559 val mIoU 0.4510 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7033.423157303,"data":"epoch 63 loss 0.5743 val mIoU 0.4510 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7039.529659988,"data":"epoch 64 loss 0.5456 val mIoU 0.4521 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7045.836217515,"data":"epoch 65 loss 0.5436 val mIoU 0.4544 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7052.428553941,"data":"epoch 66 loss 0.5669 val mIoU 0.4527 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7058.62063636,"data":"epoch 67 loss 0.5519 val mIoU 0.4496 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7064.820221359,"data":"epoch 68 loss 0.5554 val mIoU 0.4550 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7071.243031728,"data":"epoch 69 loss 0.5511 val mIoU 0.4527 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7077.488917062,"data":"epoch 70 loss 0.5662 val mIoU 0.4570 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7083.979240027,"data":"epoch 71 loss 0.5627 val mIoU 0.4555 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7090.176031554,"data":"epoch 72 loss 0.5505 val mIoU 0.4556 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7096.32109638,"data":"epoch 73 loss 0.5588 val mIoU 0.4537 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7102.520009134,"data":"epoch 74 loss 0.5466 val mIoU 0.4564 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7108.67284081,"data":"epoch 75 loss 0.5561 val mIoU 0.4573 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7115.234818234,"data":"epoch 76 loss 0.5471 val mIoU 0.4583 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7121.801873124,"data":"epoch 77 loss 0.5445 val mIoU 0.4556 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7127.875084814,"data":"epoch 78 loss 0.5700 val mIoU 0.4592 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7134.668924997,"data":"epoch 79 loss 0.5391 val mIoU 0.4519 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7140.942151892,"data":"epoch 80 loss 0.5430 val mIoU 0.4564 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7147.143047021,"data":"epoch 81 loss 0.5607 val mIoU 0.4532 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7153.410615864,"data":"epoch 82 loss 0.5424 val mIoU 0.4533 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7159.48309369,"data":"epoch 83 loss 0.5553 val mIoU 0.4567 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7165.716604691,"data":"epoch 84 loss 0.5523 val mIoU 0.4579 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7171.876434451,"data":"epoch 85 loss 0.5321 val mIoU 0.4561 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7178.091297946,"data":"epoch 86 loss 0.5400 val mIoU 0.4591 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7184.271946703,"data":"epoch 87 loss 0.5523 val mIoU 0.4574 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7190.393350345,"data":"epoch 88 loss 0.5492 val mIoU 0.4558 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7196.518914789,"data":"epoch 89 loss 0.5493 val mIoU 0.4585 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7202.662196379,"data":"epoch 90 loss 0.5408 val mIoU 0.4588 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7208.71613143,"data":"epoch 91 loss 0.5438 val mIoU 0.4586 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7214.849853725,"data":"epoch 92 loss 0.5380 val mIoU 0.4609 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7221.378875539,"data":"epoch 93 loss 0.5451 val mIoU 0.4572 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7227.394815845,"data":"epoch 94 loss 0.5395 val mIoU 0.4607 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7233.660135477,"data":"epoch 95 loss 0.5257 val mIoU 0.4627 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7240.066831844,"data":"epoch 96 loss 0.5392 val mIoU 0.4583 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7246.283765378,"data":"epoch 97 loss 0.5402 val mIoU 0.4610 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7252.295242686,"data":"epoch 98 loss 0.5497 val mIoU 0.4563 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7258.436321822,"data":"epoch 99 loss 0.5564 val mIoU 0.4535 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7264.592741565,"data":"epoch 100 loss 0.5535 val mIoU 0.4578 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7270.671310255,"data":"epoch 101 loss 0.5431 val mIoU 0.4608 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7276.863268188,"data":"epoch 102 loss 0.5661 val mIoU 0.4583 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7283.064340541,"data":"epoch 103 loss 0.5393 val mIoU 0.4592 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7289.142498066,"data":"epoch 104 loss 0.5368 val mIoU 0.4623 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7295.283935603,"data":"epoch 105 loss 0.5487 val mIoU 0.4622 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7301.505354973,"data":"epoch 106 loss 0.5564 val mIoU 0.4570 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7307.604076519,"data":"epoch 107 loss 0.5455 val mIoU 0.4577 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7313.796350604,"data":"epoch 108 loss 0.5541 val mIoU 0.4592 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7319.835775672,"data":"epoch 109 loss 0.5467 val mIoU 0.4610 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7326.066690703,"data":"epoch 110 loss 0.5442 val mIoU 0.4602 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7332.269850685,"data":"epoch 111 loss 0.5326 val mIoU 0.4597 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7338.417245932,"data":"epoch 112 loss 0.5385 val mIoU 0.4624 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7344.621744297,"data":"epoch 113 loss 0.5565 val mIoU 0.4627 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7350.789184241,"data":"epoch 114 loss 0.5448 val mIoU 0.4591 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7356.923905667,"data":"epoch 115 loss 0.5471 val mIoU 0.4577 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7363.265812228,"data":"epoch 116 loss 0.5496 val mIoU 0.4621 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7369.36605258,"data":"epoch 117 loss 0.5324 val mIoU 0.4605 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7375.56121897,"data":"epoch 118 loss 0.5340 val mIoU 0.4636 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7382.182145016,"data":"epoch 119 loss 0.5277 val mIoU 0.4612 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7388.284941617,"data":"epoch 120 loss 0.5379 val mIoU 0.4619 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7394.510839647,"data":"epoch 121 loss 0.5325 val mIoU 0.4627 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7400.673179648,"data":"epoch 122 loss 0.5400 val mIoU 0.4616 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7406.843972484,"data":"epoch 123 loss 0.5438 val mIoU 0.4618 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7413.014652071,"data":"epoch 124 loss 0.5344 val mIoU 0.4606 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7419.101308109,"data":"epoch 125 loss 0.5383 val mIoU 0.4644 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7425.610246761,"data":"epoch 126 loss 0.5272 val mIoU 0.4621 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7431.919308949,"data":"epoch 127 loss 0.5318 val mIoU 0.4632 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7437.936348823,"data":"epoch 128 loss 0.5370 val mIoU 0.4606 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7444.199695553,"data":"epoch 129 loss 0.5236 val mIoU 0.4650 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7450.639555708,"data":"epoch 130 loss 0.5326 val mIoU 0.4635 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7456.860052808,"data":"epoch 131 loss 0.5284 val mIoU 0.4642 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7462.857945752,"data":"epoch 132 loss 0.5324 val mIoU 0.4644 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7469.034990502,"data":"epoch 133 loss 0.5405 val mIoU 0.4616 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7475.134347141,"data":"epoch 134 loss 0.5280 val mIoU 0.4641 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7481.31477068,"data":"epoch 135 loss 0.5323 val mIoU 0.4635 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7487.389524628,"data":"epoch 136 loss 0.5311 val mIoU 0.4632 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7493.720477936,"data":"epoch 137 loss 0.5175 val mIoU 0.4652 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7500.232852616,"data":"epoch 138 loss 0.5376 val mIoU 0.4637 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7506.602127983,"data":"epoch 139 loss 0.5455 val mIoU 0.4655 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7513.247777113,"data":"epoch 140 loss 0.5418 val mIoU 0.4643 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7519.382400381,"data":"epoch 141 loss 0.5478 val mIoU 0.4646 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7525.580470081,"data":"epoch 142 loss 0.5401 val mIoU 0.4629 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7531.801559889,"data":"epoch 143 loss 0.5345 val mIoU 0.4644 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7537.812365075,"data":"epoch 144 loss 0.5338 val mIoU 0.4647 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7544.112045366,"data":"epoch 145 loss 0.5483 val mIoU 0.4648 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7550.294684209,"data":"epoch 146 loss 0.5369 val mIoU 0.4652 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7556.629524458,"data":"epoch 147 loss 0.5306 val mIoU 0.4653 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7562.788911382,"data":"epoch 148 loss 0.5293 val mIoU 0.4652 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7568.899497819,"data":"epoch 149 loss 0.5287 val mIoU 0.4656 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7575.592091671,"data":"epoch 150 loss 0.5347 val mIoU 0.4640 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7581.834908473,"data":"epoch 151 loss 0.5241 val mIoU 0.4656 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7588.50528998,"data":"epoch 152 loss 0.5369 val mIoU 0.4628 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7594.762574671,"data":"epoch 153 loss 0.5083 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7600.827609826,"data":"epoch 154 loss 0.5265 val mIoU 0.4656 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7607.119832686,"data":"epoch 155 loss 0.5238 val mIoU 0.4643 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7613.233822132,"data":"epoch 156 loss 0.5406 val mIoU 0.4647 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7619.498245387,"data":"epoch 157 loss 0.5433 val mIoU 0.4649 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7625.744960037,"data":"epoch 158 loss 0.5310 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7631.871145897,"data":"epoch 159 loss 0.5363 val mIoU 0.4658 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7638.396449417,"data":"epoch 160 loss 0.5215 val mIoU 0.4641 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7644.57975314,"data":"epoch 161 loss 0.5236 val mIoU 0.4660 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7650.994067744,"data":"epoch 162 loss 0.5417 val mIoU 0.4654 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7657.220408996,"data":"epoch 163 loss 0.5445 val mIoU 0.4644 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7663.447959823,"data":"epoch 164 loss 0.5283 val mIoU 0.4667 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7669.86679397,"data":"epoch 165 loss 0.5286 val mIoU 0.4663 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7676.122910996,"data":"epoch 166 loss 0.5375 val mIoU 0.4666 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7682.185610518,"data":"epoch 167 loss 0.5226 val mIoU 0.4652 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7688.262160316,"data":"epoch 168 loss 0.5213 val mIoU 0.4652 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7694.454978691,"data":"epoch 169 loss 0.5278 val mIoU 0.4662 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7700.634114158,"data":"epoch 170 loss 0.5194 val mIoU 0.4668 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7707.145412432,"data":"epoch 171 loss 0.5271 val mIoU 0.4682 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7713.834985454,"data":"epoch 172 loss 0.5227 val mIoU 0.4660 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7719.865227348,"data":"epoch 173 loss 0.5275 val mIoU 0.4663 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7726.140165702,"data":"epoch 174 loss 0.5297 val mIoU 0.4662 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7732.215868408,"data":"epoch 175 loss 0.5257 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7738.228482976,"data":"epoch 176 loss 0.5431 val mIoU 0.4663 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7744.420091581,"data":"epoch 177 loss 0.5246 val mIoU 0.4682 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7750.970270941,"data":"epoch 178 loss 0.5422 val mIoU 0.4673 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7757.146977007,"data":"epoch 179 loss 0.5319 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7763.174778335,"data":"epoch 180 loss 0.5295 val mIoU 0.4653 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7769.344964315,"data":"epoch 181 loss 0.5178 val mIoU 0.4665 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7775.477327424,"data":"epoch 182 loss 0.5347 val mIoU 0.4658 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7781.659323602,"data":"epoch 183 loss 0.5397 val mIoU 0.4664 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7787.727969352,"data":"epoch 184 loss 0.5296 val mIoU 0.4676 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7793.856830162,"data":"epoch 185 loss 0.5200 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7800.008711605,"data":"epoch 186 loss 0.5304 val mIoU 0.4676 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7806.170948265,"data":"epoch 187 loss 0.5338 val mIoU 0.4673 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7812.29393921,"data":"epoch 188 loss 0.5384 val mIoU 0.4677 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7818.465992158,"data":"epoch 189 loss 0.5354 val mIoU 0.4674 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7824.745083598,"data":"epoch 190 loss 0.5317 val mIoU 0.4677 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7830.741431883,"data":"epoch 191 loss 0.5300 val mIoU 0.4675 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7836.939806909,"data":"epoch 192 loss 0.5315 val mIoU 0.4668 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7843.043097258,"data":"epoch 193 loss 0.5277 val mIoU 0.4651 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7849.156828253,"data":"epoch 194 loss 0.5054 val mIoU 0.4668 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7855.189706254,"data":"epoch 195 loss 0.5327 val mIoU 0.4664 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7861.335904206,"data":"epoch 196 loss 0.5385 val mIoU 0.4668 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7867.34898894,"data":"epoch 197 loss 0.5317 val mIoU 0.4680 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7873.550799992,"data":"epoch 198 loss 0.5185 val mIoU 0.4675 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stdout","time":7879.631079192,"data":"epoch 199 loss 0.5220 val mIoU 0.4672 samples per GPU [144.0, 144.0]\n"}
+,{"stream_name":"stderr","time":7885.489472977,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7885.48951911,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7885.853275435,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7885.853309409,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7886.701814989,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7887.671611922,"data":"[NbConvertApp] Writing 296544 bytes to __results__.html\n"}
+]
