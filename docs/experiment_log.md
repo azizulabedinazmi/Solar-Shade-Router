@@ -136,3 +136,17 @@ Decided from label statistics only, before any model was trained. Config `config
 - Bug fixed before any result: evaluation built SegFormer without weights from the default config (B0 sizes), which did not fit the B2 checkpoints. Now `build_model(..., load_weights=False)` builds the exact architecture from the pretrained config and the checkpoint supplies the weights (test checks B2 hidden sizes).
 - **Debug on the validation split only (local; not a reported result):** each checkpoint's 4-class val mIoU from the evaluator equals the value logged during training (e.g. U-Net seed 0: 0.524), confirming checkpoint loading. 3-class val mIoU: U-Net 0.648 +/- 0.005, SegFormer 0.613 +/- 0.002, DeepLabV3+ 0.578 +/- 0.001, WorldCover 2021 0.513, Impact Observatory 2023 0.327 (its tree and built classes agree poorly with our labels: 0.261 and 0.239). A local simulation of the staged Kaggle notebook (validation config) gave a byte-identical table.
 - The test split has still not been evaluated.
+
+## 2026-11-29: **H1 test evaluation, Kaggle `ssr-eval-h1` v1 (REPORTED RESULT)**
+- Kaggle CPU, code 4bcacf7 (from log), all 9 checkpoints found, no errors. Test split evaluated once, after both PLAN amendments; nothing is tuned after this run. Files: `results/kaggle/ssr-eval-h1/h1_test.{md,json}` (reference maps per tile in `data/kaggle_output/ssr-eval-h1/refs_test.npz`).
+- 67 test tiles, 4,382,218 pixels scored (all pixels with a valid label; the reference maps excluded none).
+- **3 shared classes, mIoU (mean +/- sample std over 3 seeds):**
+  - U-Net R34 (main): **0.649 +/- 0.006** (tree 0.366, built-up or bare 0.867, water or low veg 0.714); lowest seed 0.644
+  - SegFormer-B2: 0.615 +/- 0.002
+  - DeepLabV3+ R50: 0.584 +/- 0.002
+  - ESA WorldCover 2021: 0.464 (tree 0.296, built 0.662, water/low veg 0.434)
+  - Impact Observatory 2023: 0.352 (0.135, 0.577, 0.344)
+- **H1 is supported**: the main model's 3-seed mean (0.649) exceeds both references (by 0.185 over WorldCover); every seed of every model does too. Caveat (amendment 2): the truth is our automatic labels, so this is agreement with our label definitions, not field accuracy.
+- 4-class test mIoU (models only): U-Net 0.506 +/- 0.005 (building 0.421, impervious 0.524), SegFormer 0.477 +/- 0.002, DeepLabV3+ 0.446 +/- 0.002.
+- By zone (3-class mIoU; U-Net mean / WorldCover / Impact Observatory): Gazipur 0.629 / 0.500 / 0.275; Gulshan-Banani 0.605 / 0.429 / 0.343; Old Dhaka 0.616 / 0.506 / 0.419; Uttara 0.609 / 0.417 / 0.323; buffer tiles 0.640 / 0.429 / 0.331. U-Net leads in every zone.
+- Tree IoU on test is low for every method (U-Net 0.366 vs 0.530 on validation): the test tiles are dense urban with small, fragmented tree cover at 10 m.
