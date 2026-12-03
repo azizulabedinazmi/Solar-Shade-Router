@@ -1,0 +1,199 @@
+[{"stream_name":"stdout","time":1.213076258,"data":"inputs: ['/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":29.917959585,"data":"code snapshot: d2d28fe822276fde25ee5e7cbfe44474816845f1\n"}
+,{"stream_name":"stdout","time":29.960513935,"data":"+ /usr/bin/python3 -m pip install -q -e /tmp/ssr[geo]\n"}
+,{"stream_name":"stdout","time":51.838403799,"data":"+ /usr/bin/python3 scripts/build_zones.py --config /kaggle/working/run_config.yaml\n"}
+,{"stream_name":"stdout","time":56.40413218,"data":"==== zone old_dhaka\n"}
+,{"stream_name":"stdout","time":56.478446278,"data":"[sentinel2] downloading ...\n"}
+,{"stream_name":"stdout","time":61.215000208,"data":"  20 Sentinel-2 scenes to read\n"}
+,{"stream_name":"stderr","time":62.512725264,"data":"/usr/local/lib/python3.13/dist-packages/rasterio/warp.py:390: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.\n"}
+,{"stream_name":"stderr","time":62.512807533,"data":"  dest = _reproject(\n"}
+,{"stream_name":"stdout","time":111.955694937,"data":"[sentinel2] done in 54.7 s\n"}
+,{"stream_name":"stdout","time":111.95573095,"data":"[open_buildings] downloading ...\n"}
+,{"stream_name":"stdout","time":133.239392635,"data":"[open_buildings] done in 17.8 s\n"}
+,{"stream_name":"stdout","time":133.239422914,"data":"[canopy] downloading ...\n"}
+,{"stream_name":"stdout","time":180.792592482,"data":"[canopy] done in 47.0 s\n"}
+,{"stream_name":"stdout","time":180.792657221,"data":"[osm_water] downloading ...\n"}
+,{"stream_name":"stdout","time":578.677800898,"data":"[osm_water] done in 397.7 s\n"}
+,{"stream_name":"stdout","time":587.046569586,"data":"{\n"}
+,{"stream_name":"stdout","time":587.046640813,"data":"  \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":587.046649613,"data":"  \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":587.046656101,"data":"  \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":587.046661943,"data":"    \"tree\": 0.10181824166716433,\n"}
+,{"stream_name":"stdout","time":587.04666787,"data":"    \"building\": 0.3178600958576664,\n"}
+,{"stream_name":"stdout","time":587.046673334,"data":"    \"impervious_bare\": 0.4344384912652363,\n"}
+,{"stream_name":"stdout","time":587.046678034,"data":"    \"water_lowveg\": 0.145883054570271\n"}
+,{"stream_name":"stdout","time":587.04668254,"data":"  },\n"}
+,{"stream_name":"stdout","time":587.046687877,"data":"  \"canopy_imagery_dates\": [\n"}
+,{"stream_name":"stdout","time":587.046693084,"data":"    \"2020-03-12\",\n"}
+,{"stream_name":"stdout","time":587.046698497,"data":"    \"2020-04-09\"\n"}
+,{"stream_name":"stdout","time":587.046704038,"data":"  ],\n"}
+,{"stream_name":"stdout","time":587.046708847,"data":"  \"timings\": {\n"}
+,{"stream_name":"stdout","time":587.046713656,"data":"    \"sentinel2_s\": 54.7,\n"}
+,{"stream_name":"stdout","time":587.046718403,"data":"    \"open_buildings_s\": 17.8,\n"}
+,{"stream_name":"stdout","time":587.046723517,"data":"    \"canopy_s\": 47.0,\n"}
+,{"stream_name":"stdout","time":587.046728721,"data":"    \"osm_water_s\": 397.7\n"}
+,{"stream_name":"stdout","time":587.046733755,"data":"  }\n"}
+,{"stream_name":"stdout","time":587.046739588,"data":"}\n"}
+,{"stream_name":"stdout","time":587.046744814,"data":"==== zone uttara\n"}
+,{"stream_name":"stdout","time":587.047837131,"data":"[sentinel2] downloading ...\n"}
+,{"stream_name":"stdout","time":589.007289844,"data":"  20 Sentinel-2 scenes to read\n"}
+,{"stream_name":"stdout","time":629.485811097,"data":"[sentinel2] done in 41.6 s\n"}
+,{"stream_name":"stdout","time":629.485874262,"data":"[open_buildings] downloading ...\n"}
+,{"stream_name":"stdout","time":644.568586631,"data":"[open_buildings] done in 12.3 s\n"}
+,{"stream_name":"stdout","time":644.568624902,"data":"[canopy] downloading ...\n"}
+,{"stream_name":"stdout","time":693.304076906,"data":"[canopy] done in 48.3 s\n"}
+,{"stream_name":"stdout","time":693.304125058,"data":"[osm_water] downloading ...\n"}
+,{"stream_name":"stdout","time":1084.887476115,"data":"[osm_water] done in 391.4 s\n"}
+,{"stream_name":"stdout","time":1092.675061442,"data":"{\n"}
+,{"stream_name":"stdout","time":1092.675130943,"data":"  \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":1092.675140198,"data":"  \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":1092.675146061,"data":"  \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":1092.675151852,"data":"    \"tree\": 0.04985396468769841,\n"}
+,{"stream_name":"stdout","time":1092.675158074,"data":"    \"building\": 0.24985723305380414,\n"}
+,{"stream_name":"stdout","time":1092.675164185,"data":"    \"impervious_bare\": 0.44438110160488314,\n"}
+,{"stream_name":"stdout","time":1092.67516874,"data":"    \"water_lowveg\": 0.25590763926431853\n"}
+,{"stream_name":"stdout","time":1092.675173702,"data":"  },\n"}
+,{"stream_name":"stdout","time":1092.675178386,"data":"  \"canopy_imagery_dates\": [\n"}
+,{"stream_name":"stdout","time":1092.675183334,"data":"    \"2020-03-12\",\n"}
+,{"stream_name":"stdout","time":1092.67526187,"data":"    \"2020-04-09\"\n"}
+,{"stream_name":"stdout","time":1092.675270868,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1092.675276097,"data":"  \"timings\": {\n"}
+,{"stream_name":"stdout","time":1092.67528149,"data":"    \"sentinel2_s\": 41.6,\n"}
+,{"stream_name":"stdout","time":1092.67528701,"data":"    \"open_buildings_s\": 12.3,\n"}
+,{"stream_name":"stdout","time":1092.675292299,"data":"    \"canopy_s\": 48.3,\n"}
+,{"stream_name":"stdout","time":1092.675297999,"data":"    \"osm_water_s\": 391.4\n"}
+,{"stream_name":"stdout","time":1092.67530341,"data":"  }\n"}
+,{"stream_name":"stdout","time":1092.675308563,"data":"}\n"}
+,{"stream_name":"stdout","time":1092.675313718,"data":"==== zone gulshan_banani\n"}
+,{"stream_name":"stdout","time":1092.676400426,"data":"[sentinel2] downloading ...\n"}
+,{"stream_name":"stdout","time":1094.194683508,"data":"  20 Sentinel-2 scenes to read\n"}
+,{"stream_name":"stdout","time":1135.152687806,"data":"[sentinel2] done in 41.7 s\n"}
+,{"stream_name":"stdout","time":1135.15286966,"data":"[open_buildings] downloading ...\n"}
+,{"stream_name":"stdout","time":1152.440881856,"data":"[open_buildings] done in 14.1 s\n"}
+,{"stream_name":"stdout","time":1152.440945877,"data":"[canopy] downloading ...\n"}
+,{"stream_name":"stdout","time":1166.195813392,"data":"[canopy] done in 13.2 s\n"}
+,{"stream_name":"stdout","time":1166.19587965,"data":"[osm_water] downloading ...\n"}
+,{"stream_name":"stdout","time":1569.402561762,"data":"[osm_water] done in 403.0 s\n"}
+,{"stream_name":"stdout","time":1577.30471891,"data":"{\n"}
+,{"stream_name":"stdout","time":1577.304749567,"data":"  \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":1577.304755256,"data":"  \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":1577.304759985,"data":"  \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":1577.304765013,"data":"    \"tree\": 0.0944780279361567,\n"}
+,{"stream_name":"stdout","time":1577.304769868,"data":"    \"building\": 0.282158979024309,\n"}
+,{"stream_name":"stdout","time":1577.304774802,"data":"    \"impervious_bare\": 0.41575311209351445,\n"}
+,{"stream_name":"stdout","time":1577.304779695,"data":"    \"water_lowveg\": 0.20760990550173816\n"}
+,{"stream_name":"stdout","time":1577.304797819,"data":"  },\n"}
+,{"stream_name":"stdout","time":1577.304801988,"data":"  \"canopy_imagery_dates\": [\n"}
+,{"stream_name":"stdout","time":1577.304805791,"data":"    \"2020-03-12\"\n"}
+,{"stream_name":"stdout","time":1577.304810197,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1577.304814075,"data":"  \"timings\": {\n"}
+,{"stream_name":"stdout","time":1577.304817971,"data":"    \"sentinel2_s\": 41.7,\n"}
+,{"stream_name":"stdout","time":1577.304821937,"data":"    \"open_buildings_s\": 14.1,\n"}
+,{"stream_name":"stdout","time":1577.304825933,"data":"    \"canopy_s\": 13.2,\n"}
+,{"stream_name":"stdout","time":1577.304830004,"data":"    \"osm_water_s\": 403.0\n"}
+,{"stream_name":"stdout","time":1577.304834069,"data":"  }\n"}
+,{"stream_name":"stdout","time":1577.304837848,"data":"}\n"}
+,{"stream_name":"stdout","time":1577.304853968,"data":"==== zone gazipur\n"}
+,{"stream_name":"stdout","time":1577.306100104,"data":"[sentinel2] downloading ...\n"}
+,{"stream_name":"stdout","time":1579.006370805,"data":"  20 Sentinel-2 scenes to read\n"}
+,{"stream_name":"stdout","time":1630.132078594,"data":"[sentinel2] done in 52.1 s\n"}
+,{"stream_name":"stdout","time":1630.132140026,"data":"[open_buildings] downloading ...\n"}
+,{"stream_name":"stdout","time":1646.658156413,"data":"[open_buildings] done in 14.9 s\n"}
+,{"stream_name":"stdout","time":1646.658248232,"data":"[canopy] downloading ...\n"}
+,{"stream_name":"stdout","time":1662.964403607,"data":"[canopy] done in 15.2 s\n"}
+,{"stream_name":"stdout","time":1662.964451622,"data":"[osm_water] downloading ...\n"}
+,{"stream_name":"stdout","time":2048.734091378,"data":"[osm_water] done in 385.6 s\n"}
+,{"stream_name":"stdout","time":2057.658047162,"data":"{\n"}
+,{"stream_name":"stdout","time":2057.658077748,"data":"  \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":2057.658084131,"data":"  \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":2057.658114359,"data":"  \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":2057.658120997,"data":"    \"tree\": 0.3137465627332185,\n"}
+,{"stream_name":"stdout","time":2057.658128237,"data":"    \"building\": 0.08099317550509026,\n"}
+,{"stream_name":"stdout","time":2057.65813519,"data":"    \"impervious_bare\": 0.09261692832732935,\n"}
+,{"stream_name":"stdout","time":2057.658142386,"data":"    \"water_lowveg\": 0.5126432473304846\n"}
+,{"stream_name":"stdout","time":2057.658149043,"data":"  },\n"}
+,{"stream_name":"stdout","time":2057.658154724,"data":"  \"canopy_imagery_dates\": [\n"}
+,{"stream_name":"stdout","time":2057.658160535,"data":"    \"2018-12-09\",\n"}
+,{"stream_name":"stdout","time":2057.658166213,"data":"    \"2019-12-31\"\n"}
+,{"stream_name":"stdout","time":2057.65817195,"data":"  ],\n"}
+,{"stream_name":"stdout","time":2057.658184567,"data":"  \"timings\": {\n"}
+,{"stream_name":"stdout","time":2057.658190029,"data":"    \"sentinel2_s\": 52.1,\n"}
+,{"stream_name":"stdout","time":2057.658195937,"data":"    \"open_buildings_s\": 14.9,\n"}
+,{"stream_name":"stdout","time":2057.658201364,"data":"    \"canopy_s\": 15.2,\n"}
+,{"stream_name":"stdout","time":2057.658206674,"data":"    \"osm_water_s\": 385.6\n"}
+,{"stream_name":"stdout","time":2057.658212592,"data":"  }\n"}
+,{"stream_name":"stdout","time":2057.658218067,"data":"}\n"}
+,{"stream_name":"stdout","time":2057.658223393,"data":"{\n"}
+,{"stream_name":"stdout","time":2057.658228593,"data":"  \"zones\": {\n"}
+,{"stream_name":"stdout","time":2057.658233817,"data":"    \"old_dhaka\": {\n"}
+,{"stream_name":"stdout","time":2057.658239147,"data":"      \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":2057.658258415,"data":"      \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":2057.658263129,"data":"      \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":2057.658287549,"data":"        \"tree\": 0.10181824166716433,\n"}
+,{"stream_name":"stdout","time":2057.658292698,"data":"        \"building\": 0.3178600958576664,\n"}
+,{"stream_name":"stdout","time":2057.658298023,"data":"        \"impervious_bare\": 0.4344384912652363,\n"}
+,{"stream_name":"stdout","time":2057.658303383,"data":"        \"water_lowveg\": 0.145883054570271\n"}
+,{"stream_name":"stdout","time":2057.658308758,"data":"      }\n"}
+,{"stream_name":"stdout","time":2057.658313605,"data":"    },\n"}
+,{"stream_name":"stdout","time":2057.658318457,"data":"    \"uttara\": {\n"}
+,{"stream_name":"stdout","time":2057.658322934,"data":"      \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":2057.658327492,"data":"      \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":2057.65833199,"data":"      \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":2057.658336592,"data":"        \"tree\": 0.04985396468769841,\n"}
+,{"stream_name":"stdout","time":2057.658341256,"data":"        \"building\": 0.24985723305380414,\n"}
+,{"stream_name":"stdout","time":2057.658345828,"data":"        \"impervious_bare\": 0.44438110160488314,\n"}
+,{"stream_name":"stdout","time":2057.658350335,"data":"        \"water_lowveg\": 0.25590763926431853\n"}
+,{"stream_name":"stdout","time":2057.658354977,"data":"      }\n"}
+,{"stream_name":"stdout","time":2057.658359311,"data":"    },\n"}
+,{"stream_name":"stdout","time":2057.658363754,"data":"    \"gulshan_banani\": {\n"}
+,{"stream_name":"stdout","time":2057.658375519,"data":"      \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":2057.658395899,"data":"      \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":2057.658400772,"data":"      \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":2057.658405953,"data":"        \"tree\": 0.0944780279361567,\n"}
+,{"stream_name":"stdout","time":2057.658411277,"data":"        \"building\": 0.282158979024309,\n"}
+,{"stream_name":"stdout","time":2057.658416619,"data":"        \"impervious_bare\": 0.41575311209351445,\n"}
+,{"stream_name":"stdout","time":2057.658422682,"data":"        \"water_lowveg\": 0.20760990550173816\n"}
+,{"stream_name":"stdout","time":2057.658428012,"data":"      }\n"}
+,{"stream_name":"stdout","time":2057.658432887,"data":"    },\n"}
+,{"stream_name":"stdout","time":2057.658437313,"data":"    \"gazipur\": {\n"}
+,{"stream_name":"stdout","time":2057.658441847,"data":"      \"n_scenes\": 20,\n"}
+,{"stream_name":"stdout","time":2057.658446427,"data":"      \"valid_fraction\": 1.0,\n"}
+,{"stream_name":"stdout","time":2057.658451011,"data":"      \"class_share_valid\": {\n"}
+,{"stream_name":"stdout","time":2057.658455633,"data":"        \"tree\": 0.3137465627332185,\n"}
+,{"stream_name":"stdout","time":2057.658460207,"data":"        \"building\": 0.08099317550509026,\n"}
+,{"stream_name":"stdout","time":2057.658464897,"data":"        \"impervious_bare\": 0.09261692832732935,\n"}
+,{"stream_name":"stdout","time":2057.658469542,"data":"        \"water_lowveg\": 0.5126432473304846\n"}
+,{"stream_name":"stdout","time":2057.658474295,"data":"      }\n"}
+,{"stream_name":"stdout","time":2057.658478657,"data":"    }\n"}
+,{"stream_name":"stdout","time":2057.658482924,"data":"  },\n"}
+,{"stream_name":"stdout","time":2057.658487272,"data":"  \"hot_days\": [\n"}
+,{"stream_name":"stdout","time":2057.658494093,"data":"    \"2024-04-21\",\n"}
+,{"stream_name":"stdout","time":2057.658523342,"data":"    \"2024-04-26\",\n"}
+,{"stream_name":"stdout","time":2057.658529477,"data":"    \"2024-04-27\",\n"}
+,{"stream_name":"stdout","time":2057.658535312,"data":"    \"2024-04-28\",\n"}
+,{"stream_name":"stdout","time":2057.658539865,"data":"    \"2024-04-30\",\n"}
+,{"stream_name":"stdout","time":2057.658544335,"data":"    \"2024-05-17\",\n"}
+,{"stream_name":"stdout","time":2057.658548724,"data":"    \"2024-05-25\",\n"}
+,{"stream_name":"stdout","time":2057.658553165,"data":"    \"2024-05-29\",\n"}
+,{"stream_name":"stdout","time":2057.658557493,"data":"    \"2024-05-30\",\n"}
+,{"stream_name":"stdout","time":2057.658561833,"data":"    \"2024-05-31\",\n"}
+,{"stream_name":"stdout","time":2057.658566161,"data":"    \"2025-04-22\",\n"}
+,{"stream_name":"stdout","time":2057.658570469,"data":"    \"2025-04-23\",\n"}
+,{"stream_name":"stdout","time":2057.658574805,"data":"    \"2025-04-24\",\n"}
+,{"stream_name":"stdout","time":2057.658579159,"data":"    \"2025-04-25\",\n"}
+,{"stream_name":"stdout","time":2057.658583463,"data":"    \"2025-05-09\",\n"}
+,{"stream_name":"stdout","time":2057.6585878,"data":"    \"2025-05-10\",\n"}
+,{"stream_name":"stdout","time":2057.658594474,"data":"    \"2025-05-11\",\n"}
+,{"stream_name":"stdout","time":2057.658617123,"data":"    \"2025-05-13\",\n"}
+,{"stream_name":"stdout","time":2057.658622329,"data":"    \"2025-05-14\",\n"}
+,{"stream_name":"stdout","time":2057.658627339,"data":"    \"2025-05-15\"\n"}
+,{"stream_name":"stdout","time":2057.658632721,"data":"  ]\n"}
+,{"stream_name":"stdout","time":2057.658637647,"data":"}\n"}
+,{"stream_name":"stdout","time":2058.774655996,"data":"['run_config.yaml', 'weather/hot_days.json', 'weather/hourly.csv', 'zones/gazipur/heights_2m.tif', 'zones/gazipur/osm_clip.osm', 'zones/gazipur/quicklook.png', 'zones/gazipur/s2_10m.tif', 'zones/gazipur/summary.json', 'zones/gulshan_banani/heights_2m.tif', 'zones/gulshan_banani/osm_clip.osm', 'zones/gulshan_banani/quicklook.png', 'zones/gulshan_banani/s2_10m.tif', 'zones/gulshan_banani/summary.json', 'zones/old_dhaka/heights_2m.tif', 'zones/old_dhaka/osm_clip.osm', 'zones/old_dhaka/quicklook.png', 'zones/old_dhaka/s2_10m.tif', 'zones/old_dhaka/summary.json', 'zones/uttara/heights_2m.tif', 'zones/uttara/osm_clip.osm', 'zones/uttara/quicklook.png', 'zones/uttara/s2_10m.tif', 'zones/uttara/summary.json']\n"}
+,{"stream_name":"stderr","time":2061.393049086,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2061.393090737,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2061.752550315,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2061.752582939,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2062.852782599,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2064.146596024,"data":"[NbConvertApp] Writing 291535 bytes to __results__.html\n"}
+]
