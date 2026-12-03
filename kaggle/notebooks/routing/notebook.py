@@ -64,8 +64,6 @@ for z, p, log in procs:
         failed.append(z)
 if failed:
     raise SystemExit(f"routing failed for {failed}")
-run(
-    [sys.executable, "scripts/analyze_routing.py", "--in", W / "routing", "--out", W / "analysis"],
-    cwd=CODE,
-)
+analysis = yaml.safe_load(cfg_path.read_text()).get("analysis_script", "scripts/analyze_routing.py")
+run([sys.executable, analysis, "--in", W / "routing", "--out", W / "analysis"], cwd=CODE)
 shutil.rmtree(CODE)

@@ -21,3 +21,4 @@ od:
   min_dist_m: 800
   max_dist_m: 2500
   inner_margin_m: 300
+analysis_script: scripts/analyze_routing.py

@@ -177,3 +177,7 @@ Decided from label statistics only, before any model was trained. Config `config
 ## 2026-12-04: Paper framing decided (author)
 - Option A: "When does shade-aware routing help?" The diurnal pattern is the main finding; H3 and H5 are reported as not supported; the 17:30 gains are descriptive (not pre-registered). Working title *ThermoWalk: When Does Shade-Aware Pedestrian Routing Help? Open-Data Evidence from Dhaka*; arXiv cs.CY primary (or physics.soc-ph), cs.CV cross-list. PLAN.md section 11 rewritten; project brief in `../CLAUDE.md` updated.
 - Open: optional confirmatory pre-registered late-afternoon test; H2 (temporal update); H7 (Google) to be run or marked "not run" with the reason.
+
+## 2026-12-04: H8 pre-registered and implemented
+- H8 and its protocol (PLAN.md 2 and 6.2) committed as 9e49520 before any H8 code or run: 17:30, a = 2, median reduction >= 10% and detour <= 10%, pooled over all 4 zones (Gazipur included), new OD pairs seed 2027, same 20 hot days and zone data.
+- Code: `run_routing.py` accepts `variants` and optional H4/Pareto parts; `configs/routing/h8.yaml`; `scripts/analyze_h8.py`; the routing notebook picks the analysis script from the config; staging `--name h8` gives a separate Kaggle notebook `ssr-routing-h8`. Tests check that the H8 config matches the pre-registration. Local debug on Gazipur (1 day, 3 pairs) ran end to end (not reported).

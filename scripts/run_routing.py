@@ -275,10 +275,16 @@ def main() -> None:
                             sc["max_distance_m"],
                         ),
                     )
+                # `variants` limits what is routed (e.g. H8: main only); default = all
+                wanted = cfg.get("variants")
+                if wanted:
+                    maps = {k: v for k, v in maps.items() if k in wanted}
                 for var, (lk, shade) in maps.items():
                     samplers[lk].attach(G, shade, f"s_{var}")
-                runs = [(var, 2.0, w) for var in maps] + [("weather_off", 2.0, 1.0)]
-                if hh == cfg["pareto_hour"]:
+                runs = [(var, 2.0, w) for var in maps]
+                if not wanted or "weather_off" in wanted:
+                    runs += [("weather_off", 2.0, 1.0)]
+                if hh == cfg.get("pareto_hour"):
                     runs += [("full", av, w) for av in cfg["aversion_sweep"] if av != 2.0]
                 for var, av, ww in runs:
                     attr = "s_full" if var == "weather_off" else f"s_{var}"
@@ -287,12 +293,13 @@ def main() -> None:
                         sl, ss = path_stats(G, sp, attr)
                         rl, rs = path_stats(G, p, attr)
                         rows.append((zname, pid, day, hh, var, av, ww, el, dist, sl, ss, rl, rs))
-                        if var == "full" and av == 2.0 and hh in (cfg["h4_hours"]):
+                        if var == "full" and av == 2.0 and hh in (cfg.get("h4_hours") or []):
                             routes_full[(pid, hh)] = edge_set(p)
-            h_a, h_b = cfg["h4_hours"]
-            for pid in range(len(pairs)):
-                ea, eb = routes_full[(pid, h_a)], routes_full[(pid, h_b)]
-                jac.append((zname, pid, day, len(ea & eb) / max(len(ea | eb), 1)))
+            if cfg.get("h4_hours"):  # H4 needs both hours; H8 runs one hour only
+                h_a, h_b = cfg["h4_hours"]
+                for pid in range(len(pairs)):
+                    ea, eb = routes_full[(pid, h_a)], routes_full[(pid, h_b)]
+                    jac.append((zname, pid, day, len(ea & eb) / max(len(ea | eb), 1)))
             print(f"  {zname} {day} done ({time.time() - t0:.0f}s)", flush=True)
 
         cols = [

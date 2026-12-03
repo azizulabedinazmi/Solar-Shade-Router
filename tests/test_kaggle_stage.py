@@ -164,3 +164,24 @@ def test_routing_notebooks_are_cpu_with_right_inputs(kr, nb, kernels, datasets):
     assert meta["kernel_sources"] == [f"{kr.USER}/{k}" for k in kernels]
     assert meta["dataset_sources"] == [f"{kr.USER}/{k}" for k in datasets]
     py_compile.compile(str(d / meta["code_file"]), doraise=True)
+
+
+def test_h8_runs_as_its_own_notebook(kr):
+    d = kr.stage_notebook("routing", "configs/routing/h8.yaml", None, "h8")
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["id"].endswith("/ssr-routing-h8")
+    text = (d / meta["code_file"]).read_text()
+    assert "configs/routing/h8.yaml" in text and "analysis_script" in text
+
+
+def test_h8_config_matches_preregistration():
+    import yaml
+
+    h8 = yaml.safe_load((ROOT / "configs/routing/h8.yaml").read_text())
+    main = yaml.safe_load((ROOT / "configs/routing/experiment.yaml").read_text())
+    assert h8["od"]["seed"] == 2027 and main["od"]["seed"] == 2026
+    assert h8["hours"] == ["17:30"] and h8["variants"] == ["full"]
+    assert h8["shadow"] == main["shadow"]  # same shade model as H3 to H6
+    assert {k: v for k, v in h8["od"].items() if k != "seed"} == {
+        k: v for k, v in main["od"].items() if k != "seed"
+    }
