@@ -34,6 +34,7 @@ Thresholds are proposals. The author fixes them at Checkpoint 2, before any resu
 - **H5 (morphology).** Gains are smaller in planned grid zones (e.g. Uttara sectors) than in irregular zones (e.g. Old Dhaka), testing the CoolWalks grid finding in a new city.
 - **H6 (trees matter).** Adding tree shadows changes the shade gain by at least 25% relative to buildings-only shadows (ablation).
 - **H7 (Google alternatives).** Choosing the shadiest of Google's walking alternatives captures less than half of the sunlit-distance reduction achieved by OSM shade routing.
+- **H8 (late afternoon, confirmatory; pre-registered 2026-12-04, after the H3 to H6 results and before any H8 run).** The 17:30 gains seen descriptively in the H3 to H6 run are tested on new trips: at 17:30 on hot-season days, shade-aware routes (a = 2) reduce median sunlit walking distance by at least 10% versus the shortest path, with median detour at most 10%. Falsified if either fails. Protocol in section 6.2.
 
 ## 3. Method
 
@@ -150,6 +151,14 @@ This makes sections 3.4 to 3.5, 4 and 6 exact. It changes no hypothesis or thres
 - **H6:** same averaged reduction with buildings-only shadows; supported if |median_full - median_buildings_only| / median_buildings_only >= 0.25.
 - Every reported median gets a percentile bootstrap 95% CI over OD pairs (10,000 resamples, seed 0).
 - H7 (Google) runs separately, after the author adds the API key as a Kaggle Secret.
+
+### 6.2 H8 protocol (fixed 2026-12-04, before any H8 run)
+Confirmatory test of the late-afternoon gain. Identical to 6.1 except:
+- **New OD pairs:** seed **2027** (the H3 to H6 pairs used 2026; no pair is reused on purpose). 50 per zone, same rules (>= 300 m inside the zone box, 800 to 2,500 m apart, route must exist).
+- **Same inputs:** the same 4 zones, **Gazipur included** (no zone is dropped after seeing results), the same 20 hot days, the same zone data (`ssr-zones-data` v1), the same shade model with segmentation update, w(t) from Open-Meteo at 17:30 (mean of 17:00 and 18:00).
+- **Only** the 17:30 hour and only the main variant (full shade, a = 2) are run. No ablations.
+- **Test:** pair-level means over the 20 days; pooled over the 4 zones (200 pairs). Supported if median reduction >= 10% **and** median detour <= 10%. Bootstrap 95% CIs as in 6.1. Secondary (reported, not part of the verdict): one-sided Wilcoxon per zone, Holm-corrected over 4 tests, and per-zone medians.
+- Run once on Kaggle CPU; nothing is changed after seeing the result.
 
 ## 7. Compute estimate (est.)
 
