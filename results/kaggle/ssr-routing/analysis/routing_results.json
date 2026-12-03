@@ -1,0 +1,424 @@
+{
+  "n_pairs_per_zone": {
+    "gazipur": 50,
+    "gulshan_banani": 50,
+    "old_dhaka": 50,
+    "uttara": 50
+  },
+  "n_days": 20,
+  "H3": {
+    "by_hour": {
+      "12:00": {
+        "reduction": {
+          "median": 0.9316408488758785,
+          "ci95": [
+            0.35198552719523407,
+            1.3929847850237027
+          ],
+          "n": 200
+        },
+        "detour": {
+          "median": 0.11919578188726965,
+          "ci95": [
+            0.03595866525471725,
+            0.19980660354911972
+          ],
+          "n": 200
+        },
+        "passes": false
+      },
+      "15:00": {
+        "reduction": {
+          "median": 4.600010600513107,
+          "ci95": [
+            2.7346363459200793,
+            6.260866000194158
+          ],
+          "n": 200
+        },
+        "detour": {
+          "median": 0.3864245543974165,
+          "ci95": [
+            0.2366329355688146,
+            0.6552633570005306
+          ],
+          "n": 200
+        },
+        "passes": false
+      }
+    },
+    "supported": false,
+    "wilcoxon_per_zone_hour": [
+      {
+        "zone": "gazipur",
+        "hour": "09:00",
+        "p": 0.0003189412796760118,
+        "median_reduction": 0.0,
+        "p_holm": 0.0006378825593520236
+      },
+      {
+        "zone": "gazipur",
+        "hour": "12:00",
+        "p": 2.9562089763089925e-05,
+        "median_reduction": 0.0,
+        "p_holm": 8.868626928926977e-05
+      },
+      {
+        "zone": "gazipur",
+        "hour": "15:00",
+        "p": 0.0005743100934974482,
+        "median_reduction": 0.0,
+        "p_holm": 0.0006378825593520236
+      },
+      {
+        "zone": "gazipur",
+        "hour": "17:30",
+        "p": 5.060547809307253e-06,
+        "median_reduction": 0.0,
+        "p_holm": 2.024219123722901e-05
+      },
+      {
+        "zone": "gulshan_banani",
+        "hour": "09:00",
+        "p": 5.106210770451275e-10,
+        "median_reduction": 5.581763023204886,
+        "p_holm": 8.16993723272204e-09
+      },
+      {
+        "zone": "gulshan_banani",
+        "hour": "12:00",
+        "p": 1.8828822234802896e-09,
+        "median_reduction": 3.08451125254936,
+        "p_holm": 1.5063057787842317e-08
+      },
+      {
+        "zone": "gulshan_banani",
+        "hour": "15:00",
+        "p": 5.924489391609585e-10,
+        "median_reduction": 6.535701022221893,
+        "p_holm": 8.886734087414378e-09
+      },
+      {
+        "zone": "gulshan_banani",
+        "hour": "17:30",
+        "p": 5.924489391609585e-10,
+        "median_reduction": 23.82261077999892,
+        "p_holm": 8.886734087414378e-09
+      },
+      {
+        "zone": "old_dhaka",
+        "hour": "09:00",
+        "p": 7.071659345883205e-10,
+        "median_reduction": 5.4730592021311155,
+        "p_holm": 8.886734087414378e-09
+      },
+      {
+        "zone": "old_dhaka",
+        "hour": "12:00",
+        "p": 1.105527143466769e-07,
+        "median_reduction": 0.35198552719523407,
+        "p_holm": 5.527635717333845e-07
+      },
+      {
+        "zone": "old_dhaka",
+        "hour": "15:00",
+        "p": 3.5798532370110645e-09,
+        "median_reduction": 6.913510822060532,
+        "p_holm": 2.1479119422066388e-08
+      },
+      {
+        "zone": "old_dhaka",
+        "hour": "17:30",
+        "p": 7.071659345883205e-10,
+        "median_reduction": 23.364722012071166,
+        "p_holm": 8.886734087414378e-09
+      },
+      {
+        "zone": "uttara",
+        "hour": "09:00",
+        "p": 5.924489391609585e-10,
+        "median_reduction": 5.920702293645265,
+        "p_holm": 8.886734087414378e-09
+      },
+      {
+        "zone": "uttara",
+        "hour": "12:00",
+        "p": 2.565017053407085e-09,
+        "median_reduction": 2.655764680919102,
+        "p_holm": 1.7955119373849597e-08
+      },
+      {
+        "zone": "uttara",
+        "hour": "15:00",
+        "p": 1.0944230283156147e-09,
+        "median_reduction": 6.310645572720109,
+        "p_holm": 9.849807254840533e-09
+      },
+      {
+        "zone": "uttara",
+        "hour": "17:30",
+        "p": 5.924489391609585e-10,
+        "median_reduction": 18.58485021240221,
+        "p_holm": 8.886734087414378e-09
+      }
+    ]
+  },
+  "H4": {
+    "share_pairs_jaccard_below_0.7": 0.465,
+    "n_pairs": 200,
+    "by_zone": {
+      "gazipur": 0.18,
+      "gulshan_banani": 0.62,
+      "old_dhaka": 0.38,
+      "uttara": 0.68
+    },
+    "supported": true
+  },
+  "H5": {
+    "all_zones": {
+      "gazipur": {
+        "median": 0.0,
+        "ci95": [
+          0.0,
+          0.08153365382849984
+        ],
+        "n": 50
+      },
+      "gulshan_banani": {
+        "median": 5.491130856685485,
+        "ci95": [
+          3.7604387018519487,
+          6.870064482636442
+        ],
+        "n": 50
+      },
+      "old_dhaka": {
+        "median": 4.476795614494838,
+        "ci95": [
+          2.156525830919267,
+          6.903843864077677
+        ],
+        "n": 50
+      },
+      "uttara": {
+        "median": 5.58198713342796,
+        "ci95": [
+          2.9928792874733268,
+          7.558813499171967
+        ],
+        "n": 50
+      }
+    },
+    "uttara": {
+      "median": 5.58198713342796,
+      "ci95": [
+        2.9928792874733268,
+        7.558813499171967
+      ],
+      "n": 50
+    },
+    "old_dhaka": {
+      "median": 4.476795614494838,
+      "ci95": [
+        2.156525830919267,
+        6.903843864077677
+      ],
+      "n": 50
+    },
+    "mann_whitney_p_one_sided": 0.8998957242272094,
+    "supported": false
+  },
+  "H6": {
+    "full": {
+      "median": 3.4569240628283007,
+      "ci95": [
+        2.257093353330303,
+        4.76521072929036
+      ],
+      "n": 200
+    },
+    "buildings_only": {
+      "median": 1.112761208609133,
+      "ci95": [
+        0.6617632151698267,
+        1.894794702818035
+      ],
+      "n": 200
+    },
+    "relative_change": 2.106618056131911,
+    "supported": true
+  },
+  "by_variant_hour": [
+    {
+      "variant": "buildings_only",
+      "hour": "09:00",
+      "reduction_median": 1.8891989740543709,
+      "detour_median": 0.25614324568795366
+    },
+    {
+      "variant": "buildings_only",
+      "hour": "12:00",
+      "reduction_median": 0.0,
+      "detour_median": 0.0
+    },
+    {
+      "variant": "buildings_only",
+      "hour": "15:00",
+      "reduction_median": 1.9809975811291867,
+      "detour_median": 0.23365719069819324
+    },
+    {
+      "variant": "buildings_only",
+      "hour": "17:30",
+      "reduction_median": 10.171324592664341,
+      "detour_median": 0.6453983771017963
+    },
+    {
+      "variant": "coarse_10m",
+      "hour": "09:00",
+      "reduction_median": 13.342023067937795,
+      "detour_median": 0.9224936549624374
+    },
+    {
+      "variant": "coarse_10m",
+      "hour": "12:00",
+      "reduction_median": 14.832437719573887,
+      "detour_median": 1.125904215639426
+    },
+    {
+      "variant": "coarse_10m",
+      "hour": "15:00",
+      "reduction_median": 14.41154655576956,
+      "detour_median": 0.908114387148492
+    },
+    {
+      "variant": "coarse_10m",
+      "hour": "17:30",
+      "reduction_median": 9.82926568329285,
+      "detour_median": 0.24065165637797925
+    },
+    {
+      "variant": "full",
+      "hour": "09:00",
+      "reduction_median": 3.9700309181646656,
+      "detour_median": 0.37292473663755765
+    },
+    {
+      "variant": "full",
+      "hour": "12:00",
+      "reduction_median": 0.9316408488758785,
+      "detour_median": 0.11919578188726965
+    },
+    {
+      "variant": "full",
+      "hour": "15:00",
+      "reduction_median": 4.600010600513107,
+      "detour_median": 0.3864245543974165
+    },
+    {
+      "variant": "full",
+      "hour": "17:30",
+      "reduction_median": 10.43665103977726,
+      "detour_median": 0.5773278272780719
+    },
+    {
+      "variant": "no_seg_update",
+      "hour": "09:00",
+      "reduction_median": 4.21112277751061,
+      "detour_median": 0.436858819600916
+    },
+    {
+      "variant": "no_seg_update",
+      "hour": "12:00",
+      "reduction_median": 0.810701721709105,
+      "detour_median": 0.10496559568687391
+    },
+    {
+      "variant": "no_seg_update",
+      "hour": "15:00",
+      "reduction_median": 4.261734222363377,
+      "detour_median": 0.4528186385329236
+    },
+    {
+      "variant": "no_seg_update",
+      "hour": "17:30",
+      "reduction_median": 11.597048554741626,
+      "detour_median": 0.6755369806499645
+    },
+    {
+      "variant": "static_canopy",
+      "hour": "09:00",
+      "reduction_median": 0.43389112127978824,
+      "detour_median": 0.03765226995202098
+    },
+    {
+      "variant": "static_canopy",
+      "hour": "12:00",
+      "reduction_median": 0.47032278170150876,
+      "detour_median": 0.04308648535040316
+    },
+    {
+      "variant": "static_canopy",
+      "hour": "15:00",
+      "reduction_median": 0.40851781991111114,
+      "detour_median": 0.03921682682581418
+    },
+    {
+      "variant": "static_canopy",
+      "hour": "17:30",
+      "reduction_median": 0.3760629637239715,
+      "detour_median": 0.026775077164971073
+    },
+    {
+      "variant": "weather_off",
+      "hour": "09:00",
+      "reduction_median": 4.4536561725267845,
+      "detour_median": 0.4870870214607337
+    },
+    {
+      "variant": "weather_off",
+      "hour": "12:00",
+      "reduction_median": 1.0195123096269016,
+      "detour_median": 0.14023439183645792
+    },
+    {
+      "variant": "weather_off",
+      "hour": "15:00",
+      "reduction_median": 5.2546058208713795,
+      "detour_median": 0.48590736678299606
+    },
+    {
+      "variant": "weather_off",
+      "hour": "17:30",
+      "reduction_median": 16.771048087816702,
+      "detour_median": 1.058582630534262
+    }
+  ],
+  "pareto_1500": [
+    {
+      "aversion": 1.0,
+      "reduction_median": 0.0,
+      "detour_median": 0.0
+    },
+    {
+      "aversion": 1.5,
+      "reduction_median": 2.1819693773844873,
+      "detour_median": 0.13055110599542008
+    },
+    {
+      "aversion": 2.0,
+      "reduction_median": 4.600010600513107,
+      "detour_median": 0.3864245543974165
+    },
+    {
+      "aversion": 3.0,
+      "reduction_median": 6.356475529975485,
+      "detour_median": 1.18749930538171
+    },
+    {
+      "aversion": 5.0,
+      "reduction_median": 8.054942829952548,
+      "detour_median": 2.787018995413801
+    }
+  ]
+}
