@@ -1,0 +1,94 @@
+{
+  "config": {
+    "year": 2023,
+    "s2_start": "2023-03-01",
+    "s2_end": "2023-05-31",
+    "s2_max_scene_cloud": 30,
+    "s2_min_clear": 3,
+    "s2_max_scenes": 20,
+    "osm_pbf": "/kaggle/input/datasets/azizulabedinazmi/ssr-osm-bangladesh-261127/bangladesh-261127.osm.pbf",
+    "osm_pbf_md5": "1a7db75c841aa865a455865a6d88d84b",
+    "out_dir": "/tmp/zones/old_dhaka",
+    "cache_dir": "/tmp/cache",
+    "labels": {
+      "building_presence_min": 0.5,
+      "tree_min_height": 3.0,
+      "ndvi_min": 0.3
+    },
+    "name": "old_dhaka",
+    "bbox": [
+      90.374,
+      23.694,
+      90.426,
+      23.746
+    ],
+    "zone_bbox": [
+      90.38,
+      23.7,
+      90.42,
+      23.74
+    ]
+  },
+  "grid_10m": {
+    "crs": "EPSG:32646",
+    "bounds": [
+      232210.0,
+      2622710.0,
+      237630.0,
+      2628580.0
+    ],
+    "shape": [
+      587,
+      542
+    ]
+  },
+  "n_scenes": 20,
+  "scenes": [
+    "S2B_MSIL2A_20230307T042709_R133_T46QBM_20240820T190203",
+    "S2B_MSIL2A_20230307T042709_R133_T46QBM_20230307T101545",
+    "S2B_MSIL2A_20230307T042709_R133_T45QZG_20230307T101548",
+    "S2B_MSIL2A_20230307T042709_R133_T45QZG_20240820T190203",
+    "S2A_MSIL2A_20230302T042711_R133_T46QBM_20240803T170113",
+    "S2A_MSIL2A_20230312T042701_R133_T46QBM_20230312T093131",
+    "S2A_MSIL2A_20230302T042711_R133_T46QBM_20230302T091330",
+    "S2A_MSIL2A_20230312T042701_R133_T46QBM_20240818T101745",
+    "S2A_MSIL2A_20230302T042711_R133_T45QZG_20240803T170113",
+    "S2A_MSIL2A_20230312T042701_R133_T45QZG_20240818T101745",
+    "S2A_MSIL2A_20230312T042701_R133_T45QZG_20230312T093113",
+    "S2A_MSIL2A_20230302T042711_R133_T45QZG_20230302T091339",
+    "S2B_MSIL2A_20230307T042709_R133_T45QZG_20240806T012015",
+    "S2B_MSIL2A_20230307T042709_R133_T46QBM_20240806T012015",
+    "S2A_MSIL2A_20230411T042701_R133_T46QBM_20240830T075806",
+    "S2A_MSIL2A_20230411T042701_R133_T46QBM_20230411T100230",
+    "S2A_MSIL2A_20230411T042701_R133_T45QZG_20240830T075806",
+    "S2A_MSIL2A_20230411T042701_R133_T45QZG_20230411T100314",
+    "S2B_MSIL2A_20230307T042709_R133_T45QZG_20230307T092436",
+    "S2B_MSIL2A_20230516T042709_R133_T46QBM_20240905T022544"
+  ],
+  "clear_count_median": 20.0,
+  "open_buildings_tiles": [
+    "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3755c_2023_06_30/tile_XYLMruB9JYI.tif",
+    "https://storage.googleapis.com/open-buildings-temporal-data/v1/geotiffs/3755c_2023_06_30/tile_eiN-lJpq7c8.tif"
+  ],
+  "canopy_tiles": [
+    "132022202"
+  ],
+  "canopy_imagery_dates": [
+    "2020-03-12",
+    "2020-04-09"
+  ],
+  "valid_fraction": 1.0,
+  "class_share_valid": {
+    "tree": 0.10181824166716433,
+    "building": 0.3178600958576664,
+    "impervious_bare": 0.4344384912652363,
+    "water_lowveg": 0.145883054570271
+  },
+  "osm_water_fraction_2m": 0.06171099469065666,
+  "timings": {
+    "sentinel2_s": 54.7,
+    "open_buildings_s": 17.8,
+    "canopy_s": 47.0,
+    "osm_water_s": 397.7
+  }
+}
