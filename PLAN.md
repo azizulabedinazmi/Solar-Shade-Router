@@ -199,12 +199,15 @@ Data download and label building run on CPU (Kaggle CPU sessions or a laptop). T
 | 6 | Paper revision, arXiv package, GitHub release |
 
 ## 11. Paper outline
-1. **Introduction**: heat risk for pedestrians in Dhaka; existing tools need data the Global South lacks; contributions.
-2. **Related work**: shade routing; urban land-cover segmentation; urban radiation models.
-3. **Data**: open layers, automatic labels, label-noise analysis.
-4. **Method**: segmentation, height surface, shadow casting, weather-weighted routing.
-5. **Experimental setup**: zones, OD pairs, dates, baselines, statistics.
-6. **Results**: H1-H7.
-7. **Ablations and analysis**: trees, weather, aversion Pareto curve, morphology.
-8. **Limitations**: no ground-truth shade, label noise, 2016 canopy imagery, simplified heat metric, ToS limits on Google data.
+
+**Paper framing ("when does it help", option A of 2026-12-04), approved by the author after the H1 and H3 to H6 results:** "When does shade-aware routing help?" The diurnal pattern is the central finding. Working title: *ThermoWalk: When Does Shade-Aware Pedestrian Routing Help? Open-Data Evidence from Dhaka* (final title chosen in Phase 6). arXiv category: cs.CY primary (or physics.soc-ph), cs.CV cross-list. Failed hypotheses (H3, H5) are reported as results, not hidden. The 17:30 gains are descriptive only (not pre-registered).
+
+1. **Introduction**: pedestrian heat exposure in Dhaka; shade routing tools rely on LiDAR or 3D city models the Global South lacks; question: when, and how much, does shade-aware routing reduce sun exposure with open data only? Contributions: (i) open, reproducible pipeline (no LiDAR); (ii) pre-registered test over 200 trips and 20 hot days showing small midday gains (H3 not supported) and large late-afternoon gains (descriptive); (iii) time-of-day dependence (H4) and the role of trees (H6); (iv) coarse (10 m) shadows inflate the gains about threefold.
+2. **Related work**: shade and heat-aware routing (CoolWalks, CoolPath, HeiGIT, Da et al., Feng et al.); open land-cover maps; urban radiation models.
+3. **Data**: open layers, automatic labels, label-noise analysis, Kaggle reproducibility (bit-identical local and Kaggle tiles).
+4. **Method**: segmentation (U-Net selected on validation, two amendments), height surface, shadow casting, weather-weighted routing, pre-registered protocol (PLAN 6.1).
+5. **Experimental setup**: zones, OD pairs, hot days, baselines, statistics.
+6. **Results**: H1 (maps); H3 to H6 (routing), each with its threshold and verdict; diurnal curve; Pareto trade-off.
+7. **Ablations and analysis**: trees, weather multiplier, segmentation update, static canopy, 10 m vs 2 m shadows, morphology (H5 against the CoolWalks expectation), why Gazipur shows no gain (sparse OSM network).
+8. **Limitations**: H1 measured against our own labels; no field validation of shade; OSM completeness; 3 m street-width assumption; segmentation update may add false buildings; transmissivity from SOLWEIG; heat index is a proxy, not UTCI; canopy imagery 2017 to 2020.
 9. **Conclusion**, AI-use disclosure, code and data availability.
