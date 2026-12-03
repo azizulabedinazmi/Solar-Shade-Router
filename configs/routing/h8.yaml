@@ -1,0 +1,26 @@
+# H8: confirmatory late-afternoon test, exactly as PLAN.md section 6.2
+# (pre-registered 2026-12-04, commit 9e49520, before any H8 run).
+zones_file: configs/data/zones.yaml
+hours: ["17:30"]
+h4_hours: null                # not part of H8
+pareto_hour: null             # not part of H8
+aversion_sweep: [2.0]
+variants: ["full"]            # main shade only, no ablations
+segmentation_update: true
+expected_seg_models: 3
+analysis_script: scripts/analyze_h8.py
+shadow:                       # identical to configs/routing/experiment.yaml
+  z0_m: 1.5
+  max_distance_m: 200
+  tree_transmissivity: 0.03
+  building_presence_min: 0.5
+  tree_min_height_m: 3.0
+  street_width_m: 3.0
+  sample_spacing_m: 5
+  sample_buffer_m: 3
+od:
+  seed: 2027                  # new pairs; H3 to H6 used 2026
+  n_pairs: 50
+  min_dist_m: 800
+  max_dist_m: 2500
+  inner_margin_m: 300

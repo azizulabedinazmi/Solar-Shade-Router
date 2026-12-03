@@ -139,6 +139,8 @@ def stage_notebook(
             raise ValueError("give --name when staging several configs")
         suffix = run_name or Path(configs[0]).stem
         slug = f"{slug}-{suffix.replace('_', '-')}"
+    elif run_name:  # other notebooks: a separate Kaggle notebook per named run
+        slug = f"{slug}-{run_name.replace('_', '-')}"
     d = UP / "notebooks" / slug
     shutil.rmtree(d, ignore_errors=True)
     d.mkdir(parents=True)
