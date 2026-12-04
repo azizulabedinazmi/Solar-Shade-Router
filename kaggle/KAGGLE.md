@@ -9,13 +9,15 @@ Quota (checked 2026-11-29): 30 GPU hours per week, refreshed weekly. Run `.venv/
 ```
 kaggle/
 ├── bootstrap.py            shared start of every notebook: finds inputs, unpacks code
-└── notebooks/
-    ├── data_tiles/         CPU: builds the Dhaka Division tiles
-    │   ├── notebook.yaml   slug, accelerator, inputs
-    │   └── notebook.py     notebook body
-    └── train/              GPU T4 x2: trains one model per config
-        ├── notebook.yaml
-        └── notebook.py
+└── notebooks/<name>/       notebook.yaml (slug, accelerator, inputs) + notebook.py (body)
+    ├── data_tiles/         CPU: Dhaka Division tiles (2023)
+    ├── data_splits/        CPU: density-stratified split
+    ├── train/              GPU T4 x2: one run per config and seed
+    ├── eval_h1/            CPU: H1 test evaluation
+    ├── zones_data/         CPU: routing zones, OSM walk networks, hot-day weather
+    ├── routing/            CPU: H3 to H6 (and H8 with --name h8)
+    ├── data_h2/            CPU: 2017 to 2021 tiles and H2 lists
+    └── eval_h2/            CPU: H2 evaluation
 ```
 
 `scripts/kaggle_run.py` joins `bootstrap.py` and a notebook body into one script, writes `kernel-metadata.json`, and stages everything under `data/kaggle_upload/` (git-ignored).
@@ -28,6 +30,14 @@ kaggle/
 | `ssr-osm-bangladesh-261127` | dataset | the exact Geofabrik OSM snapshot used (MD5 checked) | ODbL 1.0 |
 | `ssr-data-tiles` | CPU notebook | `tiles.tar`, `train/val/test.txt`, `norm_stats.json`, `tiles.gpkg`, `meta.tar` | ODbL 1.0 (contains OSM data) |
 | `ssr-train-<config>` | GPU notebook | `results/`, `checkpoints/` | - |
+| `ssr-data-splits` | CPU notebook | `strat_{train,val,test}.txt`, `strat_norm_stats.json`, tile weights | - |
+| `ssr-eval-h1` | CPU notebook | `h1_test.{json,md}` | - |
+| `ssr-zones-data` | CPU notebook | zone graphs and rasters, `weather/hourly.csv`, `hot_days.json` | ODbL 1.0 (OSM), CC BY 4.0 (Open-Meteo) |
+| `ssr-routing`, `ssr-routing-h8` | CPU notebooks | per-trip route tables, analysis JSON/MD | ODbL 1.0 |
+| `ssr-data-h2` | CPU notebook | `tiles_<year>.tar` 2017 to 2021, `h2_*` lists and stats | ODbL 1.0 |
+| `ssr-eval-h2` | CPU notebook | `h2_results.{json,md}` | - |
+
+The full run order is in the README ("Reproducing the paper").
 
 Everything is private. The training notebook reads the data notebook's output directly, so tiles never travel through the laptop.
 
