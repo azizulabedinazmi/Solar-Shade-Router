@@ -54,6 +54,17 @@ def summarise(run_dir: Path) -> dict:
     }
 
 
+def _overlap_check():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "make_figures", Path(__file__).with_name("make_figures.py")
+    )
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m.check_no_overlap
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", required=True)
@@ -86,6 +97,7 @@ def main() -> None:
     for ax in (ax1, ax2):
         ax.grid(alpha=0.3)
         ax.legend(frameon=False)
+    _overlap_check()(fig, out.name)  # same no-overlap rule as scripts/make_figures.py
     fig.savefig(out.with_suffix(".png"), dpi=150)
     fig.savefig(out.with_suffix(".pdf"))
     table = [{k: v for k, v in r.items() if not k.startswith("_")} for r in runs]

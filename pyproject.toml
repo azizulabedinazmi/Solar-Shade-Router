@@ -35,7 +35,7 @@ geo = [
   "planetary-computer>=1.0",
   "osmium>=4.0",
 ]
-figures = ["matplotlib>=3.9"]
+figures = ["matplotlib>=3.9", "scipy>=1.11"]
 # kaggle 2.2.5 imports six without declaring it, so six is listed explicitly
 dev = ["pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7", "kaggle>=2.2", "six"]
 
