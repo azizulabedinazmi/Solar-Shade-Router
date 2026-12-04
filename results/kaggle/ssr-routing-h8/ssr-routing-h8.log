@@ -1,0 +1,121 @@
+[{"stream_name":"stdout","time":1.137888295,"data":"inputs: ['/kaggle/input/notebooks', '/kaggle/input/datasets']\n"}
+,{"stream_name":"stdout","time":10.118926047,"data":"code snapshot: ae3b3945e13c10472cc3a1f01ca2162e892b4034\n"}
+,{"stream_name":"stdout","time":10.169326781,"data":"+ /usr/bin/python3 -m pip install -q -e /tmp/ssr[geo] segmentation-models-pytorch==0.6.0\n"}
+,{"stream_name":"stdout","time":32.558162687,"data":"zones ['gazipur', 'gulshan_banani', 'old_dhaka', 'uttara'] | U-Net runs ['/kaggle/input/notebooks/azizulabedinazmi/ssr-train-convergence/results/unet_r34/20261129T084932Z_seed0', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/results/unet_r34/20261129T104740Z_seed1', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/results/unet_r34/20261129T110750Z_seed2']\n"}
+,{"stream_name":"stdout","time":34.263680221,"data":"+ start gazipur\n"}
+,{"stream_name":"stdout","time":34.264326643,"data":"+ start gulshan_banani\n"}
+,{"stream_name":"stdout","time":34.264999015,"data":"+ start old_dhaka\n"}
+,{"stream_name":"stdout","time":34.265551633,"data":"+ start uttara\n"}
+,{"stream_name":"stdout","time":745.569724063,"data":"gazipur exit 0\n"}
+,{"stream_name":"stdout","time":745.570061721,"data":"  gazipur 2024-04-21 done (44s)\n"}
+,{"stream_name":"stdout","time":745.570091151,"data":"  gazipur 2024-04-26 done (65s)\n"}
+,{"stream_name":"stdout","time":745.570098661,"data":"  gazipur 2024-04-27 done (96s)\n"}
+,{"stream_name":"stdout","time":745.570103996,"data":"  gazipur 2024-04-28 done (127s)\n"}
+,{"stream_name":"stdout","time":745.570109558,"data":"  gazipur 2024-04-30 done (155s)\n"}
+,{"stream_name":"stdout","time":745.570115064,"data":"  gazipur 2024-05-17 done (184s)\n"}
+,{"stream_name":"stdout","time":745.570120183,"data":"  gazipur 2024-05-25 done (213s)\n"}
+,{"stream_name":"stdout","time":745.570125126,"data":"  gazipur 2024-05-29 done (239s)\n"}
+,{"stream_name":"stdout","time":745.570129688,"data":"  gazipur 2024-05-30 done (268s)\n"}
+,{"stream_name":"stdout","time":745.570135472,"data":"  gazipur 2024-05-31 done (297s)\n"}
+,{"stream_name":"stdout","time":745.570140493,"data":"  gazipur 2025-04-22 done (325s)\n"}
+,{"stream_name":"stdout","time":745.570145254,"data":"  gazipur 2025-04-23 done (357s)\n"}
+,{"stream_name":"stdout","time":745.570151342,"data":"  gazipur 2025-04-24 done (388s)\n"}
+,{"stream_name":"stdout","time":745.570156632,"data":"  gazipur 2025-04-25 done (415s)\n"}
+,{"stream_name":"stdout","time":745.570162601,"data":"  gazipur 2025-05-09 done (445s)\n"}
+,{"stream_name":"stdout","time":745.570167618,"data":"  gazipur 2025-05-10 done (476s)\n"}
+,{"stream_name":"stdout","time":745.570173242,"data":"  gazipur 2025-05-11 done (503s)\n"}
+,{"stream_name":"stdout","time":745.57017824,"data":"  gazipur 2025-05-13 done (532s)\n"}
+,{"stream_name":"stdout","time":745.570183885,"data":"  gazipur 2025-05-14 done (562s)\n"}
+,{"stream_name":"stdout","time":745.570188947,"data":"  gazipur 2025-05-15 done (587s)\n"}
+,{"stream_name":"stdout","time":745.570194458,"data":"==== gazipur: 1000 rows, 587.3 s\n"}
+,{"stream_name":"stdout","time":745.570200259,"data":"\n"}
+,{"stream_name":"stdout","time":760.789569712,"data":"gulshan_banani exit 0\n"}
+,{"stream_name":"stdout","time":760.789616739,"data":"  gulshan_banani 2024-04-21 done (88s)\n"}
+,{"stream_name":"stdout","time":760.789623976,"data":"  gulshan_banani 2024-04-26 done (116s)\n"}
+,{"stream_name":"stdout","time":760.78962904,"data":"  gulshan_banani 2024-04-27 done (147s)\n"}
+,{"stream_name":"stdout","time":760.789633777,"data":"  gulshan_banani 2024-04-28 done (174s)\n"}
+,{"stream_name":"stdout","time":760.789638927,"data":"  gulshan_banani 2024-04-30 done (202s)\n"}
+,{"stream_name":"stdout","time":760.789655832,"data":"  gulshan_banani 2024-05-17 done (231s)\n"}
+,{"stream_name":"stdout","time":760.789658493,"data":"  gulshan_banani 2024-05-25 done (257s)\n"}
+,{"stream_name":"stdout","time":760.789661,"data":"  gulshan_banani 2024-05-29 done (283s)\n"}
+,{"stream_name":"stdout","time":760.789663425,"data":"  gulshan_banani 2024-05-30 done (313s)\n"}
+,{"stream_name":"stdout","time":760.78966586,"data":"  gulshan_banani 2024-05-31 done (339s)\n"}
+,{"stream_name":"stdout","time":760.789668272,"data":"  gulshan_banani 2025-04-22 done (368s)\n"}
+,{"stream_name":"stdout","time":760.789670773,"data":"  gulshan_banani 2025-04-23 done (398s)\n"}
+,{"stream_name":"stdout","time":760.789673425,"data":"  gulshan_banani 2025-04-24 done (426s)\n"}
+,{"stream_name":"stdout","time":760.789675857,"data":"  gulshan_banani 2025-04-25 done (454s)\n"}
+,{"stream_name":"stdout","time":760.789678292,"data":"  gulshan_banani 2025-05-09 done (485s)\n"}
+,{"stream_name":"stdout","time":760.789680828,"data":"  gulshan_banani 2025-05-10 done (512s)\n"}
+,{"stream_name":"stdout","time":760.789683241,"data":"  gulshan_banani 2025-05-11 done (539s)\n"}
+,{"stream_name":"stdout","time":760.789685655,"data":"  gulshan_banani 2025-05-13 done (567s)\n"}
+,{"stream_name":"stdout","time":760.789688065,"data":"  gulshan_banani 2025-05-14 done (584s)\n"}
+,{"stream_name":"stdout","time":760.78969047,"data":"  gulshan_banani 2025-05-15 done (603s)\n"}
+,{"stream_name":"stdout","time":760.789693142,"data":"==== gulshan_banani: 1000 rows, 602.7 s\n"}
+,{"stream_name":"stdout","time":760.789695732,"data":"\n"}
+,{"stream_name":"stdout","time":770.112713287,"data":"old_dhaka exit 0\n"}
+,{"stream_name":"stdout","time":770.112882491,"data":"  old_dhaka 2024-04-21 done (111s)\n"}
+,{"stream_name":"stdout","time":770.112891666,"data":"  old_dhaka 2024-04-26 done (139s)\n"}
+,{"stream_name":"stdout","time":770.112895973,"data":"  old_dhaka 2024-04-27 done (167s)\n"}
+,{"stream_name":"stdout","time":770.112899814,"data":"  old_dhaka 2024-04-28 done (194s)\n"}
+,{"stream_name":"stdout","time":770.112904083,"data":"  old_dhaka 2024-04-30 done (225s)\n"}
+,{"stream_name":"stdout","time":770.112907967,"data":"  old_dhaka 2024-05-17 done (251s)\n"}
+,{"stream_name":"stdout","time":770.112911865,"data":"  old_dhaka 2024-05-25 done (277s)\n"}
+,{"stream_name":"stdout","time":770.112915813,"data":"  old_dhaka 2024-05-29 done (304s)\n"}
+,{"stream_name":"stdout","time":770.112919567,"data":"  old_dhaka 2024-05-30 done (334s)\n"}
+,{"stream_name":"stdout","time":770.11292331,"data":"  old_dhaka 2024-05-31 done (360s)\n"}
+,{"stream_name":"stdout","time":770.112926834,"data":"  old_dhaka 2025-04-22 done (388s)\n"}
+,{"stream_name":"stdout","time":770.112930763,"data":"  old_dhaka 2025-04-23 done (416s)\n"}
+,{"stream_name":"stdout","time":770.112935028,"data":"  old_dhaka 2025-04-24 done (447s)\n"}
+,{"stream_name":"stdout","time":770.112938948,"data":"  old_dhaka 2025-04-25 done (475s)\n"}
+,{"stream_name":"stdout","time":770.112942913,"data":"  old_dhaka 2025-05-09 done (502s)\n"}
+,{"stream_name":"stdout","time":770.112946753,"data":"  old_dhaka 2025-05-10 done (529s)\n"}
+,{"stream_name":"stdout","time":770.112950556,"data":"  old_dhaka 2025-05-11 done (554s)\n"}
+,{"stream_name":"stdout","time":770.112954401,"data":"  old_dhaka 2025-05-13 done (573s)\n"}
+,{"stream_name":"stdout","time":770.112958289,"data":"  old_dhaka 2025-05-14 done (596s)\n"}
+,{"stream_name":"stdout","time":770.112962082,"data":"  old_dhaka 2025-05-15 done (612s)\n"}
+,{"stream_name":"stdout","time":770.112982981,"data":"==== old_dhaka: 1000 rows, 612.1 s\n"}
+,{"stream_name":"stdout","time":770.112987461,"data":"\n"}
+,{"stream_name":"stdout","time":770.113083671,"data":"uttara exit 0\n"}
+,{"stream_name":"stdout","time":770.113161538,"data":"  uttara 2024-04-21 done (73s)\n"}
+,{"stream_name":"stdout","time":770.11317484,"data":"  uttara 2024-04-26 done (98s)\n"}
+,{"stream_name":"stdout","time":770.113179467,"data":"  uttara 2024-04-27 done (124s)\n"}
+,{"stream_name":"stdout","time":770.113183612,"data":"  uttara 2024-04-28 done (149s)\n"}
+,{"stream_name":"stdout","time":770.113187238,"data":"  uttara 2024-04-30 done (174s)\n"}
+,{"stream_name":"stdout","time":770.113190774,"data":"  uttara 2024-05-17 done (199s)\n"}
+,{"stream_name":"stdout","time":770.11319434,"data":"  uttara 2024-05-25 done (223s)\n"}
+,{"stream_name":"stdout","time":770.113197752,"data":"  uttara 2024-05-29 done (248s)\n"}
+,{"stream_name":"stdout","time":770.113201273,"data":"  uttara 2024-05-30 done (272s)\n"}
+,{"stream_name":"stdout","time":770.113205574,"data":"  uttara 2024-05-31 done (297s)\n"}
+,{"stream_name":"stdout","time":770.113209127,"data":"  uttara 2025-04-22 done (322s)\n"}
+,{"stream_name":"stdout","time":770.113212621,"data":"  uttara 2025-04-23 done (348s)\n"}
+,{"stream_name":"stdout","time":770.113217037,"data":"  uttara 2025-04-24 done (373s)\n"}
+,{"stream_name":"stdout","time":770.113220789,"data":"  uttara 2025-04-25 done (399s)\n"}
+,{"stream_name":"stdout","time":770.113225222,"data":"  uttara 2025-05-09 done (424s)\n"}
+,{"stream_name":"stdout","time":770.113229074,"data":"  uttara 2025-05-10 done (448s)\n"}
+,{"stream_name":"stdout","time":770.113234112,"data":"  uttara 2025-05-11 done (474s)\n"}
+,{"stream_name":"stdout","time":770.11323783,"data":"  uttara 2025-05-13 done (498s)\n"}
+,{"stream_name":"stdout","time":770.113241124,"data":"  uttara 2025-05-14 done (522s)\n"}
+,{"stream_name":"stdout","time":770.113244696,"data":"  uttara 2025-05-15 done (546s)\n"}
+,{"stream_name":"stdout","time":770.113248091,"data":"==== uttara: 1000 rows, 546.1 s\n"}
+,{"stream_name":"stdout","time":770.113251764,"data":"\n"}
+,{"stream_name":"stdout","time":770.116017523,"data":"+ /usr/bin/python3 scripts/analyze_h8.py --in /kaggle/working/routing --out /kaggle/working/analysis\n"}
+,{"stream_name":"stdout","time":771.711063554,"data":"## H8: late-afternoon confirmatory test (PLAN.md 6.2)\n"}
+,{"stream_name":"stdout","time":771.71119713,"data":"\n"}
+,{"stream_name":"stdout","time":771.711203567,"data":"200 new OD pairs (seed 2027), 20 hot days, 17:30, a = 2.\n"}
+,{"stream_name":"stdout","time":771.711207253,"data":"\n"}
+,{"stream_name":"stdout","time":771.711209938,"data":"| | Reduction | Detour | Supported |\n"}
+,{"stream_name":"stdout","time":771.711212813,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":771.711215487,"data":"| Pooled (all zones) | 13.3% [11.4, 16.6] | 0.6% [0.4, 1.0] | yes |\n"}
+,{"stream_name":"stdout","time":771.711218327,"data":"| gazipur | 0.0% [0.0, 0.4] | 0.0% [0.0, 0.0] | Wilcoxon p (Holm) = 5.1e-06 |\n"}
+,{"stream_name":"stdout","time":771.711221069,"data":"| gulshan_banani | 23.4% [14.8, 33.2] | 1.4% [0.8, 2.4] | Wilcoxon p (Holm) = 2e-09 |\n"}
+,{"stream_name":"stdout","time":771.711223898,"data":"| old_dhaka | 18.2% [12.8, 27.4] | 1.5% [0.6, 2.2] | Wilcoxon p (Holm) = 2e-09 |\n"}
+,{"stream_name":"stdout","time":771.71122641,"data":"| uttara | 17.9% [11.9, 25.3] | 0.7% [0.4, 1.2] | Wilcoxon p (Holm) = 2e-09 |\n"}
+,{"stream_name":"stdout","time":771.711228988,"data":"\n"}
+,{"stream_name":"stdout","time":771.7112315,"data":"Threshold: median reduction \u003e= 10% and detour \u003c= 10%.\n"}
+,{"stream_name":"stderr","time":774.653787993,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":774.653829236,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":774.954091503,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":774.954122719,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":776.062624033,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":777.397340601,"data":"[NbConvertApp] Writing 295212 bytes to __results__.html\n"}
+]
