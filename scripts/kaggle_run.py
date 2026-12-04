@@ -6,7 +6,7 @@ Staging only writes files under data/kaggle_upload/. Commands that contact Kaggl
     python scripts/kaggle_run.py stage-code
     python scripts/kaggle_run.py stage-osm
     python scripts/kaggle_run.py stage data_tiles
-    python scripts/kaggle_run.py stage train --config configs/train/segformer_b2_pilot.yaml
+    python scripts/kaggle_run.py stage train --config configs/train/segformer_b2.yaml
     python scripts/kaggle_run.py push-dataset ssr-code [--new] [-m "message"]
     python scripts/kaggle_run.py push-notebook <slug>
     python scripts/kaggle_run.py status <slug>

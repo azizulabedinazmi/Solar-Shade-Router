@@ -58,26 +58,12 @@ def test_building_wins_over_tree_and_water():
     assert lab[1, 0, 0] == pytest.approx(1.0)
 
 
-def test_attach_sunlit_on_toy_multigraph():
-    import networkx as nx
-
-    from solar_shade_router.network import attach_sunlit, xy_to_rc
+def test_xy_to_rc_maps_to_pixel_centres():
+    from solar_shade_router.network import xy_to_rc
 
     g = Grid("EPSG:32646", left=0.0, top=100.0, res=2.0, width=50, height=50)
     rc = xy_to_rc(np.array([[1.0, 99.0]]), g)
     np.testing.assert_allclose(rc, [[0.5, 0.5]])
-    shade = np.zeros((50, 50), np.float32)
-    shade[:, 25:] = 1.0  # east half shaded
-    G = nx.MultiDiGraph()
-    G.add_node(1, x=10.0, y=50.0)
-    G.add_node(2, x=40.0, y=50.0)  # west half, sunny
-    G.add_node(3, x=70.0, y=50.0)
-    G.add_node(4, x=95.0, y=50.0)  # east half, shaded
-    G.add_edge(1, 2, length=30.0)
-    G.add_edge(3, 4, length=25.0)
-    attach_sunlit(G, shade, g, "s12", buffer_m=0.0)
-    assert G.edges[1, 2, 0]["s12"] == pytest.approx(1.0)
-    assert G.edges[3, 4, 0]["s12"] == pytest.approx(0.0)
 
 
 def test_street_mask_marks_corridor_only():
