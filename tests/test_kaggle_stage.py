@@ -30,7 +30,7 @@ def test_train_notebook_targets_both_t4_gpus(kr):
         f"{kr.USER}/ssr-data-tiles",
         f"{kr.USER}/ssr-data-splits",
     ]
-    assert "\"data_prefix\", \"strat_\"" in (d / meta["code_file"]).read_text()
+    assert '"data_prefix", "strat_"' in (d / meta["code_file"]).read_text()
     script = d / meta["code_file"]
     py_compile.compile(str(script), doraise=True)
     text = script.read_text()

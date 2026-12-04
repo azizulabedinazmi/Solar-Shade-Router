@@ -2,7 +2,7 @@
 # Reported runs happen on Kaggle: see kaggle/KAGGLE.md and the kaggle-* targets.
 PY ?= python
 
-.PHONY: setup lint test smoke pilot-data pilot-routing kaggle-stage clean
+.PHONY: setup lint test smoke figures pilot-data pilot-routing kaggle-stage clean
 
 setup:
 	$(PY) -m pip install -e ".[dev,geo,figures]"
@@ -16,6 +16,11 @@ test:
 
 smoke:
 	$(PY) scripts/smoke_demo.py
+
+# Figures, README results table and banner from the committed results/kaggle outputs
+figures:
+	$(PY) scripts/make_figures.py
+	$(PY) scripts/make_banner.py
 
 # Local debug on the Old Dhaka pilot area (not reported in the paper)
 pilot-data:

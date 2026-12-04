@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+<title id='t'>solar-shade-router</title>
+<desc id='d'>Animated banner: the sun crosses the sky over a street with buildings and trees, their shadows swing from one side to the other, and a dashed walking route runs along the street.</desc>
+<defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0d1117'/><stop offset='1' stop-color='#1b2433'/></linearGradient><clipPath id='frame'><rect width='1200' height='300' rx='18'/></clipPath></defs>
+<g clip-path='url(#frame)'>
+<rect width='1200' height='300' fill='url(#sky)'/>
+<circle r='18' fill='#F0B429'><animateMotion dur='12s' repeatCount='indefinite' path='M560,118 Q880,-70 1185,118'/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></circle>
+<rect x='0' y='245' width='1200' height='55' fill='#2a2f38'/>
+<rect x='580' y='263' width='620' height='22' fill='#343a45'/>
+<g fill='#000000' fill-opacity='0.55'>
+<polygon points='640,245 690,245 811.0,261 761.0,261'><animate attributeName="points" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;1" values="640,245 690,245 811.0,261 761.0,261;640,245 690,245 696.6,261 646.6,261;640,245 690,245 569.0,261 519.0,261"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></polygon>
+<polygon points='712,245 752,245 829.0,261 789.0,261'><animate attributeName="points" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;1" values="712,245 752,245 829.0,261 789.0,261;712,245 752,245 756.2,261 716.2,261;712,245 752,245 675.0,261 635.0,261"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></polygon>
+<polygon points='900,245 960,245 1103.0,261 1043.0,261'><animate attributeName="points" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;1" values="900,245 960,245 1103.0,261 1043.0,261;900,245 960,245 967.8,261 907.8,261;900,245 960,245 817.0,261 757.0,261"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></polygon>
+<polygon points='1012,245 1058,245 1157.0,261 1111.0,261'><animate attributeName="points" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;1" values="1012,245 1058,245 1157.0,261 1111.0,261;1012,245 1058,245 1063.4,261 1017.4,261;1012,245 1058,245 959.0,261 913.0,261"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></polygon>
+<polygon points='798,245 842,245 908.0,261 864.0,261'><animate attributeName="points" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;1" values="798,245 842,245 908.0,261 864.0,261;798,245 842,245 845.6,261 801.6,261;798,245 842,245 776.0,261 732.0,261"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></polygon>
+<polygon points='1090,245 1130,245 1189.4,261 1149.4,261'><animate attributeName="points" dur="12s" repeatCount="indefinite" keyTimes="0;0.5;1" values="1090,245 1130,245 1189.4,261 1149.4,261;1090,245 1130,245 1133.2,261 1093.2,261;1090,245 1130,245 1070.6,261 1030.6,261"/><animate attributeName="opacity" dur="12s" repeatCount="indefinite" keyTimes="0;0.08;0.92;1" values="0;1;1;0"/></polygon>
+</g>
+<rect x='640' y='135' width='50' height='110' fill='#8796a8'/>
+<rect x='648' y='147' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='672' y='147' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='648' y='169' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='672' y='169' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='648' y='191' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='672' y='191' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='648' y='213' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='672' y='213' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='712' y='175' width='40' height='70' fill='#9fadbd'/>
+<rect x='720' y='187' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='734' y='187' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='720' y='209' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='734' y='209' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='900' y='115' width='60' height='130' fill='#77879a'/>
+<rect x='908' y='127' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='942' y='127' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='908' y='149' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='942' y='149' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='908' y='171' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='942' y='171' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='908' y='193' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='942' y='193' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='908' y='215' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='942' y='215' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='1012' y='155' width='46' height='90' fill='#8f9db0'/>
+<rect x='1020' y='167' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='1040' y='167' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='1020' y='189' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='1040' y='189' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='1020' y='211' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='1040' y='211' width='10' height='9' fill='#f0d28a' fill-opacity='0.7'/>
+<rect x='817' y='207' width='6' height='38' fill='#9b7a58'/>
+<circle cx='820' cy='191' r='22' fill='#3fae74'/>
+<rect x='1107' y='211' width='6' height='34' fill='#9b7a58'/>
+<circle cx='1110' cy='197' r='20' fill='#3fae74'/>
+<line x1='590' y1='274' x2='1190' y2='274' stroke='#56B4E9' stroke-width='4' stroke-linecap='round' stroke-dasharray='14 10'><animate attributeName='stroke-dashoffset' from='0' to='-48' dur='1.2s' repeatCount='indefinite'/></line>
+<text x='48' y='112' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='44' font-weight='700' fill='#e6edf3'>solar-shade-router</text>
+<text x='50' y='152' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='20' fill='#9fb0c2'>Shade-aware walking routes from open data</text>
+<text x='50' y='184' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#9fb0c2'>Dhaka, Bangladesh | Sentinel-2 | OpenStreetMap</text>
+</g></svg>
