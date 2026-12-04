@@ -223,3 +223,6 @@ Decided from label statistics only, before any model was trained. Config `config
 - Every figure passes an automatic no-overlap check (texts vs texts, texts inside the figure, legends and annotations vs plotted data) before saving; `tests/test_figures.py` covers the check. Fixed on the way: Pareto labels on the axis and past the edge, threshold label on a tick label, H2 value labels on error bars, H1 and ablation legends over bars.
 - `figures/routing_results.{png,pdf}` (Kaggle `analyze_routing.py` plot, had the same label overlaps) removed from `figures/`; replaced by `fig_diurnal` and `fig_pareto`. The original stays in the Kaggle output.
 - README rewritten: animated self-hosted SVG banner (light/dark, `scripts/make_banner.py`), badges, TL;DR, key figure with `<picture>` and alt text, Mermaid pipeline, results table generated into the README between markers, quickstart, collapsible reproduction and layout, data licences, citation, AI-use disclosure. `make figures` target added; `scipy` added to the `figures` extra.
+
+## 2026-12-04: CHECKPOINT 5 approved (author)
+- Figures and README approved. Open items noted at the checkpoint (not yet decided): study-area map and qualitative tile figure (would need a short Kaggle CPU inference run), an `ssr route` command for end users. `kaggle/KAGGLE.md` updated to list every notebook.
