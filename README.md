@@ -11,6 +11,7 @@
   <a href="https://github.com/azizulabedinazmi/Solar-Shade-Router/actions/workflows/ci.yml"><img src="https://github.com/azizulabedinazmi/Solar-Shade-Router/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://www.kaggle.com/code/azizulabedinazmi/ssr-routing"><img src="https://img.shields.io/badge/Kaggle-SSR--Routing%20notebook-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle notebook SSR-Routing"></a>
   <a href="https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code"><img src="https://img.shields.io/badge/Kaggle-SSR--Code%20dataset-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle dataset SSR-Code"></a>
+  <a href="https://orcid.org/0009-0003-5269-6900"><img src="https://img.shields.io/badge/ORCID-0009--0003--5269--6900-A6CE39?logo=orcid&logoColor=white" alt="Author ORCID 0009-0003-5269-6900"></a>
   <a href="paper/ThermoWalk_preprint.pdf"><img src="https://img.shields.io/badge/paper-PDF%20(draft)-lightgrey" alt="Paper PDF (draft)"></a>
 </p>
 
@@ -174,6 +175,8 @@ Data derived here keeps its source licence. Pretrained SegFormer weights (`nvidi
 The tool runs without any key (OpenStreetMap only). A comparison with Google routes (H7) was planned but not run; see PLAN.md. If you add one, copy `.env.example` to `.env` and set `GOOGLE_MAPS_API_KEY`; `.env` is git-ignored. Google route geometry must never be drawn on non-Google maps (Google Maps Platform Service Specific Terms, section 20).
 
 ## Citation
+
+Author: Azizul Abedin Azmi, ORCID [0009-0003-5269-6900](https://orcid.org/0009-0003-5269-6900).
 
 If you use this software, please cite it (see [CITATION.cff](CITATION.cff)):
 
