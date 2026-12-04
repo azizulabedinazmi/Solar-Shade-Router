@@ -16,20 +16,27 @@ run(
     ]
 )
 
-# Tiles from ssr-data-tiles; the reported split, norm stats and oversampling
-# weights from ssr-data-splits (density-stratified, test unchanged).
-if find_all("tiles.tar"):
-    untar(find("tiles.tar"), TMP)  # -> /tmp/tiles/*.npz
-    tile_dir = TMP / "tiles"
-else:  # Kaggle may have unpacked the archive already
-    tile_dir = find("tiles/*.npz").parent
-data_cfg = {
-    "tile_dir": str(tile_dir),
-    "train_split": str(find("strat_train.txt")),
-    "val_split": str(find("strat_val.txt")),
-    "norm_stats": str(find("strat_norm_stats.json")),
-    "sample_weights": str(find("strat_tile_stats.csv")),
-}
+# Tiles: every tiles*.tar among the inputs is unpacked under /tmp/tiles
+# (2023 tiles as tiles/<id>.npz, H2 years as tiles/<year>/<id>.npz).
+tars = find_all("tiles*.tar")
+for t in tars:
+    untar(t, TMP)
+tile_dir = TMP / "tiles" if tars else find("tiles/*.npz").parent  # or already unpacked
+
+
+def data_for(cfg: dict) -> dict:
+    """Split lists, norm stats and weights. Prefix "strat_" (default) = the reported
+    2023 split from ssr-data-splits; "h2_" = the H2 years from ssr-data-h2."""
+    p = cfg.get("data_prefix", "strat_")
+    return {
+        "tile_dir": str(tile_dir),
+        "train_split": str(find(f"{p}train.txt")),
+        "val_split": str(find(f"{p}val.txt")),
+        "norm_stats": str(find(f"{p}norm_stats.json")),
+        "sample_weights": str(find(f"{p}tile_stats.csv")),
+    }
+
+
 run(["nvidia-smi"])
 tr = ["torchrun", "--standalone", "--nproc_per_node=2"]
 run(tr + ["scripts/check_gpus.py"], cwd=CODE)  # both GPUs must pass first
@@ -41,7 +48,7 @@ for i, r in enumerate(runs):
     cfg = yaml.safe_load((CODE / cfg_path).read_text())
     if r["seed"] is not None:
         cfg["seed"] = r["seed"]  # run folder and checkpoint names carry the seed
-    cfg["data"] = data_cfg
+    cfg["data"] = data_for(cfg)
     cfg["results_dir"] = str(W / "results")
     cfg["checkpoint_dir"] = str(W / "checkpoints")
     run_cfg = W / f"run_config_{i}_{cfg['name']}_seed{cfg['seed']}.yaml"

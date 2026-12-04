@@ -133,6 +133,16 @@ def stage_notebook(
     configs = [c.replace("\\", "/") for c in configs]
     if len(configs) > 1 and resume:
         raise ValueError("--resume applies to a single config")
+    # A config may name the earlier notebooks it needs (e.g. H2 training: ssr-data-h2)
+    over = {
+        tuple(k)
+        for c in configs
+        if (k := yaml.safe_load((ROOT / c).read_text()).get("kaggle_kernels")) is not None
+    }
+    if len(over) > 1:
+        raise ValueError("configs in one notebook ask for different kaggle_kernels")
+    if over:
+        spec["kernels"] = list(over.pop())
     slug = spec["slug"]
     if name == "train":
         if len(configs) > 1 and not run_name:

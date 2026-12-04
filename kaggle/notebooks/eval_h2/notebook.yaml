@@ -1,0 +1,8 @@
+# Kaggle CPU notebook: H2 evaluation (PLAN.md 6.3).
+slug: ssr-eval-h2
+accelerator: none
+internet: true               # pip install
+datasets: [ssr-code]
+kernels: [ssr-data-tiles, ssr-data-h2, ssr-data-splits, ssr-train-unet-r34-h2, ssr-train-convergence, ssr-train-seeds-1-2]
+default_config: configs/eval/h2_test.yaml
+# Outputs: h2_results.json, h2_results.md
