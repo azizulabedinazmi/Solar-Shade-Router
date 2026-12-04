@@ -197,3 +197,10 @@ Decided from label statistics only, before any model was trained. Config `config
 - Code: `build_tiles.py` `only_tiles`; `scripts/make_h2_splits.py`; `configs/data/tiles_h2.yaml`, `configs/train/unet_r34_h2.yaml` (40 epochs = same steps as 200 single-year epochs); training notebook takes `data_prefix` and unpacks every `tiles*.tar`; a config can name its notebook inputs (`kaggle_kernels`); `scripts/evaluate_h2.py`; Kaggle notebooks `ssr-data-h2` (CPU), `ssr-train-unet-r34-h2` (T4 x2), `ssr-eval-h2` (CPU). Tests: 77 pass (incl. H2 config vs protocol).
 - Robustness fix found in the local debug build: one remote Sentinel-2 band read failed transiently ("not recognized as being in a supported file format"); a retry succeeded. Reads are now retried 3 times; a scene still unreadable is left out of that tile's median and listed in the tile's meta (`scenes_unreadable`). The 2023 tiles were built before this change with 0 errors.
 - Local debug (2 years, 7 tiles, 1-epoch tiny model): lists, year-folder paths, weights, training and evaluation ran end to end (numbers meaningless, not reported).
+
+## 2026-12-04: H2 data, Kaggle `ssr-data-h2` v1 (CPU, code cff2fd3)
+- Finished 16:13 local time; no `build_errors_<year>.json`, no unreadable scenes in any year.
+- Tiles built: 2017 to 2020, the 299 train tiles each; 2021, all 430 tiles (train for training, val for validation, test for the copy-2021 baseline). `h2_train.txt` 1,495 tile-years (299 per year), `h2_val.txt` 64 (2021 only), `h2_norm_stats.json` over the train tile-years.
+- Sentinel-2 scenes per tile (min / mean): 2017 3 / 8.8, 2018 7 / 15.5, 2019 9 / 17.9, 2020 8 / 15.7, 2021 8 / 19.3. One 2017 tile has valid fraction < 0.5. 2017 composites rest on the fewest scenes.
+- Mean label building share per tile (from meta, all built tiles of that year): 2017 0.041, 2018 0.045, 2019 0.049, 2020 0.051; 2021 0.074 includes the denser val/test tiles, so it is not comparable.
+- Next: `ssr-train-unet-r34-h2` (T4 x2, seeds 0, 1, 2), pushed v1 right after this check.

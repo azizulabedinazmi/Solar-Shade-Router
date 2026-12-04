@@ -1,0 +1,27 @@
+seed: 0
+division_name: Dhaka
+boundary_file: /tmp/ssr/resources/boundaries/geoBoundaries-BGD-ADM1.geojson
+zones_file: /tmp/ssr/configs/data/zones.yaml
+osm_pbf: /kaggle/input/datasets/azizulabedinazmi/ssr-osm-bangladesh-261127/bangladesh-261127.osm.pbf
+osm_pbf_md5: 1a7db75c841aa865a455865a6d88d84b
+out_dir: /tmp/division
+cache_dir: /tmp/cache
+res_m: 10
+tile_px: 256
+superblock_tiles: 4
+split:
+  train: 0.7
+  val: 0.15
+selection:
+  n_most_urban: 300
+  n_random_other: 100
+year: 2023
+s2_start: '2023-03-01'
+s2_end: '2023-05-31'
+s2_max_scene_cloud: 30
+s2_min_clear: 3
+s2_max_scenes: 20
+labels:
+  building_presence_min: 0.5
+  tree_min_height: 3.0
+  ndvi_min: 0.3
