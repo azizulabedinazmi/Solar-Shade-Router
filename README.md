@@ -9,15 +9,16 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue" alt="Code licence: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python 3.11 or newer">
   <a href="https://github.com/azizulabedinazmi/Solar-Shade-Router/actions/workflows/ci.yml"><img src="https://github.com/azizulabedinazmi/Solar-Shade-Router/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/compute-Kaggle%20T4%20x2-20BEFF" alt="Reported runs on Kaggle T4 x2">
-  <img src="https://img.shields.io/badge/paper-in%20preparation-lightgrey" alt="Paper in preparation">
+  <a href="https://www.kaggle.com/code/azizulabedinazmi/ssr-routing"><img src="https://img.shields.io/badge/Kaggle-SSR--Routing%20notebook-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle notebook SSR-Routing"></a>
+  <a href="https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code"><img src="https://img.shields.io/badge/Kaggle-SSR--Code%20dataset-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle dataset SSR-Code"></a>
+  <a href="paper/ThermoWalk_preprint.pdf"><img src="https://img.shields.io/badge/paper-PDF%20(draft)-lightgrey" alt="Paper PDF (draft)"></a>
 </p>
 
 # Solar-Shade-Router
 
 Open-data shade-aware pedestrian routing for Dhaka Division, Bangladesh. The tool maps trees, buildings and open ground from Sentinel-2, casts hourly shadows from open building and canopy heights, and finds walking routes on OpenStreetMap that avoid direct sun, weighted by the heat index.
 
-It is the code behind the paper *ThermoWalk: When Does Shade-Aware Pedestrian Routing Help? Open-Data Evidence from Dhaka* (in preparation).
+It is the code behind the paper *ThermoWalk: When Does Shade-Aware Pedestrian Routing Help? Open-Data Evidence from Dhaka* ([PDF, draft](paper/ThermoWalk_preprint.pdf); not yet on arXiv).
 
 ## TL;DR
 
@@ -118,19 +119,21 @@ Rebuild every figure, the results table in this README and the banner from the c
 
 Each notebook is staged with `python scripts/kaggle_run.py stage <notebook> [--config ...] [--seeds ...] [--name ...]`, pushed with `push-notebook <slug>`, and its outputs fetched with `output <slug>` (small files go to `results/kaggle/<slug>/`).
 
-| Step | Kaggle slug | Hardware | Produces |
-|---|---|---|---|
-| 0 | [`SSR-Code`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code), [`SSR-OSM-Bangladesh-261127`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-osm-bangladesh-261127) (datasets) | - | code snapshot, OSM extract (MD5 checked) |
-| 1 | [`SSR-Data-Tiles`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-tiles) | CPU | 430 tiles of 2.56 km, labels, metadata |
-| 2 | [`SSR-Data-Splits`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-splits) | CPU | density-stratified train / val / test split |
-| 3 | [`SSR-Train-Convergence`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-convergence), [`SSR-Train-Seeds-1-2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-seeds-1-2) | T4 x2 | U-Net R34, SegFormer-B2, DeepLabV3+ R50, 3 seeds each |
-| 4 | [`SSR-Eval-H1`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h1) | CPU | H1: test-split comparison with WorldCover and Impact Observatory |
-| 5 | [`SSR-Zones-Data`](https://www.kaggle.com/code/azizulabedinazmi/ssr-zones-data) | CPU | 4 routing zones, OSM walk networks, hot-day weather |
-| 6 | [`SSR-Routing`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing) | CPU | H3 to H6, ablations, Pareto sweep (200 trips x 20 days x 4 hours) |
-| 7 | [`SSR-Routing-H8`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing-h8) | CPU | H8: confirmatory 17:30 test on new trips |
-| 8 | [`SSR-Data-H2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-h2), [`SSR-Train-UNet-R34-H2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-unet-r34-h2), [`SSR-Eval-H2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h2) | CPU, T4 x2, CPU | H2: 2017 to 2021 tiles, training, evaluation |
+The main notebook and the code dataset are public on Kaggle. The other steps ran as private Kaggle notebooks; their full source is in this repository (linked below), and their results are committed in `results/kaggle/`.
 
-Kaggle notebooks and datasets are under [kaggle.com/azizulabedinazmi](https://www.kaggle.com/azizulabedinazmi); they become public together with this repository. Configs live in `configs/`. Training stops itself before Kaggle's 11-hour session limit and can resume.
+| Step | Kaggle run | Hardware | Produces |
+|---|---|---|---|
+| 0 | [`SSR-Code`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code) (public dataset); `SSR-OSM-Bangladesh-261127` (dataset) | - | code snapshot, OSM extract (MD5 checked) |
+| 1 | `SSR-Data-Tiles` ([source](kaggle/notebooks/data_tiles)) | CPU | 430 tiles of 2.56 km, labels, metadata |
+| 2 | `SSR-Data-Splits` ([source](kaggle/notebooks/data_splits)) | CPU | density-stratified train / val / test split |
+| 3 | `SSR-Train-Convergence`, `SSR-Train-Seeds-1-2` ([source](kaggle/notebooks/train)) | T4 x2 | U-Net R34, SegFormer-B2, DeepLabV3+ R50, 3 seeds each |
+| 4 | `SSR-Eval-H1` ([source](kaggle/notebooks/eval_h1)) | CPU | H1: test-split comparison with WorldCover and Impact Observatory |
+| 5 | `SSR-Zones-Data` ([source](kaggle/notebooks/zones_data)) | CPU | 4 routing zones, OSM walk networks, hot-day weather |
+| 6 | [`SSR-Routing`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing) (public notebook, [source](kaggle/notebooks/routing)) | CPU | H3 to H6, ablations, Pareto sweep (200 trips x 20 days x 4 hours) |
+| 7 | `SSR-Routing-H8` ([source](kaggle/notebooks/routing)) | CPU | H8: confirmatory 17:30 test on new trips |
+| 8 | `SSR-Data-H2`, `SSR-Train-UNet-R34-H2`, `SSR-Eval-H2` ([sources](kaggle/notebooks)) | CPU, T4 x2, CPU | H2: 2017 to 2021 tiles, training, evaluation |
+
+Configs live in `configs/`. Training stops itself before Kaggle's 11-hour session limit and can resume.
 </details>
 
 <details>
@@ -145,6 +148,7 @@ Kaggle notebooks and datasets are under [kaggle.com/azizulabedinazmi](https://ww
 | `results/kaggle/<slug>/` | small outputs of every reported Kaggle run (never overwritten) |
 | `figures/` | figures (PNG + PDF) and `results_table.md` |
 | `docs/` | related-work notes, experiment log |
+| `paper/` | built PDF of the paper (LaTeX source is kept outside this repo) |
 | `resources/` | small committed inputs (division boundary, zone geocodes) |
 | `tests/` | unit tests, smoke test, 2-process DDP test, Kaggle staging checks |
 | `assets/` | README banner (light and dark) |

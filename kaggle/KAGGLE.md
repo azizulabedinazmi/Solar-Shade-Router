@@ -39,7 +39,7 @@ kaggle/
 
 The full run order is in the README ("Reproducing the paper").
 
-Everything is private. The training notebook reads the data notebook's output directly, so tiles never travel through the laptop.
+Public: the main notebook `ssr-routing` (SSR-Routing) and the code dataset `ssr-code` (SSR-Code). Everything else stays private; its source is in `kaggle/notebooks/` and its results in `results/kaggle/`. The training notebook reads the data notebook's output directly, so tiles never travel through the laptop.
 
 ## Commands (each push is approved first)
 
