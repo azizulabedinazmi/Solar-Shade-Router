@@ -181,3 +181,9 @@ Decided from label statistics only, before any model was trained. Config `config
 ## 2026-12-04: H8 pre-registered and implemented
 - H8 and its protocol (PLAN.md 2 and 6.2) committed as 9e49520 before any H8 code or run: 17:30, a = 2, median reduction >= 10% and detour <= 10%, pooled over all 4 zones (Gazipur included), new OD pairs seed 2027, same 20 hot days and zone data.
 - Code: `run_routing.py` accepts `variants` and optional H4/Pareto parts; `configs/routing/h8.yaml`; `scripts/analyze_h8.py`; the routing notebook picks the analysis script from the config; staging `--name h8` gives a separate Kaggle notebook `ssr-routing-h8`. Tests check that the H8 config matches the pre-registration. Local debug on Gazipur (1 day, 3 pairs) ran end to end (not reported).
+
+## 2026-12-04: **H8 confirmatory late-afternoon test, Kaggle `ssr-routing-h8` v1 (REPORTED RESULT)**
+- Kaggle CPU, code ae3b394 (log), 4 zones (all exit 0), 13 min. Protocol PLAN.md 6.2 (pre-registered 9e49520 before any H8 run). 200 new OD pairs (seed 2027); none coincides with an H3 to H6 pair (checked on zone, straight-line distance and shortest-path length). 20 hot days, 17:30, a = 2. Files: `results/kaggle/ssr-routing-h8/`.
+- **H8 supported.** Pooled median sunlit-distance reduction **13.3% [11.4, 16.6]**, median detour **0.6% [0.4, 1.0]** (thresholds 10% / 10%); the whole CI is above 10%.
+- Per zone (secondary): Gulshan-Banani 23.4% [14.8, 33.2], detour 1.4%; Old Dhaka 18.2% [12.8, 27.4], 1.5%; Uttara 17.9% [11.9, 25.3], 0.7%; Gazipur 0.0% [0.0, 0.4], 0.0% (sparse OSM network). One-sided Wilcoxon, Holm: p <= 5e-6 in every zone.
+- This confirms on independent trips the late-afternoon gain that the H3 to H6 run showed descriptively (pooled 10.4% at 17:30 there).
