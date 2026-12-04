@@ -1,0 +1,29 @@
+[{"stream_name":"stdout","time":1.025703257,"data":"inputs: ['/kaggle/input/datasets', '/kaggle/input/notebooks']\n"}
+,{"stream_name":"stdout","time":24.792551331,"data":"code snapshot: cff2fd32cdb9358d96db45ccf88ef218370d9a58\n"}
+,{"stream_name":"stdout","time":24.792588989,"data":"+ /usr/bin/python3 -m pip install -q -e /tmp/ssr[geo] segmentation-models-pytorch==0.6.0\n"}
+,{"stream_name":"stdout","time":48.359282634,"data":"H2 runs ['/kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/results/unet_r34_h2/20261204T121340Z_seed0', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/results/unet_r34_h2/20261204T122738Z_seed1', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/results/unet_r34_h2/20261204T124119Z_seed2'] | reference runs ['/kaggle/input/notebooks/azizulabedinazmi/ssr-train-convergence/results/unet_r34/20261129T084932Z_seed0', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/results/unet_r34/20261129T104740Z_seed1', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/results/unet_r34/20261129T110750Z_seed2'] | checkpoint roots ['/kaggle/input/notebooks/azizulabedinazmi/ssr-train-convergence/checkpoints', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/checkpoints', '/kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/checkpoints']\n"}
+,{"stream_name":"stdout","time":65.175960246,"data":"+ /usr/bin/python3 scripts/evaluate_h2.py --tiles-2023 /kaggle/input/notebooks/azizulabedinazmi/ssr-data-tiles/tiles.tar --tiles-2021 /kaggle/input/notebooks/azizulabedinazmi/ssr-data-h2/tiles_2021.tar --test-list /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_test.txt --h2-runs /kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/results/unet_r34_h2/20261204T121340Z_seed0 /kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/results/unet_r34_h2/20261204T122738Z_seed1 /kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/results/unet_r34_h2/20261204T124119Z_seed2 --h2-norm /kaggle/input/notebooks/azizulabedinazmi/ssr-data-h2/h2_norm_stats.json --ref-runs /kaggle/input/notebooks/azizulabedinazmi/ssr-train-convergence/results/unet_r34/20261129T084932Z_seed0 /kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/results/unet_r34/20261129T104740Z_seed1 /kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/results/unet_r34/20261129T110750Z_seed2 --ref-norm /kaggle/input/notebooks/azizulabedinazmi/ssr-data-splits/strat_norm_stats.json --checkpoints /kaggle/input/notebooks/azizulabedinazmi/ssr-train-convergence/checkpoints /kaggle/input/notebooks/azizulabedinazmi/ssr-train-seeds-1-2/checkpoints /kaggle/input/notebooks/azizulabedinazmi/ssr-train-unet-r34-h2/checkpoints --out /kaggle/working\n"}
+,{"stream_name":"stdout","time":171.646701636,"data":"20261204T121340Z_seed0 {'iou': 0.4168696030787991, 'precision': 0.47777892908803793, 'recall': 0.7658061764498766}\n"}
+,{"stream_name":"stdout","time":185.951172386,"data":"20261204T122738Z_seed1 {'iou': 0.407913074644885, 'precision': 0.48560731343404245, 'recall': 0.718274378083342}\n"}
+,{"stream_name":"stdout","time":200.091999118,"data":"20261204T124119Z_seed2 {'iou': 0.4138560826901701, 'precision': 0.47195353427368014, 'recall': 0.7707448384538015}\n"}
+,{"stream_name":"stdout","time":215.214044244,"data":"20261129T084932Z_seed0 {'iou': 0.41581298149463997, 'precision': 0.5065079357438226, 'recall': 0.6989953935052011}\n"}
+,{"stream_name":"stdout","time":230.044510074,"data":"20261129T104740Z_seed1 {'iou': 0.4221648458127024, 'precision': 0.5309534587398987, 'recall': 0.6732471204424999}\n"}
+,{"stream_name":"stdout","time":245.559702387,"data":"20261129T110750Z_seed2 {'iou': 0.42430991601976514, 'precision': 0.5170236158142398, 'recall': 0.702928253212389}\n"}
+,{"stream_name":"stdout","time":246.36398926,"data":"## H2: temporal update (PLAN.md 6.3)\n"}
+,{"stream_name":"stdout","time":246.364029401,"data":"\n"}
+,{"stream_name":"stdout","time":246.364045646,"data":"67 test tiles, 4,381,632 pixels valid in 2021 and 2023. Truth: 2023 building class (Open Buildings 2023 based labels).\n"}
+,{"stream_name":"stdout","time":246.364049927,"data":"\n"}
+,{"stream_name":"stdout","time":246.364053091,"data":"| Method | Building IoU | Precision | Recall |\n"}
+,{"stream_name":"stdout","time":246.364056695,"data":"|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":246.364059952,"data":"| U-Net trained on 2017-2021 (3 seeds, mean) | 0.413 ± 0.005 | 0.478 | 0.752 |\n"}
+,{"stream_name":"stdout","time":246.364064456,"data":"| Copy 2021 building map | 0.517 | 0.670 | 0.693 |\n"}
+,{"stream_name":"stdout","time":246.364068035,"data":"| Reference: U-Net trained on 2023 (not part of H2) | 0.421 | | |\n"}
+,{"stream_name":"stdout","time":246.364071879,"data":"\n"}
+,{"stream_name":"stdout","time":246.36407536,"data":"Difference (model minus copy-2021): -0.104, bootstrap 95% CI over tiles [-0.113, -0.095]. **H2 not supported.**\n"}
+,{"stream_name":"stderr","time":250.499244892,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":250.499308017,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":250.772272946,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":250.772303656,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":251.826223315,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":252.966400559,"data":"[NbConvertApp] Writing 291212 bytes to __results__.html\n"}
+]

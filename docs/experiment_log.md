@@ -209,3 +209,10 @@ Decided from label statistics only, before any model was trained. Config `config
 - U-Net R34, 40 epochs on 1,495 train tile-years (2017 to 2021), seeds 0, 1, 2; both GPUs checked (NCCL), 744 samples per GPU per epoch; all 3 runs finished (no wall-clock stop), about 14 min each.
 - Best val mIoU on the 2021 val tiles (4 classes): seed 0 0.550, seed 1 0.546, seed 2 0.559 (mean 0.552). Not comparable with the single-year val numbers (different year of labels and imagery). Selection only; H2 is scored by `ssr-eval-h2`.
 - Next: `ssr-eval-h2` (CPU) pushed v1.
+
+## 2026-12-04: **H2 temporal update, Kaggle `ssr-eval-h2` v1 (REPORTED RESULT)**
+- Kaggle CPU, code cff2fd3, protocol PLAN.md 6.3 (committed 76af37b before any H2 code). 67 test tiles, 4,381,632 pixels valid in both 2021 and 2023. Truth: 2023 building class. Files: `results/kaggle/ssr-eval-h2/`.
+- U-Net trained on 2017 to 2021, predicting from the 2023 composite: building IoU **0.413 ± 0.005** (3 seeds; precision 0.478, recall 0.752).
+- Copy-2021 building map: IoU **0.517** (precision 0.670, recall 0.693).
+- Difference (model minus copy): **-0.104, 95% CI [-0.113, -0.095]** (tile bootstrap, seed 0). **H2 NOT supported.**
+- Reference (not part of H2): the U-Net trained on 2023 labels scores 0.421 on the same pixels, so adding earlier years costs little (-0.008); the gap to copy-2021 is the ceiling of 10 m building segmentation from Sentinel-2, not a temporal-training failure. The models over-predict buildings (recall well above precision). Copy-2021 is strong here because Dhaka changed little between 2021 and 2023 and both maps come from the same Open Buildings temporal product. Interpretation for the paper: at 10 m, a two-year-old footprint map is a better building layer than a fresh Sentinel-2 prediction; the segmentation step earns its place through trees and the other classes (H1), not through building updates.
