@@ -1,0 +1,16 @@
+{
+  "seed": 0,
+  "git_commit": "cff2fd32cdb9358d96db45ccf88ef218370d9a58 (CODE_VERSION.txt)",
+  "started_utc": "20261204T121340Z",
+  "hardware": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch": "2.11.0+cu130",
+    "cuda_available": true,
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  }
+}

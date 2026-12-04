@@ -204,3 +204,8 @@ Decided from label statistics only, before any model was trained. Config `config
 - Sentinel-2 scenes per tile (min / mean): 2017 3 / 8.8, 2018 7 / 15.5, 2019 9 / 17.9, 2020 8 / 15.7, 2021 8 / 19.3. One 2017 tile has valid fraction < 0.5. 2017 composites rest on the fewest scenes.
 - Mean label building share per tile (from meta, all built tiles of that year): 2017 0.041, 2018 0.045, 2019 0.049, 2020 0.051; 2021 0.074 includes the denser val/test tiles, so it is not comparable.
 - Next: `ssr-train-unet-r34-h2` (T4 x2, seeds 0, 1, 2), pushed v1 right after this check.
+
+## 2026-12-04: H2 training, Kaggle `ssr-train-unet-r34-h2` v1 (T4 x2, code cff2fd3)
+- U-Net R34, 40 epochs on 1,495 train tile-years (2017 to 2021), seeds 0, 1, 2; both GPUs checked (NCCL), 744 samples per GPU per epoch; all 3 runs finished (no wall-clock stop), about 14 min each.
+- Best val mIoU on the 2021 val tiles (4 classes): seed 0 0.550, seed 1 0.546, seed 2 0.559 (mean 0.552). Not comparable with the single-year val numbers (different year of labels and imagery). Selection only; H2 is scored by `ssr-eval-h2`.
+- Next: `ssr-eval-h2` (CPU) pushed v1.
