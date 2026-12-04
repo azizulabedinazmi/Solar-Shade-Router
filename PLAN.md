@@ -34,6 +34,8 @@ Thresholds are proposals. The author fixes them at Checkpoint 2, before any resu
 - **H5 (morphology).** Gains are smaller in planned grid zones (e.g. Uttara sectors) than in irregular zones (e.g. Old Dhaka), testing the CoolWalks grid finding in a new city.
 - **H6 (trees matter).** Adding tree shadows changes the shade gain by at least 25% relative to buildings-only shadows (ablation).
 - **H7 (Google alternatives).** Choosing the shadiest of Google's walking alternatives captures less than half of the sunlit-distance reduction achieved by OSM shade routing.
+
+  > **Not run (author's decision, 2026-12-04).** Reasons: with midday gains of 1 to 5% (H3) the comparison adds little; scoring Google route geometry against our own shade raster is a grey area under the Google Maps Platform Service Specific Terms s.20.2 ("no use with a non-Google map"); and the run would need the key inside a Kaggle notebook. The paper reports H7 as pre-registered but not run, with these reasons.
 - **H8 (late afternoon, confirmatory; pre-registered 2026-12-04, after the H3 to H6 results and before any H8 run).** The 17:30 gains seen descriptively in the H3 to H6 run are tested on new trips: at 17:30 on hot-season days, shade-aware routes (a = 2) reduce median sunlit walking distance by at least 10% versus the shortest path, with median detour at most 10%. Falsified if either fails. Protocol in section 6.2.
 
 ## 3. Method

@@ -187,3 +187,8 @@ Decided from label statistics only, before any model was trained. Config `config
 - **H8 supported.** Pooled median sunlit-distance reduction **13.3% [11.4, 16.6]**, median detour **0.6% [0.4, 1.0]** (thresholds 10% / 10%); the whole CI is above 10%.
 - Per zone (secondary): Gulshan-Banani 23.4% [14.8, 33.2], detour 1.4%; Old Dhaka 18.2% [12.8, 27.4], 1.5%; Uttara 17.9% [11.9, 25.3], 0.7%; Gazipur 0.0% [0.0, 0.4], 0.0% (sparse OSM network). One-sided Wilcoxon, Holm: p <= 5e-6 in every zone.
 - This confirms on independent trips the late-afternoon gain that the H3 to H6 run showed descriptively (pooled 10.4% at 17:30 there).
+
+## 2026-12-04: H7 not run; H2 feasibility checks (local, not reported)
+- H7 marked "pre-registered, not run" in PLAN.md with reasons (small midday gains, Google ToS s.20.2 grey area, key would be needed inside Kaggle). Author's decision.
+- Sentinel-2 L2A on Planetary Computer over Old Dhaka, Mar-May, scene cloud < 30%: 2016: 2 scenes; 2017: 10; 2018: 16; 2019: 18; 2020: 16; 2021: 24; 2022: 16; 2023: 46. 2016 is too thin for a composite.
+- Open Buildings 2021 vs 2023 on 4 random test tiles (10 m, building fraction >= 0.5): building share nearly unchanged (e.g. Uttara 0.357 vs 0.350), but copy-2021 IoU against 2023 is only 0.59 (Uttara), 0.49 (Gulshan-Banani), 0.25 and 0.32 (buffer tiles). The disagreement is mostly year-to-year positional jitter of the Open Buildings temporal product in Dhaka (flagged by Google), not real construction. Consequences: (1) the copy-2021 baseline for H2 is weak, not a strawman; (2) building labels carry this jitter as label noise, which also bounds the H1 building scores; to be stated in Limitations.
