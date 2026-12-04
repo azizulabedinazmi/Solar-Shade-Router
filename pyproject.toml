@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "solar-shade-router"
+name = "Solar-Shade-Router"
 version = "0.1.0"
 description = "Open-data shade-aware pedestrian routing: Sentinel-2 segmentation, hourly shadow casting and weather-weighted paths."
 readme = "README.md"

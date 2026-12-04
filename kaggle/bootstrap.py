@@ -1,4 +1,4 @@
-# ---- solar-shade-router Kaggle bootstrap (prepended to every notebook by
+# ---- Solar-Shade-Router Kaggle bootstrap (prepended to every notebook by
 # ---- scripts/kaggle_run.py; do not run locally) ----------------------------
 # Finds inputs by file name under /kaggle/input (independent of how Kaggle names
 # mount folders), unpacks the code snapshot ssr_code.tar to /tmp/ssr

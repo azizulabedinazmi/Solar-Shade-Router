@@ -82,7 +82,7 @@ def banner(t: dict) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
         f'height="{H}" role="img" aria-labelledby="t d">'
     )
-    p.append("<title id='t'>solar-shade-router</title>")
+    p.append("<title id='t'>Solar-Shade-Router</title>")
     p.append(
         "<desc id='d'>Animated banner: the sun crosses the sky over a street with buildings "
         "and trees, their shadows swing from one side to the other, and a dashed walking "
@@ -148,7 +148,7 @@ def banner(t: dict) -> str:
     font = "font-family='Segoe UI, Helvetica, Arial, sans-serif'"
     p.append(
         f"<text x='48' y='112' {font} font-size='44' font-weight='700' "
-        f"fill='{t['title']}'>solar-shade-router</text>"
+        f"fill='{t['title']}'>Solar-Shade-Router</text>"
     )
     p.append(
         f"<text x='50' y='152' {font} font-size='20' fill='{t['text']}'>"

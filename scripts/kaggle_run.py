@@ -50,6 +50,23 @@ def git_version() -> str:
     return f"{g('rev-parse', 'HEAD')}{dirty}"
 
 
+def kaggle_title(slug: str) -> str:
+    """Display title for a lowercase slug: ssr-train-unet-r34-h2 -> SSR-Train-UNet-R34-H2.
+
+    Kaggle builds the URL slug by lowercasing the title, so the slug is unchanged.
+    """
+    special = {"ssr": "SSR", "unet": "UNet", "osm": "OSM"}
+    parts = []
+    for p in slug.split("-"):
+        if p in special:
+            parts.append(special[p])
+        elif len(p) > 1 and p[0].isalpha() and p[1:].isdigit():
+            parts.append(p.upper())
+        else:
+            parts.append(p[:1].upper() + p[1:])
+    return "-".join(parts)
+
+
 def write_meta(d: Path, slug: str, title: str, subtitle: str, desc: str, lic: str) -> None:
     meta = {
         "title": title,
@@ -84,8 +101,8 @@ def stage_code() -> Path:
         d,
         "ssr-code",
         "ssr-code",
-        "Code snapshot of solar-shade-router used by the Kaggle runs",
-        f"solar-shade-router code (MIT licence, see LICENSE). Snapshot of commit {version}.",
+        "Code snapshot of Solar-Shade-Router used by the Kaggle runs",
+        f"Solar-Shade-Router code (MIT licence, see LICENSE). Snapshot of commit {version}.",
         "other",
     )
     print(f"staged {d} (commit {version})")
@@ -110,7 +127,7 @@ def stage_osm() -> Path:
         "Geofabrik OpenStreetMap extract of Bangladesh, snapshot 2026-11-27",
         "Unmodified Geofabrik extract https://download.geofabrik.de/asia/bangladesh/"
         f"{OSM_FILE} (MD5 {OSM_MD5}). Data (c) OpenStreetMap contributors, ODbL 1.0, "
-        "https://www.openstreetmap.org/copyright. Mirrored so the solar-shade-router "
+        "https://www.openstreetmap.org/copyright. Mirrored so the Solar-Shade-Router "
         "runs stay reproducible after Geofabrik removes the dated file.",
         "ODbL-1.0",
     )
@@ -174,7 +191,7 @@ def stage_notebook(
     gpu = spec["accelerator"] not in (None, "none")
     meta = {
         "id": f"{USER}/{slug}",
-        "title": slug,
+        "title": kaggle_title(slug),  # capitalised; Kaggle still derives the lowercase slug from it
         "code_file": f"{slug}.py",
         "language": "python",
         "kernel_type": "script",
