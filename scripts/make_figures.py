@@ -280,7 +280,7 @@ def fig_sun_elevation(raw: pd.DataFrame, out: Path) -> None:
         .agg(elev=("sun_elevation", "mean"), red=("reduction", "median"))
         .reset_index()
     )
-    fig, ax = plt.subplots(figsize=(4.2, 3.1))
+    fig, ax = plt.subplots(figsize=(3.5, 2.8))
     for z, (lab, c, mk) in ZONES.items():
         s = g[g.zone == z]
         ax.scatter(s.elev, s.red, s=12, color=c, marker=mk, alpha=0.7, label=lab, lw=0)
@@ -297,7 +297,7 @@ def fig_sun_elevation(raw: pd.DataFrame, out: Path) -> None:
 def fig_pareto(rr: dict, out: Path) -> None:
     _style()
     par = pd.DataFrame(rr["pareto_1500"])
-    fig, ax = plt.subplots(figsize=(3.6, 3.0))
+    fig, ax = plt.subplots(figsize=(3.5, 2.8))
     ax.plot(par.detour_median, par.reduction_median, "o-", color=OI["blue"])
     for _, r in par.iterrows():  # labels up-left of each point, inside the axes
         ax.annotate(
@@ -332,7 +332,7 @@ VARIANTS = {  # id -> label, in plotting order
 def fig_ablation(rr: dict, out: Path) -> None:
     _style()
     t = pd.DataFrame(rr["by_variant_hour"])
-    fig, ax = plt.subplots(figsize=(5.0, 2.9))
+    fig, ax = plt.subplots(figsize=(3.5, 2.9))
     y = np.arange(len(VARIANTS))
     for k, (h, c) in enumerate([("15:00", OI["orange"]), ("17:30", OI["blue"])]):
         vals = [
@@ -342,13 +342,10 @@ def fig_ablation(rr: dict, out: Path) -> None:
     ax.set(
         yticks=y,
         yticklabels=list(VARIANTS.values()),
-        xlabel="median sunlit distance avoided (%)",
-        title="Ablations (a = 2, all zones)",
     )
+    ax.set_xlabel("sunlit distance avoided (%)", loc="right")  # centred would overflow
     ax.invert_yaxis()
-    ax.legend(
-        fontsize=7, loc="upper left", bbox_to_anchor=(1.0, 1.0), title="hour", title_fontsize=7
-    )
+    ax.legend(fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, borderaxespad=0.2)
     fig.tight_layout()
     _save(fig, out, "fig_ablation")
 
@@ -418,7 +415,7 @@ def fig_h2(h2: dict, out: Path) -> None:
     ]
     ref = [r["iou"] for r in h2["reference_unet_2023_trained"]["per_seed"]]
     sds = [h2["model_h2"]["iou_std"], np.nan, float(np.std(ref, ddof=1))]  # copy: no seeds
-    fig, ax = plt.subplots(figsize=(3.6, 2.9))
+    fig, ax = plt.subplots(figsize=(3.5, 2.8))
     ax.bar(labels, vals, yerr=sds, capsize=3, color=[OI["blue"], OI["orange"], OI["grey"]])
     for i, v in enumerate(vals):
         top = v + (0.0 if np.isnan(sds[i]) else sds[i])
@@ -441,7 +438,7 @@ def fig_weather(out: Path) -> None:
     w["hi"] = heat_index_c(w.temperature_2m.to_numpy(), w.relative_humidity_2m.to_numpy())
     w["hour"] = w.time.dt.hour
     g = w.groupby("hour")
-    fig, ax = plt.subplots(figsize=(4.2, 2.9))
+    fig, ax = plt.subplots(figsize=(3.5, 2.7))
     for col, lab, c in [
         ("temperature_2m", "air temperature", OI["orange"]),
         ("hi", "heat index (NWS)", OI["vermillion"]),
@@ -455,6 +452,7 @@ def fig_weather(out: Path) -> None:
         xlabel="local hour (Asia/Dhaka)",
         ylabel="degrees C",
         xlim=(0, 23),
+        ylim=(w[["temperature_2m", "hi"]].min().min() - 1, w["hi"].max() + 6),  # legend headroom
         title=f"{len(days['hot_days'])} hottest days (median, 10-90%)",
     )
     ax.legend(fontsize=7, loc="upper left")
