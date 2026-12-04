@@ -21,9 +21,9 @@ def kr(tmp_path, monkeypatch):
 
 
 def test_train_notebook_targets_both_t4_gpus(kr):
-    d = kr.stage_notebook("train", "configs/train/segformer_b2_pilot.yaml", None)
+    d = kr.stage_notebook("train", "configs/train/segformer_b2.yaml", None)
     meta = json.loads((d / "kernel-metadata.json").read_text())
-    assert meta["id"].endswith("/ssr-train-segformer-b2-pilot")
+    assert meta["id"].endswith("/ssr-train-segformer-b2")
     assert meta["enable_gpu"] is True and meta["machine_shape"] == "NvidiaTeslaT4"
     assert meta["is_private"] is True
     assert meta["kernel_sources"] == [
@@ -34,7 +34,7 @@ def test_train_notebook_targets_both_t4_gpus(kr):
     script = d / meta["code_file"]
     py_compile.compile(str(script), doraise=True)
     text = script.read_text()
-    assert "configs/train/segformer_b2_pilot.yaml" in text
+    assert "configs/train/segformer_b2.yaml" in text
     assert "--nproc_per_node=2" in text and "check_gpus.py" in text
 
 
@@ -49,13 +49,13 @@ def test_data_notebook_is_cpu_only(kr):
 @pytest.mark.parametrize("resume", [None, "20260101T000000Z_seed0"])
 def test_spec_line_executes_as_python(kr, resume):
     """Compiling is not enough: v2 on Kaggle failed with NameError 'null'."""
-    d = kr.stage_notebook("train", "configs/train/segformer_b2_pilot.yaml", resume)
-    text = (d / "ssr-train-segformer-b2-pilot.py").read_text()
+    d = kr.stage_notebook("train", "configs/train/segformer_b2.yaml", resume)
+    text = (d / "ssr-train-segformer-b2.py").read_text()
     (line,) = [ln for ln in text.splitlines() if ln.startswith("SPEC = ")]
     ns: dict = {}
     exec(line, {}, ns)
     assert ns["SPEC"]["resume"] == resume
-    assert ns["SPEC"]["config"] == "configs/train/segformer_b2_pilot.yaml"
+    assert ns["SPEC"]["config"] == "configs/train/segformer_b2.yaml"
 
 
 def test_code_snapshot_contains_package_and_version(kr):
@@ -67,7 +67,7 @@ def test_code_snapshot_contains_package_and_version(kr):
         "ssr/CODE_VERSION.txt",
         "ssr/src/solar_shade_router/shadow.py",
         "ssr/scripts/train.py",
-        "ssr/configs/train/segformer_b2_pilot.yaml",
+        "ssr/configs/train/segformer_b2.yaml",
         "ssr/resources/boundaries/geoBoundaries-BGD-ADM1.geojson",
     ]:
         assert must in names

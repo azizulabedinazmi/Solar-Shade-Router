@@ -120,17 +120,17 @@ Each notebook is staged with `python scripts/kaggle_run.py stage <notebook> [--c
 
 | Step | Kaggle slug | Hardware | Produces |
 |---|---|---|---|
-| 0 | `ssr-code`, `ssr-osm-bangladesh-261127` (datasets) | - | code snapshot, OSM extract (MD5 checked) |
-| 1 | `ssr-data-tiles` | CPU | 430 tiles of 2.56 km, labels, metadata |
-| 2 | `ssr-data-splits` | CPU | density-stratified train / val / test split |
-| 3 | `ssr-train-convergence`, `ssr-train-seeds-1-2` | T4 x2 | U-Net R34, SegFormer-B2, DeepLabV3+ R50, 3 seeds each |
-| 4 | `ssr-eval-h1` | CPU | H1: test-split comparison with WorldCover and Impact Observatory |
-| 5 | `ssr-zones-data` | CPU | 4 routing zones, OSM walk networks, hot-day weather |
-| 6 | `ssr-routing` | CPU | H3 to H6, ablations, Pareto sweep (200 trips x 20 days x 4 hours) |
-| 7 | `ssr-routing-h8` | CPU | H8: confirmatory 17:30 test on new trips |
-| 8 | `ssr-data-h2`, `ssr-train-unet-r34-h2`, `ssr-eval-h2` | CPU, T4 x2, CPU | H2: 2017 to 2021 tiles, training, evaluation |
+| 0 | [`ssr-code`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code), [`ssr-osm-bangladesh-261127`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-osm-bangladesh-261127) (datasets) | - | code snapshot, OSM extract (MD5 checked) |
+| 1 | [`ssr-data-tiles`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-tiles) | CPU | 430 tiles of 2.56 km, labels, metadata |
+| 2 | [`ssr-data-splits`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-splits) | CPU | density-stratified train / val / test split |
+| 3 | [`ssr-train-convergence`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-convergence), [`ssr-train-seeds-1-2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-seeds-1-2) | T4 x2 | U-Net R34, SegFormer-B2, DeepLabV3+ R50, 3 seeds each |
+| 4 | [`ssr-eval-h1`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h1) | CPU | H1: test-split comparison with WorldCover and Impact Observatory |
+| 5 | [`ssr-zones-data`](https://www.kaggle.com/code/azizulabedinazmi/ssr-zones-data) | CPU | 4 routing zones, OSM walk networks, hot-day weather |
+| 6 | [`ssr-routing`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing) | CPU | H3 to H6, ablations, Pareto sweep (200 trips x 20 days x 4 hours) |
+| 7 | [`ssr-routing-h8`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing-h8) | CPU | H8: confirmatory 17:30 test on new trips |
+| 8 | [`ssr-data-h2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-h2), [`ssr-train-unet-r34-h2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-unet-r34-h2), [`ssr-eval-h2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h2) | CPU, T4 x2, CPU | H2: 2017 to 2021 tiles, training, evaluation |
 
-Configs live in `configs/`. Training stops itself before Kaggle's 11-hour session limit and can resume.
+Kaggle notebooks and datasets are under [kaggle.com/azizulabedinazmi](https://www.kaggle.com/azizulabedinazmi); they become public together with this repository. Configs live in `configs/`. Training stops itself before Kaggle's 11-hour session limit and can resume.
 </details>
 
 <details>

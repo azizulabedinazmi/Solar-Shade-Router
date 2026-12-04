@@ -226,3 +226,6 @@ Decided from label statistics only, before any model was trained. Config `config
 
 ## 2026-12-04: CHECKPOINT 5 approved (author)
 - Figures and README approved. Open items noted at the checkpoint (not yet decided): study-area map and qualitative tile figure (would need a short Kaggle CPU inference run), an `ssr route` command for end users. `kaggle/KAGGLE.md` updated to list every notebook.
+
+## 2026-12-04: Cleanup of pilot and debug code (author's request)
+- Removed from the repo (none of it feeds a reported result; history stays in git and in the entries above): `scripts/route_pilot.py`, `configs/{data,routing}/pilot_old_dhaka.yaml`, `configs/eval/h1_val.yaml` (notebook debug), `configs/train/segformer_b2_pilot.yaml`, `results/route_pilot_old_dhaka/` (local pilot runs), `network.attach_sunlit` (replaced by `EdgeSampler`), Makefile `pilot-*` targets. Tests and the train notebook default now use `configs/train/segformer_b2.yaml`. The Kaggle record of the SegFormer pilot stays in `results/kaggle/ssr-train-segformer-b2-pilot/`.

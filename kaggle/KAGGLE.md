@@ -58,10 +58,10 @@ python scripts/kaggle_run.py push-notebook ssr-data-tiles
 python scripts/kaggle_run.py status ssr-data-tiles
 
 # training (GPU T4 x2)
-python scripts/kaggle_run.py stage train --config configs/train/segformer_b2_pilot.yaml
-python scripts/kaggle_run.py push-notebook ssr-train-segformer-b2-pilot
-python scripts/kaggle_run.py status ssr-train-segformer-b2-pilot
-python scripts/kaggle_run.py output ssr-train-segformer-b2-pilot   # -> results/kaggle/<slug>/
+python scripts/kaggle_run.py stage train --config configs/train/segformer_b2.yaml
+python scripts/kaggle_run.py push-notebook ssr-train-segformer-b2
+python scripts/kaggle_run.py status ssr-train-segformer-b2
+python scripts/kaggle_run.py output ssr-train-segformer-b2   # -> results/kaggle/<slug>/
 ```
 
 ## How both GPUs are used

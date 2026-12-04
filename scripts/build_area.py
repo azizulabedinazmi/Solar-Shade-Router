@@ -1,6 +1,9 @@
 """Download open layers for one area and build 10 m soft labels.
 
-    python scripts/build_area.py --config configs/data/pilot_old_dhaka.yaml
+    python scripts/build_area.py --config <area config>
+
+Used by scripts/build_zones.py for each routing zone (configs/routing/zones_data.yaml via the
+zones notebook); `build(cfg)` is the entry point.
 
 Writes to out_dir:
   s2_10m.tif        10 Sentinel-2 bands + NDVI + clear-observation count
@@ -66,7 +69,7 @@ def quicklook(path: Path, rgb, labels, valid, bheight, chm) -> None:
 
 
 def build(cfg: dict) -> dict:
-    """Build all layers for one area (cfg as in configs/data/pilot_old_dhaka.yaml).
+    """Build all layers for one area (cfg as built per zone by scripts/build_zones.py).
     Also used per routing zone by scripts/build_zones.py. Returns the summary."""
     out = Path(cfg["out_dir"])
     cache = Path(cfg["cache_dir"])
