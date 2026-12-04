@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "solar-shade-router: open-data shade-aware pedestrian routing"
+title: "Solar-Shade-Router: open-data shade-aware pedestrian routing"
 authors:
   - family-names: Azmi
     given-names: Azizul Abedin
     affiliation: Independent Researcher
 version: 0.1.0
 license: MIT
-repository-code: "https://github.com/azizulabedinazmi/solar-shade-router"
+repository-code: "https://github.com/azizulabedinazmi/Solar-Shade-Router"
 keywords:
   - pedestrian routing
   - urban heat

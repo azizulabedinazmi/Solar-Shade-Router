@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
-<title id='t'>solar-shade-router</title>
+<title id='t'>Solar-Shade-Router</title>
 <desc id='d'>Animated banner: the sun crosses the sky over a street with buildings and trees, their shadows swing from one side to the other, and a dashed walking route runs along the street.</desc>
 <defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0d1117'/><stop offset='1' stop-color='#1b2433'/></linearGradient><clipPath id='frame'><rect width='1200' height='300' rx='18'/></clipPath></defs>
 <g clip-path='url(#frame)'>
@@ -52,7 +52,7 @@
 <rect x='1107' y='211' width='6' height='34' fill='#9b7a58'/>
 <circle cx='1110' cy='197' r='20' fill='#3fae74'/>
 <line x1='590' y1='274' x2='1190' y2='274' stroke='#56B4E9' stroke-width='4' stroke-linecap='round' stroke-dasharray='14 10'><animate attributeName='stroke-dashoffset' from='0' to='-48' dur='1.2s' repeatCount='indefinite'/></line>
-<text x='48' y='112' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='44' font-weight='700' fill='#e6edf3'>solar-shade-router</text>
+<text x='48' y='112' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='44' font-weight='700' fill='#e6edf3'>Solar-Shade-Router</text>
 <text x='50' y='152' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='20' fill='#9fb0c2'>Shade-aware walking routes from open data</text>
 <text x='50' y='184' font-family='Segoe UI, Helvetica, Arial, sans-serif' font-size='15' fill='#9fb0c2'>Dhaka, Bangladesh | Sentinel-2 | OpenStreetMap</text>
 </g></svg>

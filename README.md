@@ -8,12 +8,12 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-blue" alt="Code licence: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.11%2B-blue" alt="Python 3.11 or newer">
-  <a href="https://github.com/azizulabedinazmi/solar-shade-router/actions/workflows/ci.yml"><img src="https://github.com/azizulabedinazmi/solar-shade-router/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/azizulabedinazmi/Solar-Shade-Router/actions/workflows/ci.yml"><img src="https://github.com/azizulabedinazmi/Solar-Shade-Router/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/badge/compute-Kaggle%20T4%20x2-20BEFF" alt="Reported runs on Kaggle T4 x2">
   <img src="https://img.shields.io/badge/paper-in%20preparation-lightgrey" alt="Paper in preparation">
 </p>
 
-# solar-shade-router
+# Solar-Shade-Router
 
 Open-data shade-aware pedestrian routing for Dhaka Division, Bangladesh. The tool maps trees, buildings and open ground from Sentinel-2, casts hourly shadows from open building and canopy heights, and finds walking routes on OpenStreetMap that avoid direct sun, weighted by the heat index.
 
@@ -120,15 +120,15 @@ Each notebook is staged with `python scripts/kaggle_run.py stage <notebook> [--c
 
 | Step | Kaggle slug | Hardware | Produces |
 |---|---|---|---|
-| 0 | [`ssr-code`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code), [`ssr-osm-bangladesh-261127`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-osm-bangladesh-261127) (datasets) | - | code snapshot, OSM extract (MD5 checked) |
-| 1 | [`ssr-data-tiles`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-tiles) | CPU | 430 tiles of 2.56 km, labels, metadata |
-| 2 | [`ssr-data-splits`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-splits) | CPU | density-stratified train / val / test split |
-| 3 | [`ssr-train-convergence`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-convergence), [`ssr-train-seeds-1-2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-seeds-1-2) | T4 x2 | U-Net R34, SegFormer-B2, DeepLabV3+ R50, 3 seeds each |
-| 4 | [`ssr-eval-h1`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h1) | CPU | H1: test-split comparison with WorldCover and Impact Observatory |
-| 5 | [`ssr-zones-data`](https://www.kaggle.com/code/azizulabedinazmi/ssr-zones-data) | CPU | 4 routing zones, OSM walk networks, hot-day weather |
-| 6 | [`ssr-routing`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing) | CPU | H3 to H6, ablations, Pareto sweep (200 trips x 20 days x 4 hours) |
-| 7 | [`ssr-routing-h8`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing-h8) | CPU | H8: confirmatory 17:30 test on new trips |
-| 8 | [`ssr-data-h2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-h2), [`ssr-train-unet-r34-h2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-unet-r34-h2), [`ssr-eval-h2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h2) | CPU, T4 x2, CPU | H2: 2017 to 2021 tiles, training, evaluation |
+| 0 | [`SSR-Code`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-code), [`SSR-OSM-Bangladesh-261127`](https://www.kaggle.com/datasets/azizulabedinazmi/ssr-osm-bangladesh-261127) (datasets) | - | code snapshot, OSM extract (MD5 checked) |
+| 1 | [`SSR-Data-Tiles`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-tiles) | CPU | 430 tiles of 2.56 km, labels, metadata |
+| 2 | [`SSR-Data-Splits`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-splits) | CPU | density-stratified train / val / test split |
+| 3 | [`SSR-Train-Convergence`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-convergence), [`SSR-Train-Seeds-1-2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-seeds-1-2) | T4 x2 | U-Net R34, SegFormer-B2, DeepLabV3+ R50, 3 seeds each |
+| 4 | [`SSR-Eval-H1`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h1) | CPU | H1: test-split comparison with WorldCover and Impact Observatory |
+| 5 | [`SSR-Zones-Data`](https://www.kaggle.com/code/azizulabedinazmi/ssr-zones-data) | CPU | 4 routing zones, OSM walk networks, hot-day weather |
+| 6 | [`SSR-Routing`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing) | CPU | H3 to H6, ablations, Pareto sweep (200 trips x 20 days x 4 hours) |
+| 7 | [`SSR-Routing-H8`](https://www.kaggle.com/code/azizulabedinazmi/ssr-routing-h8) | CPU | H8: confirmatory 17:30 test on new trips |
+| 8 | [`SSR-Data-H2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-data-h2), [`SSR-Train-UNet-R34-H2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-train-unet-r34-h2), [`SSR-Eval-H2`](https://www.kaggle.com/code/azizulabedinazmi/ssr-eval-h2) | CPU, T4 x2, CPU | H2: 2017 to 2021 tiles, training, evaluation |
 
 Kaggle notebooks and datasets are under [kaggle.com/azizulabedinazmi](https://www.kaggle.com/azizulabedinazmi); they become public together with this repository. Configs live in `configs/`. Training stops itself before Kaggle's 11-hour session limit and can resume.
 </details>
@@ -176,10 +176,10 @@ If you use this software, please cite it (see [CITATION.cff](CITATION.cff)):
 ```bibtex
 @software{azmi_solar_shade_router,
   author  = {Azmi, Azizul Abedin},
-  title   = {solar-shade-router: open-data shade-aware pedestrian routing},
+  title   = {Solar-Shade-Router: open-data shade-aware pedestrian routing},
   version = {0.1.0},
   license = {MIT},
-  url     = {https://github.com/azizulabedinazmi/solar-shade-router}
+  url     = {https://github.com/azizulabedinazmi/Solar-Shade-Router}
 }
 ```
 
