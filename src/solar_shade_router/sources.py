@@ -216,32 +216,55 @@ def read_sentinel2_composite(
     if max_scenes is not None and len(items) > max_scenes:
         # Keep the least cloudy scenes (ties broken by id for determinism).
         items = sorted(items, key=lambda it: (it.properties["eo:cloud_cover"], it.id))[:max_scenes]
+    import time as _time
     from concurrent.futures import ThreadPoolExecutor
 
+    def read_band(href, resamp_fn, nodata):
+        """One remote band on the grid, retried: a read can fail transiently
+        (seen 2026-12-04: 'not recognized as being in a supported file format')."""
+        for attempt in range(3):
+            try:
+                with rasterio.open(href) as ds:
+                    return warp_band(ds, 1, grid, resamp_fn(ds), nodata)
+            except rasterio.errors.RasterioIOError:
+                if attempt == 2:
+                    raise
+                _time.sleep(5 * (attempt + 1))
+
+    unreadable: list[str] = []
+
     def one_scene(it):
-        """Cloud-masked reflectance (10, H, W) for one scene, or None if nearly all cloud."""
-        with rasterio.Env(**GDAL_ENV):
-            baseline = float(it.properties.get("s2:processing_baseline", "0"))
-            offset = 1000.0 if baseline >= 4.0 else 0.0
-            with rasterio.open(it.assets["SCL"].href) as ds:
-                scl = warp_band(ds, 1, grid, Resampling.nearest, 0)
-            bad = np.isnan(scl) | np.isin(scl, SCL_BAD)
-            if bad.mean() > 0.95:  # skip the 10 band reads for a cloudy scene
-                return None
-            bands = []
-            for b in S2_BANDS:
-                with rasterio.open(it.assets[b].href) as ds:
-                    resamp = Resampling.bilinear if ds.res[0] > 10 else Resampling.nearest
-                    dn = warp_band(ds, 1, grid, resamp, 0)
-                bands.append((dn - offset) / 10000.0)
-            arr = np.stack(bands)
-            arr[:, bad] = np.nan
-            return arr
+        """Cloud-masked reflectance (10, H, W) for one scene; None if nearly all cloud or
+        if a band stays unreadable after retries (then the scene is left out and listed)."""
+        try:
+            with rasterio.Env(**GDAL_ENV):
+                baseline = float(it.properties.get("s2:processing_baseline", "0"))
+                offset = 1000.0 if baseline >= 4.0 else 0.0
+                scl = read_band(it.assets["SCL"].href, lambda ds: Resampling.nearest, 0)
+                bad = np.isnan(scl) | np.isin(scl, SCL_BAD)
+                if bad.mean() > 0.95:  # skip the 10 band reads for a cloudy scene
+                    return None
+                bands = []
+                for b in S2_BANDS:
+                    dn = read_band(
+                        it.assets[b].href,
+                        lambda ds: Resampling.bilinear if ds.res[0] > 10 else Resampling.nearest,
+                        0,
+                    )
+                    bands.append((dn - offset) / 10000.0)
+                arr = np.stack(bands)
+                arr[:, bad] = np.nan
+                return arr
+        except rasterio.errors.RasterioIOError:
+            unreadable.append(it.id)
+            return None
 
     print(f"  {len(items)} Sentinel-2 scenes to read", flush=True)
     with ThreadPoolExecutor(max_workers=4) as pool:  # remote reads are I/O bound
         results = list(pool.map(one_scene, items))
     used = [it.id for it, r in zip(items, results, strict=True) if r is not None]
+    if not used:
+        raise RuntimeError(f"no readable Sentinel-2 scene (unreadable: {unreadable})")
     stack = np.stack([r for r in results if r is not None])  # (T, 10, H, W)
     clear = np.isfinite(stack[:, 0]).sum(0)
     with np.errstate(all="ignore"):
@@ -252,6 +275,7 @@ def read_sentinel2_composite(
         "clear_count": clear.astype(np.int16),
         "scenes": used,
         "scenes_found": n_found,
+        "scenes_unreadable": sorted(unreadable),
     }
 
 

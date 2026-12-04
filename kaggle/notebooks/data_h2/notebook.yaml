@@ -1,0 +1,9 @@
+# Kaggle CPU notebook: H2 tiles for 2017-2021 and the H2 training lists.
+slug: ssr-data-h2
+accelerator: none
+internet: true
+datasets: [ssr-code, ssr-osm-bangladesh-261127]
+kernels: [ssr-data-splits]
+default_config: configs/data/tiles_h2.yaml
+# Outputs: tiles_<year>.tar (tiles/<year>/*.npz), meta_<year>.tar, h2_train.txt,
+# h2_val.txt, h2_norm_stats.json, h2_tile_stats.csv, build_errors_<year>.json (if any)

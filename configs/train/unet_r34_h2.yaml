@@ -1,0 +1,23 @@
+# H2 (PLAN.md 6.3): U-Net R34 trained on the 2017-2021 tile-years only.
+# Same settings as configs/train/unet_r34.yaml except data and epochs:
+# 5 years x 18 steps x 40 epochs = the 3,600 steps of the 200-epoch 2023 runs.
+name: unet_r34_h2
+seed: 0
+expected_gpus: 2
+data_prefix: h2_                  # h2_train.txt, h2_val.txt, h2_norm_stats.json, h2_tile_stats.csv
+kaggle_kernels: [ssr-data-h2]     # inputs of the training notebook for this config
+model:
+  arch: unet
+  encoder: resnet34
+  channels: 11
+  classes: 4
+  pretrained: imagenet
+train:
+  epochs: 40
+  batch_size_per_gpu: 8
+  lr: 0.0001
+  poly_power: 1.0
+  weight_decay: 0.01
+  num_workers: 4
+  amp: true
+  max_wall_hours: 3

@@ -30,7 +30,7 @@ def test_train_notebook_targets_both_t4_gpus(kr):
         f"{kr.USER}/ssr-data-tiles",
         f"{kr.USER}/ssr-data-splits",
     ]
-    assert "strat_train.txt" in (d / meta["code_file"]).read_text()
+    assert "\"data_prefix\", \"strat_\"" in (d / meta["code_file"]).read_text()
     script = d / meta["code_file"]
     py_compile.compile(str(script), doraise=True)
     text = script.read_text()
@@ -185,3 +185,33 @@ def test_h8_config_matches_preregistration():
     assert {k: v for k, v in h8["od"].items() if k != "seed"} == {
         k: v for k, v in main["od"].items() if k != "seed"
     }
+
+
+def test_h2_training_notebook_uses_h2_data_only(kr):
+    d = kr.stage_notebook("train", "configs/train/unet_r34_h2.yaml", None, None, [0, 1, 2])
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["id"].endswith("/ssr-train-unet-r34-h2")
+    assert meta["kernel_sources"] == [f"{kr.USER}/ssr-data-h2"]
+    assert meta["machine_shape"] == "NvidiaTeslaT4"
+
+
+def test_h2_config_matches_protocol():
+    import yaml
+
+    h2 = yaml.safe_load((ROOT / "configs/train/unet_r34_h2.yaml").read_text())
+    main = yaml.safe_load((ROOT / "configs/train/unet_r34.yaml").read_text())
+    assert h2["model"] == main["model"]
+    assert h2["train"]["epochs"] * 5 == main["train"]["epochs"]  # same number of steps
+    assert {k: v for k, v in h2["train"].items() if k != "epochs"} == {
+        k: v for k, v in main["train"].items() if k != "epochs"
+    }
+    years = yaml.safe_load((ROOT / "configs/data/tiles_h2.yaml").read_text())["years"]
+    assert years == [2017, 2018, 2019, 2020, 2021]
+
+
+def test_eval_h2_notebook_inputs(kr):
+    d = kr.stage_notebook("eval_h2", None, None)
+    meta = json.loads((d / "kernel-metadata.json").read_text())
+    assert meta["enable_gpu"] is False
+    assert f"{kr.USER}/ssr-train-unet-r34-h2" in meta["kernel_sources"]
+    py_compile.compile(str(d / meta["code_file"]), doraise=True)

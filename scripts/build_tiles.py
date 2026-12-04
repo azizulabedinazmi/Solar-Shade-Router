@@ -96,6 +96,7 @@ def build_one(tile: dict, cfg: dict) -> dict:
         "road_km": tile["road_km"],
         "bounds_utm46n": tile["bounds"],
         "n_scenes_used": len(s2["scenes"]),
+        "scenes_unreadable": s2.get("scenes_unreadable", []),
         "scenes_found": s2["scenes_found"],
         "ob_tiles": len(ob["urls"]),
         "canopy_dates": chm["imagery_dates"],
@@ -150,6 +151,9 @@ def main() -> None:
     (out / "meta").mkdir(exist_ok=True)
     tiles = gpd.read_file(out / "tiles.gpkg")
     tiles = tiles[tiles.selected].copy()
+    if cfg.get("only_tiles"):  # e.g. H2: a subset of tiles for an earlier year
+        keep = set(Path(cfg["only_tiles"]).read_text().split())
+        tiles = tiles[tiles.tile_id.isin(keep)].copy()
     todo = [
         {
             "tile_id": r.tile_id,

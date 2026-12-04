@@ -189,3 +189,20 @@ def test_edge_sampler_matches_definition_and_ignores_roofs():
     assert s2[(1, 2, 0)] == pytest.approx(1.0)
     es2.attach(G, shade, "sun_x")
     assert G.edges[1, 2, 0]["sun_x"] == pytest.approx(1.0)
+
+
+def test_h2_building_counts_and_scores():
+    import importlib.util
+    from pathlib import Path
+
+    p = Path(__file__).resolve().parents[1] / "scripts" / "evaluate_h2.py"
+    spec = importlib.util.spec_from_file_location("eh2", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    truth = np.array([[1, 1], [0, 0]], bool)
+    pred = np.array([[1, 0], [1, 0]], bool)
+    mask = np.array([[1, 1], [1, 0]], bool)
+    c = m.counts(pred, truth, mask)
+    assert c.tolist() == [1, 1, 1]  # tp, fp, fn
+    s = m.scores(c)
+    assert s["iou"] == pytest.approx(1 / 3) and s["precision"] == pytest.approx(0.5)
