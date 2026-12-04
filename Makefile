@@ -2,7 +2,7 @@
 # Reported runs happen on Kaggle: see kaggle/KAGGLE.md and the kaggle-* targets.
 PY ?= python
 
-.PHONY: setup lint test smoke figures kaggle-stage clean
+.PHONY: setup lint test check smoke figures kaggle-stage clean
 
 setup:
 	$(PY) -m pip install -e ".[dev,geo,figures]"
@@ -13,6 +13,9 @@ lint:
 
 test:
 	pytest -q
+
+# The same steps as .github/workflows/ci.yml, run locally (offline) before a push
+check: lint test
 
 smoke:
 	$(PY) scripts/smoke_demo.py
