@@ -1,0 +1,7 @@
+{
+  "best_val_miou": 0.5463917473478767,
+  "last_epoch": 39,
+  "finished": true,
+  "stopped_at_wall_limit": false,
+  "checkpoint_dir": "/kaggle/working/checkpoints/unet_r34_h2/20261204T122738Z_seed1"
+}

@@ -1,0 +1,29 @@
+name: unet_r34_h2
+seed: 1
+expected_gpus: 2
+data_prefix: h2_
+kaggle_kernels:
+- ssr-data-h2
+model:
+  arch: unet
+  encoder: resnet34
+  channels: 11
+  classes: 4
+  pretrained: imagenet
+train:
+  epochs: 40
+  batch_size_per_gpu: 8
+  lr: 0.0001
+  poly_power: 1.0
+  weight_decay: 0.01
+  num_workers: 4
+  amp: true
+  max_wall_hours: 3
+data:
+  tile_dir: /tmp/tiles
+  train_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-h2/h2_train.txt
+  val_split: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-h2/h2_val.txt
+  norm_stats: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-h2/h2_norm_stats.json
+  sample_weights: /kaggle/input/notebooks/azizulabedinazmi/ssr-data-h2/h2_tile_stats.csv
+results_dir: /kaggle/working/results
+checkpoint_dir: /kaggle/working/checkpoints
