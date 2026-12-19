@@ -4,7 +4,6 @@ title: "Solar-Shade-Router: open-data shade-aware pedestrian routing"
 authors:
   - family-names: Azmi
     given-names: Azizul Abedin
-    affiliation: Independent Researcher
     orcid: "https://orcid.org/0009-0003-5269-6900"
 version: 0.1.0
 license: MIT
